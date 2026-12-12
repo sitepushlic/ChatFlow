@@ -1,0 +1,8 @@
+PASS panel light
+PASS panel narrow light
+PASS popup light
+PASS studio narrow light
+PASS panel dark
+PASS panel narrow dark
+PASS popup dark
+PASS studio narrow dark

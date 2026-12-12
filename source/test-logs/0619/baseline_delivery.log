@@ -1,0 +1,11 @@
+FAIL: ghost_busy | ('sending', 'Команда отправлена. Ждём появления сообщения в истории.', 1)
+PASS: ghost_busy_then_idle
+PASS: ghost_manual_stop
+PASS: ghost_late_delivery
+PASS: ghost_safety
+FAIL: lost_editor_before_reply | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1)
+FAIL: lost_editor_manual_request | ('active', 'Последний запрос найден, но его ответ не распознан. Не отправляем команду вслепую.', 0)
+FAIL: explicit_blocked_without_editor | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1, None)
+FAIL: explicit_need_user_without_editor | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1, None)
+FAIL: editor_flicker_after_reply | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1)
+RESULT 4/10 PASS

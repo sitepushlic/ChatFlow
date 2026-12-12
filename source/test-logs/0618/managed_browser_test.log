@@ -1,0 +1,28 @@
+PASS: linked attempt normal dispatch
+PASS: revoked while waiting never repeats
+PASS: revoked card cannot start
+PASS: revocation at last persist before click
+PASS: revocation during rollover
+PASS: explicit unlink clears card
+PASS: failed lifecycle check stops safely
+PASS: persisted note restores on explicit start
+PASS: storage failure stops before another send
+PASS: durable note saved and cleared
+PASS: carry fresh report to new chat
+PASS: missing report clears stale progress
+PASS: recognizable secret not transferred
+PASS: blocked report never accepted
+PASS: new card revision clears prior report
+PASS: full then compact
+PASS: rollover then missing tools
+PASS: existing 7 responses -> new full task
+PASS: leading BLOCKED
+PASS: NEED_USER
+PASS: DONE awaits human review
+PASS: missing status stops
+PASS: conflicting statuses stop
+PASS: actual quota holds
+PASS: unsaved card protected and saved update
+PASS: other project does not get card
+PASS: config storage failure no fallback
+RESULT 27/27 PASS

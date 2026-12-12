@@ -1,0 +1,7 @@
+PASS hidden idle
+PASS hidden active
+PASS delayed idle
+PASS delayed active
+PASS remount idle
+PASS remount active
+RESULT 6/6 PASS

@@ -1,0 +1,9 @@
+FAIL: long chat, shifting history: one command within 18 simulated seconds, zero scroll (0, 5, 'active')
+FAIL: next response: no history gate 
+FAIL: tail disappears: wait without scroll; returns: resume 
+FAIL: plain Russian safety card: stop, no repeat or transfer ('waiting', None, 'Отправка подтверждена. Ждём окончания ответа.')
+FAIL: plain English safety card: stop, no repeat or transfer ('waiting', None, 'Отправка подтверждена. Ждём окончания ответа.')
+PASS: hidden safety card ignored
+PASS: old safety card ignored
+FAIL: known threshold: no scroll before transfer 
+RESULT 2/8 PASS

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/chatflow-baseline065/ChatFlow_Suite_v0.6.4/tests/idle_scroll_test.py", line 33, in <module>
+    assert position(page)==initial and calls(page)==0,(paused,position(page),initial,calls(page))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (False, 1492, 76, 26)

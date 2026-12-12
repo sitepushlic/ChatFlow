@@ -1,0 +1,13 @@
+PASS: alias_return
+PASS: loading_before_confirmation
+PASS: loading_after_confirmation
+PASS: alias_persistent
+FAIL: alias_safety {'now': 58000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:50:41 AM Запуск для текущего проекта.', '12:50:41 AM Достигнут порог ответов текущего чата: 7/7.', '12:50:41 AM Повторяем переход на страницу проекта. Новая команда не отправляется.', '12:50:41 AM Команда отправлена (resume), ждём подтверждение.', '12:50:41 AM Доставка подтверждена.', '12:50:41 AM Ответ заблокирован системой безопасности. Основной цикл приостановлен.'], 'total': 1, 'round': 1, 'rolls': 1, 'missing': 0, 'armed': True, 'recoveryPolicy': {'refresh': True, 'refreshMinutes': 10, 'transfer': True, 'transferMinutes': 30}, 'turns': 7, 'recoveryScope': 'https://chatgpt.com/c/new', 'preferencesScope': 'https://chatgpt.com/c/new', 'project': 'g-p-fixture', 'chat': 'new', 'stallTransfer': True, 'recoverBusy': True, 'd
+PASS: alias_blocked
+PASS: alias_draft
+PASS: alias_stop
+PASS: foreign_plain
+PASS: foreign_project
+PASS: loading_timeout
+PASS: redirect_loop
+RESULT 11/12 PASS

@@ -1,0 +1,6 @@
+PASS: prefs_survive
+PASS: transient_after_transfer
+PASS: missing_button_recovers
+PASS: missing_button_manual_stop
+PASS: paused_before_preferences_commit
+RESULT 5/5 PASS

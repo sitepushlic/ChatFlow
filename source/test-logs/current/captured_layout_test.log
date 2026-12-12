@@ -1,0 +1,11 @@
+PASS: normal: seven existing replies, no extra send, project transfer
+PASS: duplicate: seven existing replies, no extra send, project transfer
+PASS: hidden: seven existing replies, no extra send, project transfer
+PASS: offscreen: seven existing replies, no extra send, project transfer
+PASS: nested-fake: seven existing replies, no extra send, project transfer
+PASS: dual: seven existing replies, no extra send, project transfer
+PASS: late: seven existing replies, no extra send, project transfer
+PASS: six prior answers, exact command confirmed, no duplicates during generation, seventh triggers transfer
+PASS: project transfer and resume prompt, new counter, continues, manual stop
+PASS: partial seventh reply not counted or interrupted
+PASS: unknown user markup fails closed

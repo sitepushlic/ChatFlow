@@ -1,0 +1,11 @@
+FAIL: missing_editor_waiting | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1)
+FAIL: missing_editor_terminal | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1)
+FAIL: missing_editor_active_terminal | ('active', 'Проверяем последний ответ; без автопрокрутки.', 0)
+FAIL: unstable_finished_reply | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1)
+FAIL: unstable_active_reply | ('active', 'Проверяем последний ответ; без автопрокрутки.', 0)
+PASS: editor_returns
+PASS: terminal_with_editor_return
+PASS: manual_stop_missing_editor
+PASS: stream_and_editor_missing
+PASS: offline_and_editor_missing
+RESULT 5/10 PASS

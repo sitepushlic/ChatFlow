@@ -1,0 +1,14 @@
+FAIL: wrong_sidebar | {'now': 59000, 'state': {'owner': 1, 'phase': 'rollover', 'log': ['11:08:49 AM Запуск для текущего проекта.', '11:08:49 AM Достигнут порог ответов текущего чата: 7/7.', '11:08:49 AM Повторяем переход на страницу проекта. Новая команда не отправляется.', '11:08:49 AM Страница проекта без редактора. Ожидаем загрузку до 30 секунд.', '11:08:49 AM Страница проекта не загрузилась. Обновление 1/3; команда ещё не отправлена.'], 'total': 0, 'round': 0, 'rolls': 1, 'missing': 0, 'armed': True, 'recoveryPolicy': {'refresh': True, 'refreshMinutes': 10, 'transfer': True, 'transferMinutes': 30}, 'turns': 7, 'recoveryScope': 'https://chatgpt.com/g/g-p-fixture/c/old', 'preferencesScope': 'https://chatgpt.com/g/g-p-fixture/c/old', 'project': 'g-p-fixture', 'chat': 'old', 'stallTransfer': True, 'recoverBusy
+FAIL: wrong_body | 
+FAIL: editor_late | ['https://chatgpt.com/g/g-p-fixture/project', 'https://chatgpt.com/g/g-p-fixture/project']
+FAIL: bounded | ['https://chatgpt.com/g/g-p-fixture/project', 'https://chatgpt.com/g/g-p-fixture/project', 'https://chatgpt.com/g/g-p-fixture/project', 'https://chatgpt.com/g/g-p-fixture/project']
+FAIL: hidden_draft | 
+FAIL: hidden_attachment | 
+FAIL: offline | 
+FAIL: limit | 
+FAIL: safety | 
+FAIL: manual_stop | ['https://chatgpt.com/g/g-p-fixture/project', 'https://chatgpt.com/g/g-p-fixture/project']
+FAIL: foreign_route | 
+FAIL: disabled_refresh | 
+FAIL: reload_state | ['https://chatgpt.com/g/g-p-fixture/project', 'https://chatgpt.com/g/g-p-fixture/project']
+RESULT 0/13 PASS

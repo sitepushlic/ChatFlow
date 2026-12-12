@@ -1,0 +1,11 @@
+PASS: missing_editor_waiting
+PASS: missing_editor_terminal
+PASS: missing_editor_active_terminal
+PASS: unstable_finished_reply
+PASS: unstable_active_reply
+PASS: editor_returns
+PASS: terminal_with_editor_return
+PASS: manual_stop_missing_editor
+PASS: stream_and_editor_missing
+PASS: offline_and_editor_missing
+RESULT 10/10 PASS

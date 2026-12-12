@@ -1,0 +1,11 @@
+PASS disabled button returns
+PASS hidden button returns
+PASS editor remount with draft
+PASS editor remount without draft
+PASS manual draft protected
+PASS foreign message cancels retry
+PASS reload unsent draft
+PASS safety warning cancels retry
+PASS manual stop cancels retry
+PASS permanent button fault pauses
+RESULT 10/10

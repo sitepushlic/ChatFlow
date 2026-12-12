@@ -1,0 +1,4 @@
+initial_long_history_test 1
+browser_dom_test 1
+idle_scroll_test 1
+history_realistic_test 1

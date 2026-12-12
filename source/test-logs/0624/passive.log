@@ -1,0 +1,9 @@
+PASS: long chat, shifting history: one command within 18 simulated seconds, zero scroll
+PASS: next response: no history gate
+PASS: tail disappears: wait without scroll; returns: resume
+PASS: plain Russian safety card: one read-only report, no work retry or transfer
+PASS: plain English safety card: one read-only report, no work retry or transfer
+PASS: hidden safety card ignored
+PASS: old safety card ignored
+PASS: known threshold: no scroll before transfer
+RESULT 8/8 PASS

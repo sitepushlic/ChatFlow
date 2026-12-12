@@ -1,0 +1,4 @@
+PASS: 3 -> 9 without manual scrolling, live count before completion
+PASS: no command sent below threshold before full traversal; transfer after restored tail
+PASS: stop cancels accelerated scan
+RESULT 3/3 PASS

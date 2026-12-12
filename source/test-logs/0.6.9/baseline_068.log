@@ -1,0 +1,5 @@
+FAIL unstable history bounded; verified tail resumes once ('История не проверена. Повторим автоматически.', 0)
+FAIL manual transfer does not wait on full scan ('Автоматически загружаем историю чата…', 0)
+FAIL older message mount/unmount cannot reset latest answer timer Проверяем историю чата перед продолжением.
+FAIL missing tail: pause, no false continuation or repeated scroll Проверяем историю чата перед продолжением.
+RESULT 0/4 PASS

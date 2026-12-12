@@ -1,0 +1,8 @@
+PASS: Russian notice: one distinct report by explicit click; no automatic resume
+PASS: English notice: one distinct report by explicit click
+PASS: Second warning never causes automated send
+PASS: Existing draft preserved
+PASS: Synthetic click ignored
+PASS: Active generation prevents insertion
+PASS: Different route prevents insertion
+RESULT 7/7 PASS

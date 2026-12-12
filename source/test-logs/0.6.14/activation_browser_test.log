@@ -1,0 +1,5 @@
+PASS: CF launcher hides/restores UI without starting
+PASS: popup show restores minimized panel
+PASS: deactivate active run without send or navigation
+PASS: reactivation detected by polling; no automatic restart
+PASS: stale notification rejected

@@ -1,0 +1,15 @@
+PASS: composer ID
+PASS: Russian label
+PASS: button outside form
+PASS: initially disabled becomes enabled
+PASS: disabled button
+PASS: voice reused ID
+PASS: two send buttons
+PASS: hidden button
+PASS: unrelated form
+PASS: retained exact command
+PASS: retained edited command
+PASS: different draft
+PASS: real DOM, 6 commands, changing history count, unmarked/CONTINUE, manual stop
+PASS: real DOM, historical count=7, threshold=7, busy=False, transfer at threshold
+PASS: real DOM, historical count=6, threshold=7, busy=False, transfer at threshold

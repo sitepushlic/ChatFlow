@@ -1,0 +1,8 @@
+PASS: terminal pause, reload and explicit disable: **NEED_USER** — требуется установка
+PASS: terminal pause, reload and explicit disable: Дальнейшая разработка заблокирована до проверки.
+PASS: terminal pause, reload and explicit disable: Не могу продолжить без твоего участия.
+PASS: terminal pause, reload and explicit disable: Статус: BLOCKED — нет доступа
+PASS: terminal pause, reload and explicit disable: DONE — задача завершена
+PASS: active reload auto-restores; manual stop remains off
+PASS: terminal reply already on screen before launch/transfer
+RESULT 7/7 PASS

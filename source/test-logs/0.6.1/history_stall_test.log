@@ -1,0 +1,9 @@
+PASS: last 1 -> automatic real scroll -> 7 answers -> same-project transfer before sending
+PASS: idle automatic scan, restore tail, no duplicate IDs, no sends
+PASS: 29 min no transfer, after 30 min same-project transfer while busy
+PASS: changing answer resets the 30-minute clock
+PASS: manual stop prevents automatic transfer
+PASS: quota alert prevents automatic transfer
+PASS: user draft blocks forced transfer
+PASS: computer sleep/large clock jump does not trigger a transfer
+RESULT 8/8 PASS

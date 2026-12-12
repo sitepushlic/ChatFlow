@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: 0619 UI instability signals exact reason and remains deduplicated
+not ok 1 - 0619 UI instability signals exact reason and remains deduplicated
+  ---
+  duration_ms: 14.870226
+  type: 'test'
+  location: '/mnt/data/audit619/original/ChatFlow_Suite_v0.6.18/tests/attention.test.js:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Не подтверждено завершение ответа/. Input:
+    
+    'ChatFlow · Работа приостановлена — открой чат'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ChatFlow · Работа приостановлена — открой чат'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit619/original/ChatFlow_Suite_v0.6.18/tests/attention.test.js:28:213)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 0619 uncertain delivery signals exact reason without triggering any retry
+not ok 2 - 0619 uncertain delivery signals exact reason without triggering any retry
+  ---
+  duration_ms: 2.464472
+  type: 'test'
+  location: '/mnt/data/audit619/original/ChatFlow_Suite_v0.6.18/tests/attention.test.js:29:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Доставка запроса не подтверждена/. Input:
+    
+    'ChatFlow · Работа приостановлена — открой чат'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ChatFlow · Работа приостановлена — открой чат'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit619/original/ChatFlow_Suite_v0.6.18/tests/attention.test.js:29:234)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0619 four distinct problems across four tabs keep a single notice each
+not ok 3 - 0619 four distinct problems across four tabs keep a single notice each
+  ---
+  duration_ms: 10.881125
+  type: 'test'
+  location: '/mnt/data/audit619/original/ChatFlow_Suite_v0.6.18/tests/attention.test.js:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /Не подтверждено завершение ответа/. Input:
+    
+    'ChatFlow · Работа приостановлена — открой чат'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ChatFlow · Работа приостановлена — открой чат'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit619/original/ChatFlow_Suite_v0.6.18/tests/attention.test.js:30:361)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0619 denied system notification still leaves attention count
+ok 4 - 0619 denied system notification still leaves attention count
+  ---
+  duration_ms: 2.063268
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 130.339992

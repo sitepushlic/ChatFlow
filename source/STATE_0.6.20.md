@@ -1,0 +1,2 @@
+# STATE — 0.6.20 RC
+Сравнительный тест пустой страницы проекта: 0.6.19 — 3/13, 0.6.20 — 13/13. Node.js 397/397. Браузерные группы: transfer_continuity 6/6, rollover_recovery 6/6, screenshot_regression 10/10, durable_preferences 5/5, terminal_stop 9/9, network_recovery 12/12. Всего 61 успешный браузерный сценарий с учётом 13 новых. См. RELEASE_0.6.20.md и test-logs/0620. Не подтверждена реальная интеграция.

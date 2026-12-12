@@ -1,0 +1,4 @@
+NAVIGATION_BLOCKED_OR_FAILED: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at https://chatgpt.com/g/g-p-fixture/c/old
+Call log:
+  - navigating to "https://chatgpt.com/g/g-p-fixture/c/old", waiting until "load"
+

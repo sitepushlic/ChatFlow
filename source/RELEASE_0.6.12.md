@@ -1,0 +1,5 @@
+# 0.6.12 RC — Extension context invalidated
+
+Targeted fix: the stale content script recognizes the Chrome API error, retires its loop, cancels local history scanning, releases the document lease, disables the old panel controls and displays an F5 hint. It does not attempt to reconnect a permanently invalidated context, alter user settings, or repeat a request. The script still requires a page reload to load the updated extension. No new permissions or changes to storage schema.
+
+Actual checks: Node 359/359, synthetic Chromium context invalidation 3/3 (idle, active, waiting). The mock Chrome API rejects a promise with the reported error. The exact screenshot stack location differs from the 0.6.11 source; its exact origin is unconfirmed. Actual extension reload, authenticated ChatGPT, and full browser regression are not tested. Old scripts already running before this update cannot be patched retroactively; reload all ChatGPT tabs. Prior known limitations remain, including history branch recount. Not a fully accepted release.

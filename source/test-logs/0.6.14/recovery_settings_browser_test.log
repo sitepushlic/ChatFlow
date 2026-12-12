@@ -1,0 +1,6 @@
+PASS: independent switches and numeric fields save actual policy
+PASS: selected five-minute timer transfers, not fixed 30
+PASS: disabled transfer never opens new chat at 30 minutes
+PASS: progress resets custom timer
+PASS: reset preserves chosen settings
+RESULT 5/5 PASS

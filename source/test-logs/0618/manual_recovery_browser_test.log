@@ -1,0 +1,6 @@
+PASS: uncertain send, manual confirmation resumes without resetting preferences
+PASS: manual confirm during generation attaches, then sends once after completion
+PASS: manual confirmation protects unrelated draft
+PASS: manual confirmation cannot override BLOCKED
+PASS: project command presets fill fields without sending
+5/5 PASS

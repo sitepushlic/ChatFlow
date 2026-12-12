@@ -1,0 +1,2 @@
+# 0.6.22 RC
+Added a user-initiated button to insert a distinct request concerning independent permitted tasks. No automatic resend, automatic restart or navigation on safety block. Existing user drafts, attachment state, active generation and wrong route are protected. Prior settings and permissions unchanged. Node tests: 400/400. Actual content script against Chromium fixtures: 6/6 new cases. Real account not tested; full browser regression not rerun.

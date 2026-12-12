@@ -1,0 +1,22 @@
+PASS: stalled_ru
+PASS: stalled_en
+PASS: generic_error
+PASS: gateway_timeout
+PASS: waiting_forever
+PASS: gone_without_reply
+PASS: gone_with_partial
+PASS: flickering_kind
+PASS: offline_then_online
+PASS: flapping_connection
+PASS: persistent_offline_is_not_timeout
+PASS: successful_late_reply
+PASS: manual_stop_during_error
+PASS: quota_wins_over_network
+PASS: safety_wins_over_network
+PASS: hidden_error_ignored
+PASS: quote_error_ignored
+PASS: before_click_recovery
+PASS: missing_editor_forever
+PASS: dialog_forever
+PASS: dialog_recovers
+RESULT 21/21 PASS

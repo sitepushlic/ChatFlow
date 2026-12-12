@@ -1,0 +1,7 @@
+FAIL: before_confirmation ('paused', 'Адрес текущего проекта изменился или не распознан.')
+FAIL: after_confirmation ('paused', 'Адрес текущего проекта изменился или не распознан.')
+PASS: permanent_old
+PASS: foreign
+PASS: stop
+FAIL: blocked 'terminalStop'
+RESULT 3/6 PASS

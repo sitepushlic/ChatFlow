@@ -1,0 +1,8 @@
+PASS: passive scroll, paused=False
+PASS: passive scroll, paused=True
+PASS: manual recount finishes and releases viewport
+PASS: manual recount cancel
+PASS: active scan stopped, quota=False
+PASS: active scan stopped, quota=True
+PASS: route change cancels manual scan
+RESULT 7/7 PASS

@@ -1,0 +1,13 @@
+PASS: hydration
+PASS: editor_flicker
+PASS: root_editor_flicker
+PASS: plugin_current
+PASS: plugin_root
+PASS: plugin_race
+PASS: focus_stolen
+PASS: false_nav_send
+PASS: trigger_threshold
+PASS: trigger_manual
+PASS: stale_clock
+PASS: stop_priority
+RESULT 12/12 PASS

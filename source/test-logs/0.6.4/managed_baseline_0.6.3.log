@@ -1,0 +1,38 @@
+PASS: linked attempt normal dispatch
+PASS: revoked while waiting never repeats
+PASS: revoked card cannot start
+PASS: revocation at last persist before click
+FAIL: revocation during rollover 
+PASS: explicit unlink clears card
+PASS: failed lifecycle check stops safely
+PASS: persisted note restores on explicit start
+PASS: storage failure stops before another send
+PASS: durable note saved and cleared
+FAIL: carry fresh report to new chat 
+FAIL: missing report clears stale progress 
+FAIL: recognizable secret not transferred Page.evaluate: TypeError: Failed to construct 'URL': Invalid URL
+    at window.__next (eval at evaluate (:290:30), <anonymous>:32:28)
+    at eval (eval at evaluate (:290:30), <anonymous>:1:8)
+    at eval (<anonymous>)
+    at UtilityScript.evaluate (<anonymous>:290:30)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+PASS: blocked report never accepted
+PASS: new card revision clears prior report
+PASS: full then compact
+FAIL: rollover then missing tools 
+PASS: existing 7 responses -> new full task
+PASS: leading BLOCKED
+PASS: NEED_USER
+PASS: DONE awaits human review
+PASS: missing status stops
+PASS: conflicting statuses stop
+PASS: actual quota holds
+PASS: unsaved card protected and saved update
+PASS: other project does not get card
+PASS: config storage failure no fallback
+RESULT 22/27 PASS
+Traceback (most recent call last):
+  File "/mnt/data/fix063/ChatFlow_Suite_v0.6.3/tests/managed_browser_test.py", line 97, in <module>
+    browser.close();print(f'RESULT {passed}/{len(cases)} PASS');assert passed==len(cases)
+                                                                       ^^^^^^^^^^^^^^^^^^
+AssertionError

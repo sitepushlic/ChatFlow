@@ -1,0 +1,5 @@
+PASS: long chat, shifting history: one command within 18 simulated seconds, zero scroll
+PASS: next response: no history gate
+PASS: tail disappears: wait without scroll; returns: resume
+PASS: plain Russian safety card: stop, no repeat or transfer
+PASS: plain English safety card: stop, no repeat or transfer

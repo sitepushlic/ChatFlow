@@ -1,0 +1,10 @@
+PASS: DIL NEED_USER last
+PASS: DIL NEED_USER first
+PASS: DIL DONE
+PASS: DIL BLOCKED
+PASS: DIL conflict
+PASS: native feedback footer NEED_USER
+PASS: native feedback footer DONE
+PASS: legacy status line
+PASS: DIL quoted status stays informational
+RESULT 9/9 PASS

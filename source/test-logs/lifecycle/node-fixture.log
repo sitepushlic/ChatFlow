@@ -1,0 +1,1696 @@
+TAP version 13
+# Subtest: background: tab ownership prevents state write under another identity
+ok 1 - background: tab ownership prevents state write under another identity
+  ---
+  duration_ms: 4.500534
+  type: 'test'
+  ...
+# Subtest: background: state isolated per tab
+ok 2 - background: state isolated per tab
+  ---
+  duration_ms: 4.571995
+  type: 'test'
+  ...
+# Subtest: background: rejects other origins
+ok 3 - background: rejects other origins
+  ---
+  duration_ms: 1.361038
+  type: 'test'
+  ...
+# Subtest: background: rejects subframes
+ok 4 - background: rejects subframes
+  ---
+  duration_ms: 1.220224
+  type: 'test'
+  ...
+# Subtest: background: storage cap enforced
+ok 5 - background: storage cap enforced
+  ---
+  duration_ms: 1.729694
+  type: 'test'
+  ...
+# Subtest: background: tab closure removes handoff state
+ok 6 - background: tab closure removes handoff state
+  ---
+  duration_ms: 3.955121
+  type: 'test'
+  ...
+# Subtest: route project
+ok 7 - route project
+  ---
+  duration_ms: 3.342401
+  type: 'test'
+  ...
+# Subtest: route chat
+ok 8 - route chat
+  ---
+  duration_ms: 0.541295
+  type: 'test'
+  ...
+# Subtest: route other host
+ok 9 - route other host
+  ---
+  duration_ms: 2.588239
+  type: 'test'
+  ...
+# Subtest: route ordinary chat
+ok 10 - route ordinary chat
+  ---
+  duration_ms: 0.276708
+  type: 'test'
+  ...
+# Subtest: route custom GPT
+ok 11 - route custom GPT
+  ---
+  duration_ms: 0.418196
+  type: 'test'
+  ...
+# Subtest: route nested route
+ok 12 - route nested route
+  ---
+  duration_ms: 0.29343
+  type: 'test'
+  ...
+# Subtest: route fake host
+ok 13 - route fake host
+  ---
+  duration_ms: 0.488703
+  type: 'test'
+  ...
+# Subtest: status "Work\\nCONTINUE"
+ok 14 - status "Work\\nCONTINUE"
+  ---
+  duration_ms: 0.727148
+  type: 'test'
+  ...
+# Subtest: status "**DONE**"
+ok 15 - status "**DONE**"
+  ---
+  duration_ms: 0.781393
+  type: 'test'
+  ...
+# Subtest: status "Статус: NEED_USER"
+ok 16 - status "Статус: NEED_USER"
+  ---
+  duration_ms: 0.661313
+  type: 'test'
+  ...
+# Subtest: status "- `BLOCKED`"
+ok 17 - status "- `BLOCKED`"
+  ---
+  duration_ms: 0.308073
+  type: 'test'
+  ...
+# Subtest: status "DONE\\nBut further work"
+ok 18 - status "DONE\\nBut further work"
+  ---
+  duration_ms: 0.12615
+  type: 'test'
+  ...
+# Subtest: status "CONTINUE or DONE"
+ok 19 - status "CONTINUE or DONE"
+  ---
+  duration_ms: 0.10229
+  type: 'test'
+  ...
+# Subtest: status "I will say DONE later"
+ok 20 - status "I will say DONE later"
+  ---
+  duration_ms: 0.188911
+  type: 'test'
+  ...
+# Subtest: status "DONE\\n\\n"
+ok 21 - status "DONE\\n\\n"
+  ---
+  duration_ms: 0.124647
+  type: 'test'
+  ...
+# Subtest: status "TRANSFER_READY"
+ok 22 - status "TRANSFER_READY"
+  ---
+  duration_ms: 0.10979
+  type: 'test'
+  ...
+# Subtest: status "CONTINUE\\nstatus: BLOCKED"
+ok 23 - status "CONTINUE\\nstatus: BLOCKED"
+  ---
+  duration_ms: 0.148562
+  type: 'test'
+  ...
+# Subtest: valid handoff
+ok 24 - valid handoff
+  ---
+  duration_ms: 0.893717
+  type: 'test'
+  ...
+# Subtest: reject empty transfer
+ok 25 - reject empty transfer
+  ---
+  duration_ms: 0.389536
+  type: 'test'
+  ...
+# Subtest: reject missing status
+ok 26 - reject missing status
+  ---
+  duration_ms: 0.147316
+  type: 'test'
+  ...
+# Subtest: reject excessive size
+ok 27 - reject excessive size
+  ---
+  duration_ms: 0.210587
+  type: 'test'
+  ...
+# Subtest: English limit
+ok 28 - English limit
+  ---
+  duration_ms: 2.303649
+  type: 'test'
+  ...
+# Subtest: Russian limit
+ok 29 - Russian limit
+  ---
+  duration_ms: 2.04984
+  type: 'test'
+  ...
+# Subtest: terminal priority
+ok 30 - terminal priority
+  ---
+  duration_ms: 0.153727
+  type: 'test'
+  ...
+# Subtest: unmarked
+ok 31 - unmarked
+  ---
+  duration_ms: 0.494676
+  type: 'test'
+  ...
+# Subtest: interruption
+ok 32 - interruption
+  ---
+  duration_ms: 0.362667
+  type: 'test'
+  ...
+# Subtest: range invalid
+ok 33 - range invalid
+  ---
+  duration_ms: 0.184925
+  type: 'test'
+  ...
+# Subtest: range valid
+ok 34 - range valid
+  ---
+  duration_ms: 0.2054
+  type: 'test'
+  ...
+# Subtest: new prompt exact
+ok 35 - new prompt exact
+  ---
+  duration_ms: 0.121797
+  type: 'test'
+  ...
+# Subtest: work prompt exact
+ok 36 - work prompt exact
+  ---
+  duration_ms: 0.431207
+  type: 'test'
+  ...
+# Subtest: prompt does not require repo
+ok 37 - prompt does not require repo
+  ---
+  duration_ms: 0.52547
+  type: 'test'
+  ...
+# Subtest: project landing route
+ok 38 - project landing route
+  ---
+  duration_ms: 0.186804
+  type: 'test'
+  ...
+# Subtest: full English limit
+ok 39 - full English limit
+  ---
+  duration_ms: 0.818185
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic password: 
+ok 40 - attack secret heuristic password: 
+  ---
+  duration_ms: 0.16418
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic ghp_abcdef
+ok 41 - attack secret heuristic ghp_abcdef
+  ---
+  duration_ms: 0.092966
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic sk-abcdefg
+ok 42 - attack secret heuristic sk-abcdefg
+  ---
+  duration_ms: 0.110892
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic -----BEGIN
+ok 43 - attack secret heuristic -----BEGIN
+  ---
+  duration_ms: 1.635633
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic AKIAABCDEF
+ok 44 - attack secret heuristic AKIAABCDEF
+  ---
+  duration_ms: 0.179024
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic токен: abc
+ok 45 - attack secret heuristic токен: abc
+  ---
+  duration_ms: 0.314826
+  type: 'test'
+  ...
+# Subtest: attack duplicate handoff blocks
+ok 46 - attack duplicate handoff blocks
+  ---
+  duration_ms: 0.223949
+  type: 'test'
+  ...
+# Subtest: attack text after closed block
+ok 47 - attack text after closed block
+  ---
+  duration_ms: 0.389914
+  type: 'test'
+  ...
+# Subtest: normalize only whitespace
+ok 48 - normalize only whitespace
+  ---
+  duration_ms: 0.183242
+  type: 'test'
+  ...
+# Subtest: context only maximum conversation length
+ok 49 - context only maximum conversation length
+  ---
+  duration_ms: 0.079034
+  type: 'test'
+  ...
+# Subtest: context only You've reached the maximum length for this conversation, but you can keep talking by starting a new chat.
+ok 50 - context only You've reached the maximum length for this conversation, but you can keep talking by starting a new chat.
+  ---
+  duration_ms: 0.050289
+  type: 'test'
+  ...
+# Subtest: context only conversation is too long
+ok 51 - context only conversation is too long
+  ---
+  duration_ms: 0.043031
+  type: 'test'
+  ...
+# Subtest: context only context_length_exceeded
+ok 52 - context only context_length_exceeded
+  ---
+  duration_ms: 0.04207
+  type: 'test'
+  ...
+# Subtest: context only Достигнута максимальная длина диалога
+ok 53 - context only Достигнута максимальная длина диалога
+  ---
+  duration_ms: 0.053262
+  type: 'test'
+  ...
+# Subtest: context only Чат слишком длинный
+ok 54 - context only Чат слишком длинный
+  ---
+  duration_ms: 0.049167
+  type: 'test'
+  ...
+# Subtest: context only Контекстное окно исчерпано
+ok 55 - context only Контекстное окно исчерпано
+  ---
+  duration_ms: 0.044713
+  type: 'test'
+  ...
+# Subtest: quota only Usage limit reached
+ok 56 - quota only Usage limit reached
+  ---
+  duration_ms: 0.066458
+  type: 'test'
+  ...
+# Subtest: quota only You have reached your message limit
+ok 57 - quota only You have reached your message limit
+  ---
+  duration_ms: 0.040507
+  type: 'test'
+  ...
+# Subtest: quota only Лимит модели исчерпан
+ok 58 - quota only Лимит модели исчерпан
+  ---
+  duration_ms: 0.039387
+  type: 'test'
+  ...
+# Subtest: quota only Too many requests
+ok 59 - quota only Too many requests
+  ---
+  duration_ms: 0.04025
+  type: 'test'
+  ...
+# Subtest: quota beats context when both present
+ok 60 - quota beats context when both present
+  ---
+  duration_ms: 0.061468
+  type: 'test'
+  ...
+# Subtest: large first turn alone does not trigger transfer
+ok 61 - large first turn alone does not trigger transfer
+  ---
+  duration_ms: 0.087594
+  type: 'test'
+  ...
+# Subtest: seven completed responses trigger default threshold
+ok 62 - seven completed responses trigger default threshold
+  ---
+  duration_ms: 0.096315
+  type: 'test'
+  ...
+# Subtest: six completed responses do not trigger default threshold
+ok 63 - six completed responses do not trigger default threshold
+  ---
+  duration_ms: 0.056528
+  type: 'test'
+  ...
+# Subtest: configured threshold overrides default
+ok 64 - configured threshold overrides default
+  ---
+  duration_ms: 0.205061
+  type: 'test'
+  ...
+# Subtest: explicit status punctuation
+ok 65 - explicit status punctuation
+  ---
+  duration_ms: 0.141427
+  type: 'test'
+  ...
+# Subtest: natural completion
+ok 66 - natural completion
+  ---
+  duration_ms: 0.276257
+  type: 'test'
+  ...
+# Subtest: natural intervention
+ok 67 - natural intervention
+  ---
+  duration_ms: 0.500804
+  type: 'test'
+  ...
+# Subtest: partial success not completion
+ok 68 - partial success not completion
+  ---
+  duration_ms: 0.49996
+  type: 'test'
+  ...
+# Subtest: additional context wording This chat has reached its maximum length
+ok 69 - additional context wording This chat has reached its maximum length
+  ---
+  duration_ms: 0.08363
+  type: 'test'
+  ...
+# Subtest: additional context wording Conversation too long
+ok 70 - additional context wording Conversation too long
+  ---
+  duration_ms: 0.051087
+  type: 'test'
+  ...
+# Subtest: additional context wording Вы достигли максимальной длины этого разговора
+ok 71 - additional context wording Вы достигли максимальной длины этого разговора
+  ---
+  duration_ms: 0.040586
+  type: 'test'
+  ...
+# Subtest: network: screenshot Russian disconnect banner
+ok 72 - network: screenshot Russian disconnect banner
+  ---
+  duration_ms: 0.392606
+  type: 'test'
+  ...
+# Subtest: network: English waiting full response
+ok 73 - network: English waiting full response
+  ---
+  duration_ms: 0.144145
+  type: 'test'
+  ...
+# Subtest: network: offline before send
+ok 74 - network: offline before send
+  ---
+  duration_ms: 0.05868
+  type: 'test'
+  ...
+# Subtest: network: server error
+ok 75 - network: server error
+  ---
+  duration_ms: 0.346526
+  type: 'test'
+  ...
+# Subtest: network: explicit stop is not a network error
+ok 76 - network: explicit stop is not a network error
+  ---
+  duration_ms: 0.447619
+  type: 'test'
+  ...
+# Subtest: network: quota is not a network error
+ok 77 - network: quota is not a network error
+  ---
+  duration_ms: 0.0773
+  type: 'test'
+  ...
+# Subtest: full context contains task and actual tool probe
+ok 78 - full context contains task and actual tool probe
+  ---
+  duration_ms: 6.211138
+  type: 'test'
+  ...
+# Subtest: compact context avoids duplicate card
+ok 79 - compact context avoids duplicate card
+  ---
+  duration_ms: 6.831906
+  type: 'test'
+  ...
+# Subtest: multiline card encoded as single line
+ok 80 - multiline card encoded as single line
+  ---
+  duration_ms: 2.796394
+  type: 'test'
+  ...
+# Subtest: empty enabled card rejected
+ok 81 - empty enabled card rejected
+  ---
+  duration_ms: 0.38711
+  type: 'test'
+  ...
+# Subtest: disabled card can be empty
+ok 82 - disabled card can be empty
+  ---
+  duration_ms: 7.917156
+  type: 'test'
+  ...
+# Subtest: oversize context rejected without truncation
+ok 83 - oversize context rejected without truncation
+  ---
+  duration_ms: 1.848021
+  type: 'test'
+  ...
+# Subtest: secret is rejected
+ok 84 - secret is rejected
+  ---
+  duration_ms: 1.780679
+  type: 'test'
+  ...
+# Subtest: control character is rejected
+ok 85 - control character is rejected
+  ---
+  duration_ms: 0.160733
+  type: 'test'
+  ...
+# Subtest: status: BLOCKED BLOCKED\\nНет GitHub. 
+ok 86 - status: BLOCKED BLOCKED\\nНет GitHub. 
+  ---
+  duration_ms: 0.821699
+  type: 'test'
+  ...
+# Subtest: status: CONTINUE Тест выполнен.\\nCONTI
+ok 87 - status: CONTINUE Тест выполнен.\\nCONTI
+  ---
+  duration_ms: 2.220026
+  type: 'test'
+  ...
+# Subtest: status: DONE Результат\\nСтатус: DO
+ok 88 - status: DONE Результат\\nСтатус: DO
+  ---
+  duration_ms: 0.230419
+  type: 'test'
+  ...
+# Subtest: status: NEED_USER Требуется действие\\nN
+ok 89 - status: NEED_USER Требуется действие\\nN
+  ---
+  duration_ms: 0.089119
+  type: 'test'
+  ...
+# Subtest: status: UNMARKED В тексте упоминается
+ok 90 - status: UNMARKED В тексте упоминается
+  ---
+  duration_ms: 0.07381
+  type: 'test'
+  ...
+# Subtest: status: AMBIGUOUS BLOCKED\\nОшибка\\nCONTI
+ok 91 - status: AMBIGUOUS BLOCKED\\nОшибка\\nCONTI
+  ---
+  duration_ms: 0.060148
+  type: 'test'
+  ...
+# Subtest: status: UNMARKED Только отчёт без ста
+ok 92 - status: UNMARKED Только отчёт без ста
+  ---
+  duration_ms: 0.049406
+  type: 'test'
+  ...
+# Subtest: capsule contains exact run, role and criteria
+ok 93 - capsule contains exact run, role and criteria
+  ---
+  duration_ms: 13.532668
+  type: 'test'
+  ...
+# Subtest: paused project cannot produce capsule
+ok 94 - paused project cannot produce capsule
+  ---
+  duration_ms: 0.585866
+  type: 'test'
+  ...
+# Subtest: completed task cannot be linked as current
+ok 95 - completed task cannot be linked as current
+  ---
+  duration_ms: 0.387722
+  type: 'test'
+  ...
+# Subtest: capsule rejects stale run
+ok 96 - capsule rejects stale run
+  ---
+  duration_ms: 0.349779
+  type: 'test'
+  ...
+# Subtest: worker scoped card survives unrelated session changes
+ok 97 - worker scoped card survives unrelated session changes
+  ---
+  duration_ms: 19.233827
+  type: 'test'
+  ...
+# Subtest: worker rejects stale config revision
+ok 98 - worker rejects stale config revision
+  ---
+  duration_ms: 20.749576
+  type: 'test'
+  ...
+# Subtest: worker rejects untrusted sender and subframe
+ok 99 - worker rejects untrusted sender and subframe
+  ---
+  duration_ms: 1.211618
+  type: 'test'
+  ...
+# Subtest: worker rejects edit during active cycle
+ok 100 - worker rejects edit during active cycle
+  ---
+  duration_ms: 8.257556
+  type: 'test'
+  ...
+# Subtest: Studio binding verifies current project and task revision
+ok 101 - Studio binding verifies current project and task revision
+  ---
+  duration_ms: 15.911953
+  type: 'test'
+  ...
+# Subtest: Studio binding refuses active project in another tab
+ok 102 - Studio binding refuses active project in another tab
+  ---
+  duration_ms: 17.065596
+  type: 'test'
+  ...
+# Subtest: completed progress report has three exact fields
+ok 103 - completed progress report has three exact fields
+  ---
+  duration_ms: 5.192561
+  type: 'test'
+  ...
+# Subtest: no progress report from blocked, done or ambiguous response
+ok 104 - no progress report from blocked, done or ambiguous response
+  ---
+  duration_ms: 0.366971
+  type: 'test'
+  ...
+# Subtest: no partial, malformed, quoted or duplicate progress report
+ok 105 - no partial, malformed, quoted or duplicate progress report
+  ---
+  duration_ms: 0.182476
+  type: 'test'
+  ...
+# Subtest: reject oversized, control character and recognizable secret fields
+ok 106 - reject oversized, control character and recognizable secret fields
+  ---
+  duration_ms: 0.199225
+  type: 'test'
+  ...
+# Subtest: scope and revision match mandatory
+ok 107 - scope and revision match mandatory
+  ---
+  duration_ms: 5.820778
+  type: 'test'
+  ...
+# Subtest: untrusted progress is separate from unchanged approved card
+ok 108 - untrusted progress is separate from unchanged approved card
+  ---
+  duration_ms: 0.233745
+  type: 'test'
+  ...
+# Subtest: progress from different revision never enters prompt
+ok 109 - progress from different revision never enters prompt
+  ---
+  duration_ms: 0.098639
+  type: 'test'
+  ...
+# Subtest: invalid persisted progress payload is not transferred
+ok 110 - invalid persisted progress payload is not transferred
+  ---
+  duration_ms: 0.332664
+  type: 'test'
+  ...
+# Subtest: confirmed progress stored locally and isolated from other scopes
+ok 111 - confirmed progress stored locally and isolated from other scopes
+  ---
+  duration_ms: 19.988432
+  type: 'test'
+  ...
+# Subtest: new card revision clears durable progress
+ok 112 - new card revision clears durable progress
+  ---
+  duration_ms: 14.3367
+  type: 'test'
+  ...
+# Subtest: older revision cannot update newer card
+ok 113 - older revision cannot update newer card
+  ---
+  duration_ms: 17.61527
+  type: 'test'
+  ...
+# Subtest: stale message and wrong tab rejected
+ok 114 - stale message and wrong tab rejected
+  ---
+  duration_ms: 18.02282
+  type: 'test'
+  ...
+# Subtest: not confirmed, terminal, inactive or changed source route rejected
+ok 115 - not confirmed, terminal, inactive or changed source route rejected
+  ---
+  duration_ms: 41.797339
+  type: 'test'
+  ...
+# Subtest: invalid persisted progress cannot overwrite confirmed record
+ok 116 - invalid persisted progress cannot overwrite confirmed record
+  ---
+  duration_ms: 10.19901
+  type: 'test'
+  ...
+# Subtest: completed unmarked summary clears previous note without changing card
+ok 117 - completed unmarked summary clears previous note without changing card
+  ---
+  duration_ms: 4.315538
+  type: 'test'
+  ...
+# Subtest: card cannot be edited from another tab of active project
+ok 118 - card cannot be edited from another tab of active project
+  ---
+  duration_ms: 6.538563
+  type: 'test'
+  ...
+# Subtest: initial NEED_USER is informational, not a stop
+ok 119 - initial NEED_USER is informational, not a stop
+  ---
+  duration_ms: 58.02895
+  type: 'test'
+  ...
+# Subtest: quota alert stops before sending
+ok 120 - quota alert stops before sending
+  ---
+  duration_ms: 5.849437
+  type: 'test'
+  ...
+# Subtest: navigation to another chat in same project stops
+ok 121 - navigation to another chat in same project stops
+  ---
+  duration_ms: 3.665844
+  type: 'test'
+  ...
+# Subtest: manual stop prevents submission
+ok 122 - manual stop prevents submission
+  ---
+  duration_ms: 6.529365
+  type: 'test'
+  ...
+# Subtest: unmarked reply continues the loop
+ok 123 - unmarked reply continues the loop
+  ---
+  duration_ms: 17.788554
+  type: 'test'
+  ...
+# Subtest: attack: existing draft never overwritten
+ok 124 - attack: existing draft never overwritten
+  ---
+  duration_ms: 5.884336
+  type: 'test'
+  ...
+# Subtest: attack: another user message during generation
+ok 125 - attack: another user message during generation
+  ---
+  duration_ms: 11.08958
+  type: 'test'
+  ...
+# Subtest: attack: matching prefix but different full command
+ok 126 - attack: matching prefix but different full command
+  ---
+  duration_ms: 31.923231
+  type: 'test'
+  ...
+# Subtest: attack: interrupted partial reply ending CONTINUE
+ok 127 - attack: interrupted partial reply ending CONTINUE
+  ---
+  duration_ms: 15.871465
+  type: 'test'
+  ...
+# Subtest: attack: storage failure before send
+ok 128 - attack: storage failure before send
+  ---
+  duration_ms: 7.796304
+  type: 'test'
+  ...
+# Subtest: attack: storage failure immediately before next send
+ok 129 - attack: storage failure immediately before next send
+  ---
+  duration_ms: 14.948707
+  type: 'test'
+  ...
+# Subtest: long generation remains active, no repeat
+ok 130 - long generation remains active, no repeat
+  ---
+  duration_ms: 12.511682
+  type: 'test'
+  ...
+# Subtest: attack: reload in flight must not resend
+ok 131 - attack: reload in flight must not resend
+  ---
+  duration_ms: 26.737313
+  type: 'test'
+  ...
+# Subtest: attack: quota mid generation
+ok 132 - attack: quota mid generation
+  ---
+  duration_ms: 10.770079
+  type: 'test'
+  ...
+# Subtest: attack: cross project navigation
+ok 133 - attack: cross project navigation
+  ---
+  duration_ms: 11.573502
+  type: 'test'
+  ...
+# Subtest: transfer-ready is informational
+ok 134 - transfer-ready is informational
+  ---
+  duration_ms: 15.294701
+  type: 'test'
+  ...
+# Subtest: attack: duplicate start does not double send
+ok 135 - attack: duplicate start does not double send
+  ---
+  duration_ms: 10.425809
+  type: 'test'
+  ...
+# Subtest: attack: script-generated click cannot start dispatch
+ok 136 - attack: script-generated click cannot start dispatch
+  ---
+  duration_ms: 3.319971
+  type: 'test'
+  ...
+# Subtest: attack: script-generated stop or reset cannot alter run
+ok 137 - attack: script-generated stop or reset cannot alter run
+  ---
+  duration_ms: 18.855434
+  type: 'test'
+  ...
+# Subtest: exact commands and manual rollover, new project chat, continue after DONE
+ok 138 - exact commands and manual rollover, new project chat, continue after DONE
+  ---
+  duration_ms: 18.03127
+  type: 'test'
+  ...
+# Subtest: hard context at first turn rolls immediately, exact new prompt
+ok 139 - hard context at first turn rolls immediately, exact new prompt
+  ---
+  duration_ms: 8.252834
+  type: 'test'
+  ...
+# Subtest: context after submission and no answer rolls without duplicate work
+ok 140 - context after submission and no answer rolls without duplicate work
+  ---
+  duration_ms: 9.782119
+  type: 'test'
+  ...
+# Subtest: large response alone does not override configured response count
+ok 141 - large response alone does not override configured response count
+  ---
+  duration_ms: 15.432953
+  type: 'test'
+  ...
+# Subtest: attack: quota and context simultaneous never create chat
+ok 142 - attack: quota and context simultaneous never create chat
+  ---
+  duration_ms: 6.230891
+  type: 'test'
+  ...
+# Subtest: attack: context notice remains on project page, no migration loop
+ok 143 - attack: context notice remains on project page, no migration loop
+  ---
+  duration_ms: 6.492639
+  type: 'test'
+  ...
+# Subtest: attack: context error while generating waits for end
+ok 144 - attack: context error while generating waits for end
+  ---
+  duration_ms: 10.685388
+  type: 'test'
+  ...
+# Subtest: attack: context with manual draft stops
+ok 145 - attack: context with manual draft stops
+  ---
+  duration_ms: 5.487247
+  type: 'test'
+  ...
+# Subtest: context with DONE still migrates
+ok 146 - context with DONE still migrates
+  ---
+  duration_ms: 6.684774
+  type: 'test'
+  ...
+# Subtest: attack: context quoted in work answer is not UI alert
+ok 147 - attack: context quoted in work answer is not UI alert
+  ---
+  duration_ms: 8.892401
+  type: 'test'
+  ...
+# Subtest: attack: context on new chat after submission pauses
+ok 148 - attack: context on new chat after submission pauses
+  ---
+  duration_ms: 6.429682
+  type: 'test'
+  ...
+# Subtest: identical answers do not stop manual-only mode
+ok 149 - identical answers do not stop manual-only mode
+  ---
+  duration_ms: 16.354246
+  type: 'test'
+  ...
+# Subtest: attack: context with another user command does not migrate
+ok 150 - attack: context with another user command does not migrate
+  ---
+  duration_ms: 8.922161
+  type: 'test'
+  ...
+# Subtest: already running long answer does not trigger a repeat
+ok 151 - already running long answer does not trigger a repeat
+  ---
+  duration_ms: 5.080866
+  type: 'test'
+  ...
+# Subtest: rich editor with visual placeholder is empty, sends exact prompt
+ok 152 - rich editor with visual placeholder is empty, sends exact prompt
+  ---
+  duration_ms: 7.604714
+  type: 'test'
+  ...
+# Subtest: hidden backing textarea plus real rich editor sends once
+ok 153 - hidden backing textarea plus real rich editor sends once
+  ---
+  duration_ms: 5.767807
+  type: 'test'
+  ...
+# Subtest: non-editable prompt wrapper does not replace actual editor
+ok 154 - non-editable prompt wrapper does not replace actual editor
+  ---
+  duration_ms: 5.095496
+  type: 'test'
+  ...
+# Subtest: real rich text draft is not overwritten
+ok 155 - real rich text draft is not overwritten
+  ---
+  duration_ms: 4.557816
+  type: 'test'
+  ...
+# Subtest: attachment-only draft is protected
+ok 156 - attachment-only draft is protected
+  ---
+  duration_ms: 4.866438
+  type: 'test'
+  ...
+# Subtest: ambiguous editors stop without sending
+ok 157 - ambiguous editors stop without sending
+  ---
+  duration_ms: 4.146399
+  type: 'test'
+  ...
+# Subtest: missing editor has a distinct diagnostic
+ok 158 - missing editor has a distinct diagnostic
+  ---
+  duration_ms: 7.037976
+  type: 'test'
+  ...
+# Subtest: rich editor with invisible empty marker sends
+ok 159 - rich editor with invisible empty marker sends
+  ---
+  duration_ms: 6.776208
+  type: 'test'
+  ...
+# Subtest: attachment-only draft prevents rollover
+ok 160 - attachment-only draft prevents rollover
+  ---
+  duration_ms: 9.428261
+  type: 'test'
+  ...
+# Subtest: send button variant: id
+ok 161 - send button variant: id
+  ---
+  duration_ms: 6.213815
+  type: 'test'
+  ...
+# Subtest: send button variant: aria-ru
+ok 162 - send button variant: aria-ru
+  ---
+  duration_ms: 11.99834
+  type: 'test'
+  ...
+# Subtest: send button variant: aria-en
+ok 163 - send button variant: aria-en
+  ---
+  duration_ms: 11.15847
+  type: 'test'
+  ...
+# Subtest: send button variant: title-ru
+ok 164 - send button variant: title-ru
+  ---
+  duration_ms: 8.14328
+  type: 'test'
+  ...
+# Subtest: send button variant: composer-testid
+ok 165 - send button variant: composer-testid
+  ---
+  duration_ms: 6.76005
+  type: 'test'
+  ...
+# Subtest: send button beside form
+ok 166 - send button beside form
+  ---
+  duration_ms: 4.820629
+  type: 'test'
+  ...
+# Subtest: attack: unknown button not clicked
+ok 167 - attack: unknown button not clicked
+  ---
+  duration_ms: 9.179761
+  type: 'test'
+  ...
+# Subtest: attack: disabled button not clicked
+ok 168 - attack: disabled button not clicked
+  ---
+  duration_ms: 13.250632
+  type: 'test'
+  ...
+# Subtest: attack: ariaDisabled button not clicked
+ok 169 - attack: ariaDisabled button not clicked
+  ---
+  duration_ms: 15.111737
+  type: 'test'
+  ...
+# Subtest: attack: hidden button not clicked
+ok 170 - attack: hidden button not clicked
+  ---
+  duration_ms: 8.771865
+  type: 'test'
+  ...
+# Subtest: attack: voice button not clicked
+ok 171 - attack: voice button not clicked
+  ---
+  duration_ms: 11.303654
+  type: 'test'
+  ...
+# Subtest: attack: duplicate button not clicked
+ok 172 - attack: duplicate button not clicked
+  ---
+  duration_ms: 11.431847
+  type: 'test'
+  ...
+# Subtest: attack: stop control means active generation, no click or draft
+ok 173 - attack: stop control means active generation, no click or draft
+  ---
+  duration_ms: 6.267837
+  type: 'test'
+  ...
+# Subtest: regression screenshot: exact retained work draft is adopted only on trusted start
+ok 174 - regression screenshot: exact retained work draft is adopted only on trusted start
+  ---
+  duration_ms: 6.27536
+  type: 'test'
+  ...
+# Subtest: attack: prefix/suffix draft not adopted
+ok 175 - attack: prefix/suffix draft not adopted
+  ---
+  duration_ms: 5.325462
+  type: 'test'
+  ...
+# Subtest: attack: exact command with attachment not adopted
+ok 176 - attack: exact command with attachment not adopted
+  ---
+  duration_ms: 8.863266
+  type: 'test'
+  ...
+# Subtest: attack: edit after trusted start blocks adoption
+ok 177 - attack: edit after trusted start blocks adoption
+  ---
+  duration_ms: 9.675603
+  type: 'test'
+  ...
+# Subtest: exact work draft accepted even after DONE
+ok 178 - exact work draft accepted even after DONE
+  ---
+  duration_ms: 5.989294
+  type: 'test'
+  ...
+# Subtest: force rollover after one completed response (not before)
+ok 179 - force rollover after one completed response (not before)
+  ---
+  duration_ms: 14.341872
+  type: 'test'
+  ...
+# Subtest: attack: forced rollover does not override account quota
+ok 180 - attack: forced rollover does not override account quota
+  ---
+  duration_ms: 5.685181
+  type: 'test'
+  ...
+# Subtest: context exhaustion overrides forced threshold with retained work draft
+ok 181 - context exhaustion overrides forced threshold with retained work draft
+  ---
+  duration_ms: 6.830503
+  type: 'test'
+  ...
+# Subtest: attack: unconfirmed click cannot repeat on explicit restart
+ok 182 - attack: unconfirmed click cannot repeat on explicit restart
+  ---
+  duration_ms: 29.972031
+  type: 'test'
+  ...
+# Subtest: attack: unconfirmed click cannot repeat after page reload
+ok 183 - attack: unconfirmed click cannot repeat after page reload
+  ---
+  duration_ms: 49.203754
+  type: 'test'
+  ...
+# Subtest: completed counter includes old answer and increases after completion
+ok 184 - completed counter includes old answer and increases after completion
+  ---
+  duration_ms: 20.282123
+  type: 'test'
+  ...
+# Subtest: threshold two waits for two completed answers
+ok 185 - threshold two waits for two completed answers
+  ---
+  duration_ms: 27.727714
+  type: 'test'
+  ...
+# Subtest: user threshold saved while idle
+ok 186 - user threshold saved while idle
+  ---
+  duration_ms: 9.261262
+  type: 'test'
+  ...
+# Subtest: virtualized transcript confirms delivery by message ID and waits through generation
+ok 187 - virtualized transcript confirms delivery by message ID and waits through generation
+  ---
+  duration_ms: 40.084659
+  type: 'test'
+  ...
+# Subtest: virtualized transcript detects foreign user message
+ok 188 - virtualized transcript detects foreign user message
+  ---
+  duration_ms: 11.028793
+  type: 'test'
+  ...
+# Subtest: text never controls dispatcher: DONE
+ok 189 - text never controls dispatcher: DONE
+  ---
+  duration_ms: 17.694764
+  type: 'test'
+  ...
+# Subtest: text never controls dispatcher: NEED_USER
+ok 190 - text never controls dispatcher: NEED_USER
+  ---
+  duration_ms: 17.030009
+  type: 'test'
+  ...
+# Subtest: text never controls dispatcher: BLOCKED
+ok 191 - text never controls dispatcher: BLOCKED
+  ---
+  duration_ms: 20.005804
+  type: 'test'
+  ...
+# Subtest: text never controls dispatcher: CONTINUE
+ok 192 - text never controls dispatcher: CONTINUE
+  ---
+  duration_ms: 16.994754
+  type: 'test'
+  ...
+# Subtest: text never controls dispatcher: Лимит модели обсуждался
+ok 193 - text never controls dispatcher: Лимит модели обсуждался
+  ---
+  duration_ms: 19.549265
+  type: 'test'
+  ...
+# Subtest: text never controls dispatcher: Ответ без статуса
+ok 194 - text never controls dispatcher: Ответ без статуса
+  ---
+  duration_ms: 22.63592
+  type: 'test'
+  ...
+# Subtest: 10 commands, 4 rollovers, until explicit stop
+ok 195 - 10 commands, 4 rollovers, until explicit stop
+  ---
+  duration_ms: 123.733319
+  type: 'test'
+  ...
+# Subtest: more than 200 work commands, no artificial run cap
+ok 196 - more than 200 work commands, no artificial run cap
+  ---
+  duration_ms: 2023.833254
+  type: 'test'
+  ...
+# Subtest: seven prior answers: transfer before any extra work command
+ok 197 - seven prior answers: transfer before any extra work command
+  ---
+  duration_ms: 19.259212
+  type: 'test'
+  ...
+# Subtest: six prior answers: one work command then transfer at seventh completed answer
+ok 198 - six prior answers: one work command then transfer at seventh completed answer
+  ---
+  duration_ms: 41.681936
+  type: 'test'
+  ...
+# Subtest: nine prior answers and threshold seven: immediately transfer
+ok 199 - nine prior answers and threshold seven: immediately transfer
+  ---
+  duration_ms: 24.733258
+  type: 'test'
+  ...
+# Subtest: manual in-progress answer excluded until it finishes
+ok 200 - manual in-progress answer excluded until it finishes
+  ---
+  duration_ms: 23.812508
+  type: 'test'
+  ...
+# Subtest: multiple assistant fragments after one user counted once
+ok 201 - multiple assistant fragments after one user counted once
+  ---
+  duration_ms: 4.010739
+  type: 'test'
+  ...
+# Subtest: unanswered user message not counted
+ok 202 - unanswered user message not counted
+  ---
+  duration_ms: 4.040717
+  type: 'test'
+  ...
+# Subtest: stop and restart does not reset six historical answers
+ok 203 - stop and restart does not reset six historical answers
+  ---
+  duration_ms: 37.633363
+  type: 'test'
+  ...
+# Subtest: reload preserves accumulated count with virtual history
+ok 204 - reload preserves accumulated count with virtual history
+  ---
+  duration_ms: 32.364993
+  type: 'test'
+  ...
+# Subtest: missing message IDs: initial count plus confirmed new answer, no double count
+ok 205 - missing message IDs: initial count plus confirmed new answer, no double count
+  ---
+  duration_ms: 29.002575
+  type: 'test'
+  ...
+# Subtest: quota at existing threshold prevents transfer
+ok 206 - quota at existing threshold prevents transfer
+  ---
+  duration_ms: 19.755034
+  type: 'test'
+  ...
+# Subtest: context exhaustion triggers transfer before seven
+ok 207 - context exhaustion triggers transfer before seven
+  ---
+  duration_ms: 12.630398
+  type: 'test'
+  ...
+# Subtest: no-ID history collapses after four replies; fifth command completes, then transfer at seven
+ok 208 - no-ID history collapses after four replies; fifth command completes, then transfer at seven
+  ---
+  duration_ms: 51.615197
+  type: 'test'
+  ...
+# Subtest: no-ID virtual history: equal counts do not prevent confirmation or completion
+ok 209 - no-ID virtual history: equal counts do not prevent confirmation or completion
+  ---
+  duration_ms: 22.485288
+  type: 'test'
+  ...
+# Subtest: unconfirmed identical text and no new node must not be accepted
+ok 210 - unconfirmed identical text and no new node must not be accepted
+  ---
+  duration_ms: 26.511649
+  type: 'test'
+  ...
+# Subtest: completed response discovered after browser sleeps 46 minutes is not timed out
+ok 211 - completed response discovered after browser sleeps 46 minutes is not timed out
+  ---
+  duration_ms: 25.201533
+  type: 'test'
+  ...
+# Subtest: initial completed history after 46 minute timer gap still starts
+ok 212 - initial completed history after 46 minute timer gap still starts
+  ---
+  duration_ms: 9.961375
+  type: 'test'
+  ...
+# Subtest: attack: older history hydration after failed click with identical last text is not delivery
+ok 213 - attack: older history hydration after failed click with identical last text is not delivery
+  ---
+  duration_ms: 39.72579
+  type: 'test'
+  ...
+# Subtest: audit: fast completed reply between polls with virtualized user bubbles and reply IDs
+ok 214 - audit: fast completed reply between polls with virtualized user bubbles and reply IDs
+  ---
+  duration_ms: 32.384559
+  type: 'test'
+  ...
+# Subtest: audit: uncertain click remains locked despite hydration of older messages
+ok 215 - audit: uncertain click remains locked despite hydration of older messages
+  ---
+  duration_ms: 46.94547
+  type: 'test'
+  ...
+# Subtest: audit: 70 replies across 10 rollovers, reload after every fifth confirmed command
+ok 216 - audit: 70 replies across 10 rollovers, reload after every fifth confirmed command
+  ---
+  duration_ms: 679.801057
+  type: 'test'
+  ...
+# Subtest: audit: explicit stop during queued rollover prevents further commands
+ok 217 - audit: explicit stop during queued rollover prevents further commands
+  ---
+  duration_ms: 55.973086
+  type: 'test'
+  ...
+# Subtest: зависимости блокируют преждевременный запуск
+ok 218 - зависимости блокируют преждевременный запуск
+  ---
+  duration_ms: 3.716407
+  type: 'test'
+  ...
+# Subtest: граф разработки с двумя параллельными проверками
+ok 219 - граф разработки с двумя параллельными проверками
+  ---
+  duration_ms: 2.623864
+  type: 'test'
+  ...
+# Subtest: результат модели не равен приёмке
+ok 220 - результат модели не равен приёмке
+  ---
+  duration_ms: 0.510833
+  type: 'test'
+  ...
+# Subtest: устаревший результат отвергается
+ok 221 - устаревший результат отвергается
+  ---
+  duration_ms: 0.3522
+  type: 'test'
+  ...
+# Subtest: три сбоя блокируют задачу до ручного разрешения
+ok 222 - три сбоя блокируют задачу до ручного разрешения
+  ---
+  duration_ms: 1.651884
+  type: 'test'
+  ...
+# Subtest: пауза не отменяет сохранение начатого результата
+ok 223 - пауза не отменяет сохранение начатого результата
+  ---
+  duration_ms: 0.308625
+  type: 'test'
+  ...
+# Subtest: смена исполнителя не стирает принятые зависимости
+ok 224 - смена исполнителя не стирает принятые зависимости
+  ---
+  duration_ms: 0.637324
+  type: 'test'
+  ...
+# Subtest: конфликт ревизий отклоняется
+ok 225 - конфликт ревизий отклоняется
+  ---
+  duration_ms: 0.412751
+  type: 'test'
+  ...
+# Subtest: круговые зависимости отклоняются при импорте
+ok 226 - круговые зависимости отклоняются при импорте
+  ---
+  duration_ms: 0.706701
+  type: 'test'
+  ...
+# Subtest: неизвестная зависимость отклоняется
+ok 227 - неизвестная зависимость отклоняется
+  ---
+  duration_ms: 0.639568
+  type: 'test'
+  ...
+# Subtest: контекст восстанавливается из резервной копии
+ok 228 - контекст восстанавливается из резервной копии
+  ---
+  duration_ms: 0.597076
+  type: 'test'
+  ...
+# Subtest: исследование и контент имеют разные шаблоны
+ok 229 - исследование и контент имеют разные шаблоны
+  ---
+  duration_ms: 0.268592
+  type: 'test'
+  ...
+# Subtest: два проекта изолированы
+ok 230 - два проекта изолированы
+  ---
+  duration_ms: 1.651323
+  type: 'test'
+  ...
+# Subtest: запрещено повторно принимать уже принятый результат
+ok 231 - запрещено повторно принимать уже принятый результат
+  ---
+  duration_ms: 0.475021
+  type: 'test'
+  ...
+# Subtest: передача содержит только принятые зависимости, не соседние задачи
+ok 232 - передача содержит только принятые зависимости, не соседние задачи
+  ---
+  duration_ms: 0.813736
+  type: 'test'
+  ...
+# Subtest: контрольная точка переносится и сохраняется в резервной копии
+ok 233 - контрольная точка переносится и сохраняется в резервной копии
+  ---
+  duration_ms: 0.482737
+  type: 'test'
+  ...
+# Subtest: устаревшая попытка не может менять контрольную точку
+ok 234 - устаревшая попытка не может менять контрольную точку
+  ---
+  duration_ms: 0.291161
+  type: 'test'
+  ...
+# Subtest: контрольная точка не открывает зависимые задачи
+ok 235 - контрольная точка не открывает зависимые задачи
+  ---
+  duration_ms: 0.256826
+  type: 'test'
+  ...
+# Subtest: dead heartbeat recovers once
+ok 236 - dead heartbeat recovers once
+  ---
+  duration_ms: 2.655329
+  type: 'test'
+  ...
+# Subtest: healthy page never reloads
+ok 237 - healthy page never reloads
+  ---
+  duration_ms: 0.23725
+  type: 'test'
+  ...
+# Subtest: live renderer but idle UI stalled
+ok 238 - live renderer but idle UI stalled
+  ---
+  duration_ms: 0.319417
+  type: 'test'
+  ...
+# Subtest: busy live renderer 29 minutes
+ok 239 - busy live renderer 29 minutes
+  ---
+  duration_ms: 0.236319
+  type: 'test'
+  ...
+# Subtest: busy live renderer 31 minutes warns without reload
+ok 240 - busy live renderer 31 minutes warns without reload
+  ---
+  duration_ms: 0.433707
+  type: 'test'
+  ...
+# Subtest: busy opt-in recovery
+ok 241 - busy opt-in recovery
+  ---
+  duration_ms: 0.187977
+  type: 'test'
+  ...
+# Subtest: old opt-in cannot override current setting
+ok 242 - old opt-in cannot override current setting
+  ---
+  duration_ms: 0.185559
+  type: 'test'
+  ...
+# Subtest: dead renderer during generation
+ok 243 - dead renderer during generation
+  ---
+  duration_ms: 0.158105
+  type: 'test'
+  ...
+# Subtest: draft, attachment or alert protects page
+ok 244 - draft, attachment or alert protects page
+  ---
+  duration_ms: 0.672736
+  type: 'test'
+  ...
+# Subtest: stale phase cannot authorize reload
+ok 245 - stale phase cannot authorize reload
+  ---
+  duration_ms: 0.65935
+  type: 'test'
+  ...
+# Subtest: already attempted recovery
+ok 246 - already attempted recovery
+  ---
+  duration_ms: 1.614513
+  type: 'test'
+  ...
+# Subtest: recovery grace
+ok 247 - recovery grace
+  ---
+  duration_ms: 0.187471
+  type: 'test'
+  ...
+# Subtest: loading navigation protected
+ok 248 - loading navigation protected
+  ---
+  duration_ms: 0.104939
+  type: 'test'
+  ...
+# Subtest: foreign chat protected
+ok 249 - foreign chat protected
+  ---
+  duration_ms: 0.105562
+  type: 'test'
+  ...
+# Subtest: foreign project protected
+ok 250 - foreign project protected
+  ---
+  duration_ms: 0.092599
+  type: 'test'
+  ...
+# Subtest: manual stop protected
+ok 251 - manual stop protected
+  ---
+  duration_ms: 0.078875
+  type: 'test'
+  ...
+# Subtest: pre-click protected
+ok 252 - pre-click protected
+  ---
+  duration_ms: 0.108053
+  type: 'test'
+  ...
+# Subtest: unconfirmed click eligible for safe refresh
+ok 253 - unconfirmed click eligible for safe refresh
+  ---
+  duration_ms: 0.106552
+  type: 'test'
+  ...
+# Subtest: transfer protected
+ok 254 - transfer protected
+  ---
+  duration_ms: 0.150355
+  type: 'test'
+  ...
+# Subtest: missing route pulse
+ok 255 - missing route pulse
+  ---
+  duration_ms: 0.319083
+  type: 'test'
+  ...
+# Subtest: progress resets clock but not recovery budget
+ok 256 - progress resets clock but not recovery budget
+  ---
+  duration_ms: 0.229145
+  type: 'test'
+  ...
+# Subtest: actual worker alarm reloads once, keeps pending click, then waits for progress
+ok 257 - actual worker alarm reloads once, keeps pending click, then waits for progress
+  ---
+  duration_ms: 9.127701
+  type: 'test'
+  ...
+# Subtest: worker disarms after manual stop even with stale pulse
+ok 258 - worker disarms after manual stop even with stale pulse
+  ---
+  duration_ms: 2.634759
+  type: 'test'
+  ...
+# Subtest: worker checks route and protects busy page with fresh pulses
+ok 259 - worker checks route and protects busy page with fresh pulses
+  ---
+  duration_ms: 10.902552
+  type: 'test'
+  ...
+# Subtest: audit: overlapping watchdog alarms cannot consume two reloads
+ok 260 - audit: overlapping watchdog alarms cannot consume two reloads
+  ---
+  duration_ms: 2.986857
+  type: 'test'
+  ...
+# Subtest: audit: two projects keep independent watchdog budgets and route guards
+ok 261 - audit: two projects keep independent watchdog budgets and route guards
+  ---
+  duration_ms: 3.582394
+  type: 'test'
+  ...
+# Subtest: offline browser never reloads even with stale healthy pulse
+ok 262 - offline browser never reloads even with stale healthy pulse
+  ---
+  duration_ms: 0.182815
+  type: 'test'
+  ...
+# Subtest: fresh offline pulse defers reload
+ok 263 - fresh offline pulse defers reload
+  ---
+  duration_ms: 0.128869
+  type: 'test'
+  ...
+# Subtest: dead offline renderer may recover after browser reports online
+ok 264 - dead offline renderer may recover after browser reports online
+  ---
+  duration_ms: 0.120016
+  type: 'test'
+  ...
+# Subtest: explicit connection lost: wait five minutes before reload
+ok 265 - explicit connection lost: wait five minutes before reload
+  ---
+  duration_ms: 0.10865
+  type: 'test'
+  ...
+# Subtest: explicit connection lost with no progress can recover after five minutes
+ok 266 - explicit connection lost with no progress can recover after five minutes
+  ---
+  duration_ms: 0.407566
+  type: 'test'
+  ...
+# Subtest: network error still protects draft
+ok 267 - network error still protects draft
+  ---
+  duration_ms: 0.115339
+  type: 'test'
+  ...
+# Subtest: network recovery budget remains bounded
+ok 268 - network recovery budget remains bounded
+  ---
+  duration_ms: 0.112451
+  type: 'test'
+  ...
+# Subtest: network verification can recover
+ok 269 - network verification can recover
+  ---
+  duration_ms: 0.106178
+  type: 'test'
+  ...
+# Subtest: network transfer still protected
+ok 270 - network transfer still protected
+  ---
+  duration_ms: 0.101484
+  type: 'test'
+  ...
+# Subtest: network recovery never retries known pre-click pending
+ok 271 - network recovery never retries known pre-click pending
+  ---
+  duration_ms: 0.10071
+  type: 'test'
+  ...
+# Subtest: worker network pulse triggers only one reload and preserves confirmed command
+ok 272 - worker network pulse triggers only one reload and preserves confirmed command
+  ---
+  duration_ms: 6.774387
+  type: 'test'
+  ...
+# Subtest: v0.4: a fresh safe pulse permits the second recovery
+ok 273 - v0.4: a fresh safe pulse permits the second recovery
+  ---
+  duration_ms: 0.445657
+  type: 'test'
+  ...
+# Subtest: v0.4: no second reload without a fresh pulse
+ok 274 - v0.4: no second reload without a fresh pulse
+  ---
+  duration_ms: 0.170229
+  type: 'test'
+  ...
+# Subtest: v0.4: increasing grace after the second recovery
+ok 275 - v0.4: increasing grace after the second recovery
+  ---
+  duration_ms: 0.195705
+  type: 'test'
+  ...
+# Subtest: v0.4: third recovery after 15 min and a fresh pulse
+ok 276 - v0.4: third recovery after 15 min and a fresh pulse
+  ---
+  duration_ms: 0.337021
+  type: 'test'
+  ...
+# Subtest: v0.4: no fourth recovery
+ok 277 - v0.4: no fourth recovery
+  ---
+  duration_ms: 0.582515
+  type: 'test'
+  ...
+# Subtest: v0.4: ordinary-chat watchdog matches only its own conversation
+ok 278 - v0.4: ordinary-chat watchdog matches only its own conversation
+  ---
+  duration_ms: 0.368507
+  type: 'test'
+  ...
+# Subtest: v0.4: network outage still blocks all extended recovery attempts
+ok 279 - v0.4: network outage still blocks all extended recovery attempts
+  ---
+  duration_ms: 0.362916
+  type: 'test'
+  ...
+# Subtest: v0.4: draft protection overrides extended recovery budget
+ok 280 - v0.4: draft protection overrides extended recovery budget
+  ---
+  duration_ms: 0.199057
+  type: 'test'
+  ...
+# Subtest: v0.4: worker recovers at most three times with fresh safe pulses
+ok 281 - v0.4: worker recovers at most three times with fresh safe pulses
+  ---
+  duration_ms: 5.807543
+  type: 'test'
+  ...
+1..281
+# tests 281
+# suites 0
+# pass 281
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4584.739809

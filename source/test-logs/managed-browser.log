@@ -1,0 +1,13 @@
+PASS: full then compact
+PASS: rollover then missing tools
+PASS: existing 7 responses -> new full task
+PASS: leading BLOCKED
+PASS: NEED_USER
+PASS: DONE awaits human review
+PASS: missing status stops
+PASS: conflicting statuses stop
+PASS: actual quota holds
+PASS: unsaved card protected and saved update
+PASS: other project does not get card
+PASS: config storage failure no fallback
+RESULT 12/12 PASS

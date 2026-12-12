@@ -1,0 +1,12 @@
+PASS automatic_attach
+PASS queued_attach
+PASS different_manual
+PASS blocked_after_attach
+PASS safety_after_attach
+PASS stop_after_attach
+PASS no_new_request
+PASS unrelated_draft
+PASS terminal_roll_priority
+PASS threshold_after_attach
+PASS reload_during_adopted_request
+11/11 PASS

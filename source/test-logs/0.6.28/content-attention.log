@@ -1,0 +1,6 @@
+PASS: idle chat shows two remote issues and native channel failure
+PASS: global indicator opens central dashboard without changing active chat
+PASS: broadcast updates active chat indicator
+PASS: collapsed panel still shows attention count
+PASS: all-clear removes issue banner and count
+RESULT 5/5 PASS

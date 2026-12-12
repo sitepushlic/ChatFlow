@@ -1,0 +1,6 @@
+PASS hidden manual
+FAIL hidden active ('≥ 1 / 7', 'Отправка подтверждена. Ждём окончания ответа.')
+PASS delayed manual
+FAIL delayed active ('≥ 1 / 7', 'Отправка подтверждена. Ждём окончания ответа.')
+FAIL remount active ('≥ 1 / 7', 'Команда отправлена. Ждём появления сообщения в истории.')
+RESULT 2/5 PASS

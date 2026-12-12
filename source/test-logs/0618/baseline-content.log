@@ -1,0 +1,22 @@
+FAIL: stalled_ru | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+FAIL: stalled_en | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+FAIL: generic_error | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+FAIL: gateway_timeout | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+FAIL: waiting_forever | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+FAIL: gone_without_reply | ('waiting', 'Связь восстановилась, но завершение ответа не подтверждено. Ждём обновления истории.', 1, None)
+FAIL: gone_with_partial | ('waiting', 'Связь восстановилась, но завершение ответа не подтверждено. Ждём обновления истории.', 1, None)
+FAIL: flickering_kind | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+FAIL: offline_then_online | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+FAIL: flapping_connection | ('waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.', 1, None)
+PASS: persistent_offline_is_not_timeout
+PASS: successful_late_reply
+PASS: manual_stop_during_error
+PASS: quota_wins_over_network
+PASS: safety_wins_over_network
+PASS: hidden_error_ignored
+PASS: quote_error_ignored
+PASS: before_click_recovery
+FAIL: missing_editor_forever | ('active', 'Проверяем последний ответ; без автопрокрутки.', 0, None)
+FAIL: dialog_forever | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', 1, None)
+PASS: dialog_recovers
+RESULT 9/21 PASS

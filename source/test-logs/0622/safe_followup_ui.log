@@ -1,0 +1,7 @@
+PASS: Russian notice: trusted click prepares only; no send; no resume; repeated click idempotent
+PASS: English notice: trusted click prepares only
+PASS: Existing draft preserved
+PASS: Synthetic click ignored
+PASS: Active generation prevents insertion
+PASS: Different route prevents insertion
+RESULT 6/6 PASS

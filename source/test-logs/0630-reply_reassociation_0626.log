@@ -1,0 +1,11 @@
+PASS: anchored
+PASS: observed
+PASS: foreign
+PASS: no_anchor
+PASS: blocked
+PASS: reconnect
+PASS: hydrated
+PASS: manual_stop
+PASS: need_user
+PASS: previous_reply_not_new
+RESULT 10/10 PASS

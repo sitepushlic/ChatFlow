@@ -1,0 +1,15 @@
+PASS: DIL NEED_USER last
+PASS: DIL NEED_USER first
+PASS: DIL DONE
+PASS: DIL BLOCKED
+PASS: DIL conflict
+FAIL: native feedback footer NEED_USER ('rollover', [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}], 'https://chatgpt.com/g/g-p-fixture/project')
+FAIL: native feedback footer DONE ('rollover', [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}], 'https://chatgpt.com/g/g-p-fixture/project')
+PASS: legacy status line
+PASS: DIL quoted status stays informational
+RESULT 7/9 PASS
+Traceback (most recent call last):
+  File "/mnt/data/ChatFlow_Suite_v0.5.0/tests/terminal_stop_browser_test.py", line 35, in <module>
+    browser.close();print(f'RESULT {passed}/{len(cases)} PASS');assert passed==len(cases)
+                                                                       ^^^^^^^^^^^^^^^^^^
+AssertionError

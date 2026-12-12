@@ -1,0 +1,14 @@
+FAIL: wrong_sidebar | 
+FAIL: wrong_body | 
+FAIL: editor_late | []
+FAIL: bounded | []
+FAIL: hidden_draft | 
+FAIL: hidden_attachment | 
+FAIL: offline | []
+PASS: limit
+PASS: safety
+FAIL: manual_stop | []
+PASS: foreign_route
+FAIL: disabled_refresh | 
+FAIL: reload_state | []
+RESULT 3/13 PASS

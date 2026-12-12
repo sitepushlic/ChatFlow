@@ -1,0 +1,11 @@
+PASS: ghost_busy
+PASS: ghost_busy_then_idle
+PASS: ghost_manual_stop
+PASS: ghost_late_delivery
+PASS: ghost_safety
+PASS: lost_editor_before_reply
+PASS: lost_editor_manual_request
+PASS: explicit_blocked_without_editor
+PASS: explicit_need_user_without_editor
+PASS: editor_flicker_after_reply
+RESULT 10/10 PASS

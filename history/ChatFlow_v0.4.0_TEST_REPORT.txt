@@ -1,0 +1,75 @@
+ChatFlow 0.4.0 — фактический итог тестирования
+Базовая версия 0.3.14: 213/213 Node, новые 21 сценарий: 6/21.
+Кандидат: 222/222 Node.
+browser_dom_test.py: 25/25 PASS
+captured_layout_test.py: 11/11 PASS
+mixed_layout_test.py: 15/15 PASS
+network_recovery_test.py: 12/12 PASS
+observed_markup_test.py: 4/4 PASS
+rollover_recovery_test.py: 6/6 PASS
+universality_test.py: 20/20 PASS
+resilience_v040_test.py: 21/21 PASS
+ui_recovery_test.py: 7/7 PASS
+Итого Chromium: 121/121. Итого выполненных успешных проверок: 343.
+Интеграционный тест: BLOCKED — net::ERR_BLOCKED_BY_ADMINISTRATOR (localhost).
+Независимые LLM-агенты не запускались; живой аккаунт не проверен.
+
+--- Новые сценарии: неизменённая версия 0.3.14 ---
+FAIL: temporary_button | {'now': 25000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:52:58 AM Запуск для текущего проекта.', '12:52:59 AM Диагностика: ; composer-submit-button/Отправить.', '12:52:59 AM Отправка не выполнена: кнопка отключена или ещё не готова. Текст оставлен в поле ввода.'], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Отправка не выполнена: кнопка отключена или ещё не готова. Текст оставлен в поле ввода.'}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+FAIL: repeated_disabled | {'now': 80000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:52:59 AM Запуск для текущего проекта.', '12:52:59 AM Диагностика: ; composer-submit-button/Отправить.', '12:52:59 AM Отправка не выполнена: кнопка отключена или ещё не готова. Текст оставлен в поле ввода.'], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Отправка не выполнена: кнопка отключена или ещё не готова. Текст оставлен в поле ввода.'}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+PASS: user_edit_during_retry
+PASS: stop_during_retry
+FAIL: composer_reappears | {'now': 40000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:01 AM Запуск для текущего проекта.', '12:53:01 AM Не найдено доступное поле ввода ChatGPT. Ничего не отправлено.'], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Не найдено доступное поле ввода ChatGPT. Ничего не отправлено.'}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+PASS: composer_after_answer
+FAIL: transient_storage | {'now': 35000, 'state': {'owner': 1, 'phase': 'idle', 'log': [], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+FAIL: click_commit_race | {'now': 25000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:02 AM Запуск для текущего проекта.', '12:53:02 AM Обстановка изменилась перед отправкой. Ничего не отправлено.'], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Обстановка изменилась перед отправкой. Ничего не отправлено.', 'uncertain': {'route': '/g/g-p-fixture/c/old', 'users': 3, 'assist': 3, 'text': 'Продолжай разработку без микроэтапов'}}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+FAIL: regular_chat | 
+FAIL: regular_chat_threshold | {'now': 27000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:03 AM Открой существующий обычный чат внутри проекта (адрес /g/g-p-…/c/…).'], 'total': 0, 'round': 8, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3', 'dil-answer:reply-4', 'dil-answer:reply-5', 'dil-answer:reply-6', 'dil-answer:reply-7', 'dil-answer:reply-8'], 'aliases': [], 'count': 8}, 'reason': 'Открой существующий обычный чат внутри проекта (адрес /g/g-p-…/c/…).'}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 8, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/c/plain'}
+PASS: regular_chat_context
+FAIL: regular_chat_route_change | {'now': 27000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:03 AM Открой существующий обычный чат внутри проекта (адрес /g/g-p-…/c/…).'], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'reason': 'Открой существующий обычный чат внутри проекта (адрес /g/g-p-…/c/…).'}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/c/plain'}
+PASS: unsupported_gpt
+FAIL: existing_chat_route_bounce | {'now': 40000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:04 AM Запуск для текущего проекта.', '12:53:04 AM Команда отправлена (work), ждём подтверждение.', '12:53:04 AM Доставка подтверждена.', '12:53:04 AM Адрес текущего проекта изменился или не распознан.'], 'total': 1, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Адрес текущего проекта изменился или не распознан.'}, 'tick': None, 'sends': [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/project'}
+FAIL: pending_route_bounce | {'now': 25000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:04 AM Запуск для текущего проекта.', '12:53:04 AM Команда отправлена (work), ждём подтверждение.', '12:53:04 AM Адрес текущего проекта изменился или не распознан.'], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Адрес текущего проекта изменился или не распознан.', 'uncertain': {'route': '/g/g-p-fixture/c/old', 'users': 3, 'assist': 3, 'text': 'Продолжай разработку без микроэтапов'}}, 'tick': None, 'sends': [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/project'}
+FAIL: offline_route_bounce | {'now': 225000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:05 AM Запуск для текущего проекта.', '12:53:05 AM Команда отправлена (work), ждём подтверждение.', '12:53:05 AM Доставка подтверждена.', '12:53:05 AM Адрес текущего проекта изменился или не распознан.'], 'total': 1, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Адрес текущего проекта изменился или не распознан.'}, 'tick': None, 'sends': [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': False, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/project'}
+FAIL: navigate_retry | {'now': 40000, 'state': {'owner': 1, 'phase': 'rollover', 'log': ['12:53:05 AM Запуск для текущего проекта.', '12:53:05 AM Достигнут порог ответов текущего чата: 7/7.'], 'total': 0, 'round': 0, 'rolls': 1, 'missing': 0, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Переходим на страницу того же проекта.', 'checkpoint': {'url': 'https://chatgpt.com/g/g-p-fixture/c/old', 'answerId': 'reply-7', 'users': 7, 'assist': 7, 'status': 'UNMARKED', 'at': 10000}, 'oldChat': 'old', 'rollStarted': 10000}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 1, 'seq': 7, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+PASS: navigate_retry_draft
+FAIL: navigate_retry_bound | {'now': 200000, 'state': {'owner': 1, 'phase': 'paused', 'log': ['12:53:06 AM Запуск для текущего проекта.', '12:53:06 AM Достигнут порог ответов текущего чата: 7/7.', '12:53:06 AM Новый чат проекта не открылся.'], 'total': 0, 'round': 7, 'rolls': 1, 'missing': 0, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Новый чат проекта не открылся.', 'checkpoint': {'url': 'https://chatgpt.com/g/g-p-fixture/c/old', 'answerId': 'reply-7', 'users': 7, 'assist': 7, 'status': 'UNMARKED', 'at': 10000}, 'oldChat': 'old', 'rollStarted': 10000, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3', 'dil-answer:reply-4', 'dil-answer:reply-5', 'dil-answer:reply-6', 'dil-answer:reply-7'], 'aliases': [], 'count': 7}}, 'tick': None, 'sends': [], 'navigation': 'https://chatgpt.com/g/g-p-fixture/project', 'navCalls': 1, 'seq': 7, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+FAIL: reload_before_click | {'owner': 1, 'phase': 'paused', 'log': ['12:53:06 AM Запуск для текущего проекта.', '12:53:07 AM Диагностика: ; composer-submit-button/Отправить.', '12:53:07 AM Отправка не выполнена: кнопка отключена или ещё не готова. Текст оставлен в поле ввода.'], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'delay': 10, 'turns': 7, 'progressSinceRoll': 0, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Отправка не выполнена: кнопка отключена или ещё не готова. Текст оставлен в поле ввода.'}
+FAIL: reload_in_preflight | {'now': 30000, 'state': {'owner': 1, 'phase': 'paused', 'log': [], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'project': 'g-p-fixture', 'chat': 'old', 'turns': 7, 'started': 0, 'reason': 'Страница обновилась до отправки. Проверь черновик.'}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-p-fixture/c/old'}
+RESULT 6/21 PASS
+
+--- Новые сценарии: версия 0.4.0 ---
+PASS: temporary_button
+PASS: repeated_disabled
+PASS: user_edit_during_retry
+PASS: stop_during_retry
+PASS: composer_reappears
+PASS: composer_after_answer
+PASS: transient_storage
+PASS: click_commit_race
+PASS: regular_chat
+PASS: regular_chat_threshold
+PASS: regular_chat_context
+PASS: regular_chat_route_change
+PASS: unsupported_gpt
+PASS: existing_chat_route_bounce
+PASS: pending_route_bounce
+PASS: offline_route_bounce
+PASS: navigate_retry
+PASS: navigate_retry_draft
+PASS: navigate_retry_bound
+PASS: reload_before_click
+PASS: reload_in_preflight
+RESULT 21/21 PASS
+
+--- Дополнительные сценарии ---
+PASS: plain_error
+PASS: stream_failure
+PASS: quoted_error
+PASS: modal_before_send
+PASS: modal_after_reply
+PASS: fake_editor_in_reply
+PASS: dashboard_multi_tab_and_safe_export
+RESULT 7/7 PASS
+
+Полные логи и описание методов находятся в архиве.

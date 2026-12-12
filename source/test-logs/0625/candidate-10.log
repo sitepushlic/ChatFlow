@@ -1,0 +1,11 @@
+PASS first_alias
+PASS first_alias_persistent
+PASS foreign_alias_before_confirm
+PASS stop_during_alias
+PASS foreign_project
+PASS report_button
+PASS report_lease
+PASS report_start_on_warning
+PASS report_never_repeat
+PASS report_draft_and_stop
+RESULT 10/10

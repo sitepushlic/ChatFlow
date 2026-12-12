@@ -1,0 +1,6 @@
+PASS: primary controls visible and advanced controls collapsed
+PASS: explicit dashboard button opens the overview without starting work
+PASS: optional card remains off by default
+PASS: minimize and restore
+PASS: narrow viewport fits with internal scrolling
+PASS: existing start and stop handlers still work

@@ -1,0 +1,15 @@
+PASS: native-last: mixed history counts four, sends exactly once
+PASS: legacy-last: mixed history counts four, sends exactly once
+PASS: missing-id: mixed history counts four, sends exactly once
+PASS: direct-feedback: mixed history counts four, sends exactly once
+PASS: native fourth response triggers transfer at four
+PASS: copy-only: no invented completion or extra send
+PASS: single-feedback: no invented completion or extra send
+PASS: feedback pair while generating never triggers early send
+PASS: feedback controls on already counted answer do not duplicate
+PASS: native reply after automated command, continuous loop
+PASS: fourth answer -> history collapse -> fifth and sixth -> transfer after seventh -> new command
+PASS: audit: instant reply before next poll, no user ID, virtualized history
+PASS: audit: failed delivery plus history hydration cannot trigger another send
+PASS: audit: replacing fallback reply keys with user IDs must not double count
+PASS: audit: busy composer outside main prevents premature transfer

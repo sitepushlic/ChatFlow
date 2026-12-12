@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: 0629 warning without tasks persists, one notification, other three tabs unchanged
+ok 1 - 0629 warning without tasks persists, one notification, other three tabs unchanged
+  ---
+  duration_ms: 22.929871
+  type: 'test'
+  ...
+# Subtest: 0629 after session loss blocked state is restored, no second alert
+ok 2 - 0629 after session loss blocked state is restored, no second alert
+  ---
+  duration_ms: 5.276716
+  type: 'test'
+  ...
+# Subtest: 0629 same conversation under ordinary alias remains quarantined
+ok 3 - 0629 same conversation under ordinary alias remains quarantined
+  ---
+  duration_ms: 5.911845
+  type: 'test'
+  ...
+# Subtest: 0629 queue does not run before a warning; sequential exact preapproved commands
+ok 4 - 0629 queue does not run before a warning; sequential exact preapproved commands
+  ---
+  duration_ms: 12.933455
+  type: 'test'
+  ...
+# Subtest: 0629 blocked independent task is excluded, next independent task is available
+ok 5 - 0629 blocked independent task is excluded, next independent task is available
+  ---
+  duration_ms: 5.933777
+  type: 'test'
+  ...
+# Subtest: 0629 reload while independent task is running retains reservation without a duplicate claim
+ok 6 - 0629 reload while independent task is running retains reservation without a duplicate claim
+  ---
+  duration_ms: 4.285191
+  type: 'test'
+  ...
+# Subtest: 0629 duplicate targets, source chat, generic prompt and unrelated origin rejected
+ok 7 - 0629 duplicate targets, source chat, generic prompt and unrelated origin rejected
+  ---
+  duration_ms: 2.404129
+  type: 'test'
+  ...
+# Subtest: 0629 active unrelated target is not stopped or claimed
+ok 8 - 0629 active unrelated target is not stopped or claimed
+  ---
+  duration_ms: 2.290335
+  type: 'test'
+  ...
+# Subtest: 0629 technical pause does not activate a safety queue
+ok 9 - 0629 technical pause does not activate a safety queue
+  ---
+  duration_ms: 4.197208
+  type: 'test'
+  ...
+# Subtest: 0629 failed notification never repeats after reload; badge remains
+ok 10 - 0629 failed notification never repeats after reload; badge remains
+  ---
+  duration_ms: 3.386607
+  type: 'test'
+  ...
+# Subtest: 0629 global off prevents undispatched independent tasks
+ok 11 - 0629 global off prevents undispatched independent tasks
+  ---
+  duration_ms: 2.990272
+  type: 'test'
+  ...
+# Subtest: 0629 saved exact original prompt that later becomes blocked is excluded
+ok 12 - 0629 saved exact original prompt that later becomes blocked is excluded
+  ---
+  duration_ms: 2.700251
+  type: 'test'
+  ...
+# Subtest: 0629 scheduler opens only a preconfigured existing chat URL, once
+ok 13 - 0629 scheduler opens only a preconfigured existing chat URL, once
+  ---
+  duration_ms: 12.071902
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 184.446693

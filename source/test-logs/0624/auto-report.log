@@ -1,0 +1,11 @@
+PASS RU notice, single report, no work resume
+PASS EN notice, single report, no work resume
+PASS warning on report never repeats
+PASS user draft preserved
+PASS route change cancels
+PASS manual stop cancels
+PASS editor returns within wait
+PASS editor never returns before timeout
+PASS old card no report
+PASS idle notice and manual report
+RESULT 10/10

@@ -1,0 +1,13 @@
+PASS: alias_return
+PASS: loading_before_confirmation
+PASS: loading_after_confirmation
+PASS: alias_persistent
+FAIL: alias_safety 'terminalStop'
+PASS: alias_blocked
+PASS: alias_draft
+PASS: alias_stop
+PASS: foreign_plain
+PASS: foreign_project
+PASS: loading_timeout
+PASS: redirect_loop
+RESULT 11/12 PASS

@@ -1,0 +1,13 @@
+FAIL: hydration | [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}]
+FAIL: editor_flicker | ('paused', 'Поле ввода изменилось перед заполнением. Ничего не отправлено.')
+FAIL: root_editor_flicker | ('paused', 'Поле ввода изменилось перед заполнением. Ничего не отправлено.')
+FAIL: plugin_current | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}])
+FAIL: plugin_root | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+FAIL: plugin_race | ('waiting', 'Отправка подтверждена. Ждём окончания ответа.', [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}])
+FAIL: focus_stolen | ('paused', 'Не удалось заполнить поле ввода.', 'Продолжай разработку без микроэтапов')
+FAIL: false_nav_send | (1, 'Команда отправлена. Ждём появления сообщения в истории.')
+FAIL: trigger_threshold | ([], [{'code': 'phase', 'detail': '', 'shape': 'g/project-id/c/id', 'phase': 'rollover', 'armed': True, 'route': 'project-chat', 'project': '3f483677', 'chat': 'bd2b9bd6', 'expectedProject': '3f483677', 'expectedChat': 'bd2b9bd6', 'observedChat': '', 'originChat': '', 'pending': '', 'clicked': False, 'confirmed': False, 'terminal': '', 'total': 0, 'rolls': 1, 'round': 0, 'reportQueued': False, 'reportReserved': False, 'online': True}, {'code': 'pulse', 'detail': '', 'shape': 'g/project-id/c/id', 'phase': 'rollover', 'armed': True, 'route': 'project-chat', 'project': '3f483677', 'chat': 'bd2b9bd6', 'expectedProject': '3f483677', 'expectedChat': 'bd2b9bd6', 'observedChat': '', 'originChat': '', 'pending': '', 'clicked': False, 'confirmed': False, 'terminal': '', 'total': 0, 'rolls': 1, 'roun
+FAIL: trigger_manual | ([], 'Переходим на страницу того же проекта.')
+FAIL: stale_clock | ('rollover', 'Переходим на страницу того же проекта.', 'https://chatgpt.com/g/g-p-fixture/project')
+PASS: stop_priority
+RESULT 1/12 PASS

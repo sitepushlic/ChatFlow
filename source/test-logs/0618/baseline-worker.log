@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: 0618 immediately signals error
+not ok 1 - 0618 immediately signals error
+  ---
+  duration_ms: 11.538958
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:176)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 0618 immediately signals waiting
+not ok 2 - 0618 immediately signals waiting
+  ---
+  duration_ms: 2.008482
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:176)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 immediately signals verify
+not ok 3 - 0618 immediately signals verify
+  ---
+  duration_ms: 1.605957
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:176)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 immediately signals offline
+not ok 4 - 0618 immediately signals offline
+  ---
+  duration_ms: 2.213967
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:19:176)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 clears badge when network recovers
+not ok 5 - 0618 clears badge when network recovers
+  ---
+  duration_ms: 5.672095
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:20:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:20:134)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 four tabs report independent errors without alarm delay
+not ok 6 - 0618 four tabs report independent errors without alarm delay
+  ---
+  duration_ms: 7.736209
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '4'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '4'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:21:233)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 same online outage has one notification across banner changes
+not ok 7 - 0618 same online outage has one notification across banner changes
+  ---
+  duration_ms: 21.866694
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:22:230)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 no silent error when auto refresh disabled
+not ok 8 - 0618 no silent error when auto refresh disabled
+  ---
+  duration_ms: 7.874725
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:23:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:23:243)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 terminal stream failure notification names cause
+not ok 9 - 0618 terminal stream failure notification names cause
+  ---
+  duration_ms: 12.779163
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:24:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /потоке сообщений/. Input:
+    
+    'ChatFlow · Работа приостановлена — открой чат'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: 'ChatFlow · Работа приостановлена — открой чат'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:24:211)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 native notification denial does not conceal immediate network badge
+not ok 10 - 0618 native notification denial does not conceal immediate network badge
+  ---
+  duration_ms: 3.78347
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    '' !== '1'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '1'
+  actual: ''
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/attention.test.js:25:230)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 0618 preserves recovery clock across waiting/error/verify and DOM churn
+not ok 11 - 0618 preserves recovery clock across waiting/error/verify and DOM churn
+  ---
+  duration_ms: 9.646177
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/watchdog.test.js:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'ok' !== 'recover'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'recover'
+  actual: 'ok'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/watchdog.test.js:67:212)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 0618 fresh independent outage starts a new clock
+ok 12 - 0618 fresh independent outage starts a new clock
+  ---
+  duration_ms: 0.40475
+  type: 'test'
+  ...
+# Subtest: 0618 offline time cannot trigger immediate reload on reconnect
+ok 13 - 0618 offline time cannot trigger immediate reload on reconnect
+  ---
+  duration_ms: 0.218874
+  type: 'test'
+  ...
+# Subtest: 0618 churn cannot override protection for uncertain click
+not ok 14 - 0618 churn cannot override protection for uncertain click
+  ---
+  duration_ms: 0.541632
+  type: 'test'
+  location: '/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/watchdog.test.js:70:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'ok' !== 'protected'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'protected'
+  actual: 'ok'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/watchdog.test.js:70:158)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 2
+# fail 12
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280.198726

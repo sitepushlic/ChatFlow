@@ -1,0 +1,4 @@
+PASS: full-page overview with accurate synthetic counts
+PASS: opens selected existing chat without closing dashboard
+PASS: explicit projects link opens Studio
+PASS: narrow full-page overview has no horizontal overflow

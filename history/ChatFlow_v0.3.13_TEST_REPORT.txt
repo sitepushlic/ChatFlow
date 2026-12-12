@@ -1,0 +1,91 @@
+CHATFLOW DISPATCHER 0.3.13 — ИТОГОВЫЙ АУДИТ И ВОССТАНОВЛЕНИЕ СВЯЗИ
+Финальный повторный прогон: 213/213 Node.js + 55/55 прежних локальных Chromium DOM + 20/20 новых сценариев универсальности + 12/12 сетевых Chromium DOM = 300/300. Это не 300 проверок на реальном ChatGPT. Прямой доступ к серверу/аккаунту не проверен. Новые сетевые проверки моделируют состояние online, DOM-баннеры и завершение генерации, фоновый watchdog тестируется в Node.js с имитацией API Chrome. Независимые внешние аудиторы не привлекались.
+
+12 сетевых сценариев: PASS на итоговом коде
+01 offline_before — потеря связи до первой отправки
+02 disconnected_with_stop — обрыв при видимой генерации
+03 disconnected_no_stop — частичный ответ, исчезновение баннера, подтверждение полного ответа
+04 offline_long — более 45 мин без сети, восстановление без тайм-аута
+05 transient_server_error — сетевая ошибка с системным alert
+06 quote_not_system — цитата баннера в ответе не блокирует цикл
+07 quota_priority — квота имеет приоритет над сетевой ошибкой
+08 manual_stop — остановка пользователем во время сбоя сохраняется после восстановления
+09 at_threshold — перенос при пороге не выполняется во время обрыва
+10 no_duplicate_click — связь оборвалась после клика, повторной отправки нет
+11 real_stop — явная остановка генерации не является сетевым сбоем
+12 own_draft_during_offline — связь оборвалась между вводом текста и кликом
+
+17 дополнительных Node-проверок: 6 распознавания сетевых состояний, 10 решений watchdog и 1 проверка фонового контроллера с моделированием Chrome API. Покрывают offline, устаревший offline pulse, ожидание полного ответа, порог перезагрузки, черновик, исчерпание бюджета, защиту переноса и подтверждённую отправку.
+
+Важные ограничения: автообновление может прервать генерацию; неизвестную разметку нельзя гарантировать; при сомнении в доставке повторное нажатие запрещено; незагруженная история не учитывается; обычные чаты вне проекта и специальные режимы не поддерживаются; квоты не обходятся. Полноценная проверка MV3-навигации на локальную страницу в предыдущем прогоне заблокирована политикой среды. Сборка проверочная.
+
+Логи именно итоговой сборки: test-logs/final-node.log, final-*-test.py.log (названия с подчёркиваниями), network-recovery.log. Архив содержит и результаты сравнения 0.3.11 / 0.3.12 ниже.
+
+--- ПРЕДЫДУЩИЙ СРАВНИТЕЛЬНЫЙ АУДИТ (20 СЦЕНАРИЕВ) ---
+CHATFLOW DISPATCHER 0.3.12 — ПОВТОРНЫЙ АУДИТ УНИВЕРСАЛЬНОСТИ
+Исходная сборка: 0.3.11, SHA-256 d4d168d74cdbe51381e5c9bafe94f6472a3245736abaf0b42a53bc83bb40edd9
+Метод: реальные исполнения JavaScript расширения в Node.js и Chromium DOM
+на синтетических страницах. Маршрут, серверные ответы, Chrome storage и часы
+в DOM-сценариях имитируются. Независимые внешние аудиторы не привлекались.
+
+Результат 20 новых сценариев: baseline 4 PASS / 16 FAIL; candidate 20 PASS.
+FAIL 01–08, 17 — отсутствующая функциональность/требования нового интерфейса;
+FAIL 10–12, 14–16, 19 — воспроизводимые функциональные дефекты.
+09 — несанкционированное изменение команды не происходило в baseline,
+но само новое поле отсутствовало; после добавления тест проверяет событие.
+20 — сознательная проверка безопасного отказа для обычного чата вне проекта,
+а не подтверждение его поддержки.
+
+Сценарий                                                        0.3.11 -> 0.3.12
+01 research custom prompt                                       FAIL  -> PASS
+02 content creator custom prompt                                FAIL  -> PASS
+03 learning custom prompt                                       FAIL  -> PASS
+04 research transfer uses custom first message                  FAIL  -> PASS
+05 defaults unchanged after clearing custom settings            FAIL  -> PASS
+06 custom prompt with user draft protected                      FAIL  -> PASS
+07 reset preserves deliberate project configuration             FAIL  -> PASS
+08 active command configuration locked                          FAIL  -> PASS
+09 synthetic DOM event cannot alter command                     PASS  -> PASS
+10 quoted quota alert in security research reply                FAIL  -> PASS
+11 quoted context alert in support reply                        FAIL  -> PASS
+12 quota words in user message not system alert                 FAIL  -> PASS
+13 real model quota still blocks                                PASS  -> PASS
+14 image-only assistant reply counts                            FAIL  -> PASS
+15 empty streaming placeholder never sends                      FAIL  -> PASS
+16 CSS-hidden alternate branch excluded                         FAIL  -> PASS
+17 explicit recount after edited branch                         FAIL  -> PASS
+18 content-visibility hidden history still counted              PASS  -> PASS
+19 duplicate native ID not extra turn                           FAIL  -> PASS
+20 ordinary non-project chat fail closed                        PASS  -> PASS
+
+Повторные регрессии на итоговом коде:
+Node.js: 196/196 (также 196/196 на исходной сборке).
+Прежние DOM-сценарии Chromium: 55/55.
+Новые DOM-сценарии Chromium: 20/20.
+Итого: 271 успешная проверка. Непройденных выполненных итоговых тестов: 0.
+Отдельная полная MV3-навигация на локальную тестовую страницу: БЛОКИРОВКА СРЕДЫ,
+Page.goto: ERR_BLOCKED_BY_ADMINISTRATOR. Не включена в 271 PASS.
+Реальный ChatGPT/сервер/аккаунт/точный размер контекста не проверены.
+
+Дополнительный дефект обнаружен в ходе регрессии: исключение всех CSS-hidden
+элементов удаляло скрытые семантические ходы. Итоговый алгоритм разделяет
+семантический контейнер хода и обычный скрытый контейнер; проверены обе ситуации.
+Ограничение: скрытая ветка с той же семантической разметкой может оставаться
+неоднозначной; предусмотрен осознанный пересчёт только загруженной истории.
+
+Команды по умолчанию, порог 7, непрерывный режим, защита от дублей, ограничение
+маршрута и watchdog сохранены. Неизвестные форматы интерфейса могут блокировать
+работу. Полностью закрытый браузер/Windows и реальные лимиты не обходятся.
+Обычные чаты вне проектов, пользовательские GPT и специальные режимы не поддерживаются.
+
+Воспроизведение:
+node --test tests/*.test.js
+python tests/browser_dom_test.py
+python tests/captured_layout_test.py
+python tests/observed_markup_test.py
+python tests/mixed_layout_test.py
+python tests/universality_test.py
+Для baseline: CHATFLOW_EXT=/path/to/v0.3.11/extension python tests/universality_test.py
+Требуется Python Playwright, Linux Chromium /usr/bin/chromium, Node.js 20+.
+Отдельный тест: python tests/browser_test.py (в данной среде заблокирован).
+Логи фактических запусков: test-logs/.

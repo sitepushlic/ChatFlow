@@ -1,0 +1,10 @@
+PASS: composer ID
+PASS: Russian label
+PASS: button outside form
+PASS: initially disabled becomes enabled
+PASS: disabled button
+Traceback (most recent call last):
+  File "/mnt/data/cf0614/ChatFlow_Suite_v0.6.13/tests/browser_dom_test.py", line 55, in <module>
+    assert state['state']['phase']==('active' if name=='disabled button' else 'paused'),(name,state)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('voice reused ID', {'now': 18000, 'state': {'owner': 1, 'phase': 'active', 'log': ['12:20:02 PM Запуск для текущего проекта.', '12:20:02 PM Диагностика: кнопка отправки не найдена в редакторе; composer-submit-button/Start voice mode.', '12:20:02 PM Отправка ещё не выполнена. Кнопка отправки временно недоступна. Повторная проверка автоматически; черновик сохранён.'], 'total': 0, 'round': 1, 'rolls': 0, 'missing': 0, 'armed': True, 'counter': {'chat': 'old', 'ids': [], 'aliases': [], 'count': 1}, 'recoveryPolicy': {'refresh': True, 'refreshMinutes': 10, 'transfer': True, 'transferMinutes': 30}, 'recoveryScope': 'https://chatgpt.com/g/g-p-fixture/c/old', 'turns': 7, 'preferencesScope': 'https://chatgpt.com/g/g-p-fixture/c/old', 'project': 'g-p-fixture', 'chat': 'old', 'stallTransfer': True, 'recoverBusy': True, 'delay': 10, 'progressSinceRoll': 0, 'recoveryBudget': 3, 'sameAnswer': 0, 'manual': False, 'started': 0, 'reason': 'Отправка ещё не выполнена. Кнопка отправки временно недоступна. Повторная проверка автоматически; черновик сохранён.', 'retryDraft': {'route': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}, 'preflightAttempts': 1, 'retryAt': 25000}, 'tick': None, 'sends': [], 'waits': 60})

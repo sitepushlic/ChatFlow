@@ -1,0 +1,5 @@
+PASS создание проекта, зависимости и отображение 5 задач
+PASS Studio: preview, explicit approval and scoped task transfer
+PASS запуск, запись результата, явная приёмка и разблокировка зависимости
+PASS пауза и возобновление
+PASS нет ошибок JavaScript в проверенном сценарии

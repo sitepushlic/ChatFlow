@@ -1,0 +1,25 @@
+PASS: composer ID
+PASS: Russian label
+PASS: button outside form
+PASS: initially disabled becomes enabled
+PASS: disabled button
+PASS: voice reused ID
+PASS: two send buttons
+PASS: hidden button
+PASS: unrelated form
+PASS: retained exact command
+PASS: retained edited command
+PASS: different draft
+PASS: real DOM, 6 commands, changing history count, DONE/NEED_USER/BLOCKED/unmarked/CONTINUE, manual stop
+PASS: real DOM, historical count=7, threshold=7, busy=False, transfer at threshold
+PASS: real DOM, historical count=6, threshold=7, busy=False, transfer at threshold
+PASS: real DOM, historical count=6, threshold=7, busy=True, transfer at threshold
+PASS: real DOM, historical count=9, threshold=7, busy=False, transfer at threshold
+PASS: historical DOM hidden-layout; 7 completed replies, direct transfer
+PASS: historical DOM content-visibility; 7 completed replies, direct transfer
+PASS: historical DOM wrapper-only; 7 completed replies, direct transfer
+PASS: historical DOM nested-role; 7 completed replies, direct transfer
+PASS: historical DOM hidden-branch; 7 completed replies, direct transfer
+PASS: historical DOM outside-main; 7 completed replies, direct transfer
+PASS: historical DOM late-history; 7 completed replies, direct transfer
+PASS: unloaded prefix not fabricated from ordinal

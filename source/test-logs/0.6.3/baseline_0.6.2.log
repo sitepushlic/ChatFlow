@@ -1,0 +1,7 @@
+FAIL hidden idle ('1 / 7', '')
+FAIL hidden active ('1 / 7', 'Отправка подтверждена. Ждём окончания ответа.')
+FAIL delayed idle 
+FAIL delayed active 
+FAIL remount idle ('≥ 1 / 7', 'Контейнер истории изменился. Пересчитайте историю.')
+FAIL remount active ('≥ 1 / 7', 'Контейнер истории изменился. Пересчитайте историю.')
+RESULT 0/6 PASS

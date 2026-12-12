@@ -1,0 +1,11 @@
+FAIL first_alias ('paused', 'Адрес текущего проекта изменился или не распознан.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+FAIL first_alias_persistent ('paused', 'Адрес текущего проекта изменился или не распознан.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+PASS foreign_alias_before_confirm
+PASS stop_during_alias
+PASS foreign_project
+FAIL report_button ('paused', [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}], 'Кнопка отправки недоступна. Текст сохранён.')
+FAIL report_lease ('paused', [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}], 'Другой цикл уже работает в проекте. Отчёт не отправлен.')
+FAIL report_start_on_warning ('paused', [])
+PASS report_never_repeat
+PASS report_draft_and_stop
+RESULT 5/10

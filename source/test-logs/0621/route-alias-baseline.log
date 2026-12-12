@@ -1,0 +1,13 @@
+FAIL: alias_return ('paused', 'Адрес текущего проекта изменился или не распознан.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+FAIL: loading_before_confirmation ('paused', 'Адрес текущего проекта изменился или не распознан.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+FAIL: loading_after_confirmation ('paused', 'Адрес текущего проекта изменился или не распознан.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+FAIL: alias_persistent ('paused', 'Адрес текущего проекта изменился или не распознан.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+FAIL: alias_safety 'terminalStop'
+FAIL: alias_blocked 'terminalStop'
+FAIL: alias_draft ('paused', 'Адрес текущего проекта изменился или не распознан.', [{'path': '/g/g-p-fixture/project', 'text': 'Прочитай последний чат,Продолжай разработку без микроэтапов'}])
+PASS: alias_stop
+PASS: foreign_plain
+PASS: foreign_project
+PASS: loading_timeout
+FAIL: redirect_loop 
+RESULT 4/12 PASS

@@ -1,0 +1,21 @@
+PASS: 01 research custom prompt
+PASS: 02 content creator custom prompt
+PASS: 03 learning custom prompt
+PASS: 04 research transfer uses custom first message
+PASS: 05 defaults unchanged after clearing custom settings
+PASS: 06 custom prompt with user draft protected
+PASS: 07 reset preserves deliberate project configuration
+PASS: 08 active command configuration locked
+PASS: 09 synthetic DOM event cannot alter command
+PASS: 10 quoted quota alert in security research reply
+PASS: 11 quoted context alert in support reply
+PASS: 12 quota words in user message not system alert
+PASS: 13 real model quota still blocks
+PASS: 14 image-only assistant reply counts
+PASS: 15 empty streaming placeholder never sends
+PASS: 16 CSS-hidden alternate branch excluded
+PASS: 17 explicit recount after edited branch
+PASS: 18 content-visibility hidden history still counted
+PASS: 19 duplicate native ID not extra turn
+PASS: 20 ordinary non-project chat isolated
+RESULT 20/20 PASS

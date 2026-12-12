@@ -1,0 +1,11 @@
+PASS disabled button returns
+PASS hidden button returns
+FAIL editor remount with draft AssertionError(('Обстановка изменилась перед отправкой. Ничего не отправлено.', []))
+FAIL editor remount without draft AssertionError(('Обстановка изменилась перед отправкой. Ничего не отправлено.', []))
+PASS manual draft protected
+FAIL foreign message cancels retry AssertionError()
+FAIL reload unsent draft AssertionError(('Команда отправлена. Ждём появления сообщения в истории.', [{'path': '/g/g-p-fixture/c/old', 'text': 'Продолжай разработку без микроэтапов'}]))
+PASS safety warning cancels retry
+PASS manual stop cancels retry
+PASS permanent button fault pauses
+RESULT 6/10

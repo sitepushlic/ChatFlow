@@ -1,0 +1,9 @@
+PASS: passive scroll, paused=False
+PASS: passive scroll, paused=True
+PASS: manual recount finishes and releases viewport
+PASS: manual recount cancel
+Traceback (most recent call last):
+  File "/mnt/data/audit618/base/ChatFlow_Suite_v0.6.17/tests/idle_scroll_test.py", line 51, in <module>
+    assert calls(page)>0
+           ^^^^^^^^^^^^^
+AssertionError

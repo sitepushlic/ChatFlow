@@ -1,0 +1,2487 @@
+TAP version 13
+# Subtest: background: tab ownership prevents state write under another identity
+ok 1 - background: tab ownership prevents state write under another identity
+  ---
+  duration_ms: 4.911476
+  type: 'test'
+  ...
+# Subtest: background: state isolated per tab
+ok 2 - background: state isolated per tab
+  ---
+  duration_ms: 4.402797
+  type: 'test'
+  ...
+# Subtest: background: rejects other origins
+ok 3 - background: rejects other origins
+  ---
+  duration_ms: 1.505595
+  type: 'test'
+  ...
+# Subtest: background: rejects subframes
+ok 4 - background: rejects subframes
+  ---
+  duration_ms: 1.208661
+  type: 'test'
+  ...
+# Subtest: background: storage cap enforced
+ok 5 - background: storage cap enforced
+  ---
+  duration_ms: 1.59638
+  type: 'test'
+  ...
+# Subtest: background: tab closure removes handoff state
+ok 6 - background: tab closure removes handoff state
+  ---
+  duration_ms: 5.881834
+  type: 'test'
+  ...
+# Subtest: route project
+ok 7 - route project
+  ---
+  duration_ms: 2.092051
+  type: 'test'
+  ...
+# Subtest: route chat
+ok 8 - route chat
+  ---
+  duration_ms: 0.276535
+  type: 'test'
+  ...
+# Subtest: route other host
+ok 9 - route other host
+  ---
+  duration_ms: 1.489951
+  type: 'test'
+  ...
+# Subtest: route ordinary chat
+ok 10 - route ordinary chat
+  ---
+  duration_ms: 0.126719
+  type: 'test'
+  ...
+# Subtest: route custom GPT
+ok 11 - route custom GPT
+  ---
+  duration_ms: 0.160092
+  type: 'test'
+  ...
+# Subtest: route nested route
+ok 12 - route nested route
+  ---
+  duration_ms: 0.241691
+  type: 'test'
+  ...
+# Subtest: route fake host
+ok 13 - route fake host
+  ---
+  duration_ms: 0.231724
+  type: 'test'
+  ...
+# Subtest: status "Work\\nCONTINUE"
+ok 14 - status "Work\\nCONTINUE"
+  ---
+  duration_ms: 0.419328
+  type: 'test'
+  ...
+# Subtest: status "**DONE**"
+ok 15 - status "**DONE**"
+  ---
+  duration_ms: 0.435474
+  type: 'test'
+  ...
+# Subtest: status "Статус: NEED_USER"
+ok 16 - status "Статус: NEED_USER"
+  ---
+  duration_ms: 3.383358
+  type: 'test'
+  ...
+# Subtest: status "- `BLOCKED`"
+ok 17 - status "- `BLOCKED`"
+  ---
+  duration_ms: 1.970563
+  type: 'test'
+  ...
+# Subtest: status "DONE\\nBut further work"
+ok 18 - status "DONE\\nBut further work"
+  ---
+  duration_ms: 0.193754
+  type: 'test'
+  ...
+# Subtest: status "CONTINUE or DONE"
+ok 19 - status "CONTINUE or DONE"
+  ---
+  duration_ms: 0.079163
+  type: 'test'
+  ...
+# Subtest: status "I will say DONE later"
+ok 20 - status "I will say DONE later"
+  ---
+  duration_ms: 0.051499
+  type: 'test'
+  ...
+# Subtest: status "DONE\\n\\n"
+ok 21 - status "DONE\\n\\n"
+  ---
+  duration_ms: 0.063691
+  type: 'test'
+  ...
+# Subtest: status "TRANSFER_READY"
+ok 22 - status "TRANSFER_READY"
+  ---
+  duration_ms: 0.04673
+  type: 'test'
+  ...
+# Subtest: status "CONTINUE\\nstatus: BLOCKED"
+ok 23 - status "CONTINUE\\nstatus: BLOCKED"
+  ---
+  duration_ms: 0.064704
+  type: 'test'
+  ...
+# Subtest: valid handoff
+ok 24 - valid handoff
+  ---
+  duration_ms: 0.54013
+  type: 'test'
+  ...
+# Subtest: reject empty transfer
+ok 25 - reject empty transfer
+  ---
+  duration_ms: 0.488015
+  type: 'test'
+  ...
+# Subtest: reject missing status
+ok 26 - reject missing status
+  ---
+  duration_ms: 0.09624
+  type: 'test'
+  ...
+# Subtest: reject excessive size
+ok 27 - reject excessive size
+  ---
+  duration_ms: 0.107342
+  type: 'test'
+  ...
+# Subtest: English limit
+ok 28 - English limit
+  ---
+  duration_ms: 2.551578
+  type: 'test'
+  ...
+# Subtest: Russian limit
+ok 29 - Russian limit
+  ---
+  duration_ms: 1.649929
+  type: 'test'
+  ...
+# Subtest: terminal priority
+ok 30 - terminal priority
+  ---
+  duration_ms: 2.3205
+  type: 'test'
+  ...
+# Subtest: unmarked
+ok 31 - unmarked
+  ---
+  duration_ms: 0.313331
+  type: 'test'
+  ...
+# Subtest: interruption
+ok 32 - interruption
+  ---
+  duration_ms: 0.25811
+  type: 'test'
+  ...
+# Subtest: range invalid
+ok 33 - range invalid
+  ---
+  duration_ms: 0.181772
+  type: 'test'
+  ...
+# Subtest: range valid
+ok 34 - range valid
+  ---
+  duration_ms: 0.159188
+  type: 'test'
+  ...
+# Subtest: new prompt exact
+ok 35 - new prompt exact
+  ---
+  duration_ms: 0.116491
+  type: 'test'
+  ...
+# Subtest: work prompt exact
+ok 36 - work prompt exact
+  ---
+  duration_ms: 0.127714
+  type: 'test'
+  ...
+# Subtest: prompt does not require repo
+ok 37 - prompt does not require repo
+  ---
+  duration_ms: 0.427013
+  type: 'test'
+  ...
+# Subtest: project landing route
+ok 38 - project landing route
+  ---
+  duration_ms: 0.133486
+  type: 'test'
+  ...
+# Subtest: full English limit
+ok 39 - full English limit
+  ---
+  duration_ms: 0.47086
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic password: 
+ok 40 - attack secret heuristic password: 
+  ---
+  duration_ms: 0.099882
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic ghp_abcdef
+ok 41 - attack secret heuristic ghp_abcdef
+  ---
+  duration_ms: 0.054877
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic sk-abcdefg
+ok 42 - attack secret heuristic sk-abcdefg
+  ---
+  duration_ms: 0.048285
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic -----BEGIN
+ok 43 - attack secret heuristic -----BEGIN
+  ---
+  duration_ms: 0.951566
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic AKIAABCDEF
+ok 44 - attack secret heuristic AKIAABCDEF
+  ---
+  duration_ms: 0.128829
+  type: 'test'
+  ...
+# Subtest: attack secret heuristic токен: abc
+ok 45 - attack secret heuristic токен: abc
+  ---
+  duration_ms: 0.247066
+  type: 'test'
+  ...
+# Subtest: attack duplicate handoff blocks
+ok 46 - attack duplicate handoff blocks
+  ---
+  duration_ms: 0.089418
+  type: 'test'
+  ...
+# Subtest: attack text after closed block
+ok 47 - attack text after closed block
+  ---
+  duration_ms: 0.456628
+  type: 'test'
+  ...
+# Subtest: normalize only whitespace
+ok 48 - normalize only whitespace
+  ---
+  duration_ms: 0.392767
+  type: 'test'
+  ...
+# Subtest: context only maximum conversation length
+ok 49 - context only maximum conversation length
+  ---
+  duration_ms: 0.122133
+  type: 'test'
+  ...
+# Subtest: context only You've reached the maximum length for this conversation, but you can keep talking by starting a new chat.
+ok 50 - context only You've reached the maximum length for this conversation, but you can keep talking by starting a new chat.
+  ---
+  duration_ms: 0.081065
+  type: 'test'
+  ...
+# Subtest: context only conversation is too long
+ok 51 - context only conversation is too long
+  ---
+  duration_ms: 0.072727
+  type: 'test'
+  ...
+# Subtest: context only context_length_exceeded
+ok 52 - context only context_length_exceeded
+  ---
+  duration_ms: 0.068204
+  type: 'test'
+  ...
+# Subtest: context only Достигнута максимальная длина диалога
+ok 53 - context only Достигнута максимальная длина диалога
+  ---
+  duration_ms: 0.082977
+  type: 'test'
+  ...
+# Subtest: context only Чат слишком длинный
+ok 54 - context only Чат слишком длинный
+  ---
+  duration_ms: 0.114022
+  type: 'test'
+  ...
+# Subtest: context only Контекстное окно исчерпано
+ok 55 - context only Контекстное окно исчерпано
+  ---
+  duration_ms: 0.078861
+  type: 'test'
+  ...
+# Subtest: quota only Usage limit reached
+ok 56 - quota only Usage limit reached
+  ---
+  duration_ms: 0.106627
+  type: 'test'
+  ...
+# Subtest: quota only You have reached your message limit
+ok 57 - quota only You have reached your message limit
+  ---
+  duration_ms: 0.06558
+  type: 'test'
+  ...
+# Subtest: quota only Лимит модели исчерпан
+ok 58 - quota only Лимит модели исчерпан
+  ---
+  duration_ms: 0.066124
+  type: 'test'
+  ...
+# Subtest: quota only Too many requests
+ok 59 - quota only Too many requests
+  ---
+  duration_ms: 0.067867
+  type: 'test'
+  ...
+# Subtest: quota beats context when both present
+ok 60 - quota beats context when both present
+  ---
+  duration_ms: 0.094078
+  type: 'test'
+  ...
+# Subtest: large first turn alone does not trigger transfer
+ok 61 - large first turn alone does not trigger transfer
+  ---
+  duration_ms: 0.134031
+  type: 'test'
+  ...
+# Subtest: seven completed responses trigger default threshold
+ok 62 - seven completed responses trigger default threshold
+  ---
+  duration_ms: 0.092625
+  type: 'test'
+  ...
+# Subtest: six completed responses do not trigger default threshold
+ok 63 - six completed responses do not trigger default threshold
+  ---
+  duration_ms: 0.130795
+  type: 'test'
+  ...
+# Subtest: configured threshold overrides default
+ok 64 - configured threshold overrides default
+  ---
+  duration_ms: 0.481975
+  type: 'test'
+  ...
+# Subtest: explicit status punctuation
+ok 65 - explicit status punctuation
+  ---
+  duration_ms: 0.127062
+  type: 'test'
+  ...
+# Subtest: natural completion
+ok 66 - natural completion
+  ---
+  duration_ms: 0.220513
+  type: 'test'
+  ...
+# Subtest: natural intervention
+ok 67 - natural intervention
+  ---
+  duration_ms: 0.464148
+  type: 'test'
+  ...
+# Subtest: partial success not completion
+ok 68 - partial success not completion
+  ---
+  duration_ms: 0.504495
+  type: 'test'
+  ...
+# Subtest: additional context wording This chat has reached its maximum length
+ok 69 - additional context wording This chat has reached its maximum length
+  ---
+  duration_ms: 0.077114
+  type: 'test'
+  ...
+# Subtest: additional context wording Conversation too long
+ok 70 - additional context wording Conversation too long
+  ---
+  duration_ms: 0.090305
+  type: 'test'
+  ...
+# Subtest: additional context wording Вы достигли максимальной длины этого разговора
+ok 71 - additional context wording Вы достигли максимальной длины этого разговора
+  ---
+  duration_ms: 0.05039
+  type: 'test'
+  ...
+# Subtest: network: screenshot Russian disconnect banner
+ok 72 - network: screenshot Russian disconnect banner
+  ---
+  duration_ms: 0.291326
+  type: 'test'
+  ...
+# Subtest: network: English waiting full response
+ok 73 - network: English waiting full response
+  ---
+  duration_ms: 0.134463
+  type: 'test'
+  ...
+# Subtest: network: offline before send
+ok 74 - network: offline before send
+  ---
+  duration_ms: 0.057418
+  type: 'test'
+  ...
+# Subtest: network: server error
+ok 75 - network: server error
+  ---
+  duration_ms: 0.380451
+  type: 'test'
+  ...
+# Subtest: network: explicit stop is not a network error
+ok 76 - network: explicit stop is not a network error
+  ---
+  duration_ms: 0.306002
+  type: 'test'
+  ...
+# Subtest: network: quota is not a network error
+ok 77 - network: quota is not a network error
+  ---
+  duration_ms: 0.07349
+  type: 'test'
+  ...
+# Subtest: full context contains task and actual tool probe
+ok 78 - full context contains task and actual tool probe
+  ---
+  duration_ms: 3.282279
+  type: 'test'
+  ...
+# Subtest: compact context avoids duplicate card
+ok 79 - compact context avoids duplicate card
+  ---
+  duration_ms: 0.552448
+  type: 'test'
+  ...
+# Subtest: multiline card encoded as single line
+ok 80 - multiline card encoded as single line
+  ---
+  duration_ms: 0.223651
+  type: 'test'
+  ...
+# Subtest: empty enabled card rejected
+ok 81 - empty enabled card rejected
+  ---
+  duration_ms: 0.28593
+  type: 'test'
+  ...
+# Subtest: disabled card can be empty
+ok 82 - disabled card can be empty
+  ---
+  duration_ms: 1.449619
+  type: 'test'
+  ...
+# Subtest: oversize context rejected without truncation
+ok 83 - oversize context rejected without truncation
+  ---
+  duration_ms: 0.210606
+  type: 'test'
+  ...
+# Subtest: secret is rejected
+ok 84 - secret is rejected
+  ---
+  duration_ms: 0.302498
+  type: 'test'
+  ...
+# Subtest: control character is rejected
+ok 85 - control character is rejected
+  ---
+  duration_ms: 0.243911
+  type: 'test'
+  ...
+# Subtest: status: BLOCKED BLOCKED\\nНет GitHub. 
+ok 86 - status: BLOCKED BLOCKED\\nНет GitHub. 
+  ---
+  duration_ms: 2.462672
+  type: 'test'
+  ...
+# Subtest: status: CONTINUE Тест выполнен.\\nCONTI
+ok 87 - status: CONTINUE Тест выполнен.\\nCONTI
+  ---
+  duration_ms: 0.745232
+  type: 'test'
+  ...
+# Subtest: status: DONE Результат\\nСтатус: DO
+ok 88 - status: DONE Результат\\nСтатус: DO
+  ---
+  duration_ms: 0.238073
+  type: 'test'
+  ...
+# Subtest: status: NEED_USER Требуется действие\\nN
+ok 89 - status: NEED_USER Требуется действие\\nN
+  ---
+  duration_ms: 0.132677
+  type: 'test'
+  ...
+# Subtest: status: UNMARKED В тексте упоминается
+ok 90 - status: UNMARKED В тексте упоминается
+  ---
+  duration_ms: 0.176909
+  type: 'test'
+  ...
+# Subtest: status: AMBIGUOUS BLOCKED\\nОшибка\\nCONTI
+ok 91 - status: AMBIGUOUS BLOCKED\\nОшибка\\nCONTI
+  ---
+  duration_ms: 0.226317
+  type: 'test'
+  ...
+# Subtest: status: UNMARKED Только отчёт без ста
+ok 92 - status: UNMARKED Только отчёт без ста
+  ---
+  duration_ms: 0.10592
+  type: 'test'
+  ...
+# Subtest: capsule contains exact run, role and criteria
+ok 93 - capsule contains exact run, role and criteria
+  ---
+  duration_ms: 2.166508
+  type: 'test'
+  ...
+# Subtest: paused project cannot produce capsule
+ok 94 - paused project cannot produce capsule
+  ---
+  duration_ms: 2.654542
+  type: 'test'
+  ...
+# Subtest: completed task cannot be linked as current
+ok 95 - completed task cannot be linked as current
+  ---
+  duration_ms: 0.796206
+  type: 'test'
+  ...
+# Subtest: capsule rejects stale run
+ok 96 - capsule rejects stale run
+  ---
+  duration_ms: 0.58645
+  type: 'test'
+  ...
+# Subtest: worker scoped card survives unrelated session changes
+ok 97 - worker scoped card survives unrelated session changes
+  ---
+  duration_ms: 4.824776
+  type: 'test'
+  ...
+# Subtest: worker rejects stale config revision
+ok 98 - worker rejects stale config revision
+  ---
+  duration_ms: 1.539197
+  type: 'test'
+  ...
+# Subtest: worker rejects untrusted sender and subframe
+ok 99 - worker rejects untrusted sender and subframe
+  ---
+  duration_ms: 1.031698
+  type: 'test'
+  ...
+# Subtest: worker rejects edit during active cycle
+ok 100 - worker rejects edit during active cycle
+  ---
+  duration_ms: 1.03807
+  type: 'test'
+  ...
+# Subtest: Studio binding verifies current project and task revision
+ok 101 - Studio binding verifies current project and task revision
+  ---
+  duration_ms: 3.363441
+  type: 'test'
+  ...
+# Subtest: Studio binding refuses active project in another tab
+ok 102 - Studio binding refuses active project in another tab
+  ---
+  duration_ms: 1.317764
+  type: 'test'
+  ...
+# Subtest: completed progress report has three exact fields
+ok 103 - completed progress report has three exact fields
+  ---
+  duration_ms: 0.460364
+  type: 'test'
+  ...
+# Subtest: no progress report from blocked, done or ambiguous response
+ok 104 - no progress report from blocked, done or ambiguous response
+  ---
+  duration_ms: 0.3524
+  type: 'test'
+  ...
+# Subtest: no partial, malformed, quoted or duplicate progress report
+ok 105 - no partial, malformed, quoted or duplicate progress report
+  ---
+  duration_ms: 0.294025
+  type: 'test'
+  ...
+# Subtest: reject oversized, control character and recognizable secret fields
+ok 106 - reject oversized, control character and recognizable secret fields
+  ---
+  duration_ms: 0.327652
+  type: 'test'
+  ...
+# Subtest: scope and revision match mandatory
+ok 107 - scope and revision match mandatory
+  ---
+  duration_ms: 0.445358
+  type: 'test'
+  ...
+# Subtest: untrusted progress is separate from unchanged approved card
+ok 108 - untrusted progress is separate from unchanged approved card
+  ---
+  duration_ms: 0.29427
+  type: 'test'
+  ...
+# Subtest: progress from different revision never enters prompt
+ok 109 - progress from different revision never enters prompt
+  ---
+  duration_ms: 0.135266
+  type: 'test'
+  ...
+# Subtest: invalid persisted progress payload is not transferred
+ok 110 - invalid persisted progress payload is not transferred
+  ---
+  duration_ms: 0.40998
+  type: 'test'
+  ...
+# Subtest: confirmed progress stored locally and isolated from other scopes
+ok 111 - confirmed progress stored locally and isolated from other scopes
+  ---
+  duration_ms: 3.368873
+  type: 'test'
+  ...
+# Subtest: new card revision clears durable progress
+ok 112 - new card revision clears durable progress
+  ---
+  duration_ms: 2.180472
+  type: 'test'
+  ...
+# Subtest: older revision cannot update newer card
+ok 113 - older revision cannot update newer card
+  ---
+  duration_ms: 2.361766
+  type: 'test'
+  ...
+# Subtest: stale message and wrong tab rejected
+ok 114 - stale message and wrong tab rejected
+  ---
+  duration_ms: 2.768572
+  type: 'test'
+  ...
+# Subtest: not confirmed, terminal, inactive or changed source route rejected
+ok 115 - not confirmed, terminal, inactive or changed source route rejected
+  ---
+  duration_ms: 8.916777
+  type: 'test'
+  ...
+# Subtest: invalid persisted progress cannot overwrite confirmed record
+ok 116 - invalid persisted progress cannot overwrite confirmed record
+  ---
+  duration_ms: 5.110315
+  type: 'test'
+  ...
+# Subtest: completed unmarked summary clears previous note without changing card
+ok 117 - completed unmarked summary clears previous note without changing card
+  ---
+  duration_ms: 1.590374
+  type: 'test'
+  ...
+# Subtest: card cannot be edited from another tab of active project
+ok 118 - card cannot be edited from another tab of active project
+  ---
+  duration_ms: 1.160386
+  type: 'test'
+  ...
+# Subtest: initial NEED_USER is informational, not a stop
+not ok 119 - initial NEED_USER is informational, not a stop
+  ---
+  duration_ms: 28.145036
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:29:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+  ...
+# Subtest: quota alert stops before sending
+not ok 120 - quota alert stops before sending
+  ---
+  duration_ms: 5.41787
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:30:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: navigation to another chat in same project stops
+not ok 121 - navigation to another chat in same project stops
+  ---
+  duration_ms: 2.677368
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:31:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: manual stop prevents submission
+not ok 122 - manual stop prevents submission
+  ---
+  duration_ms: 3.010578
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:32:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: unmarked reply continues the loop
+not ok 123 - unmarked reply continues the loop
+  ---
+  duration_ms: 3.763863
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:33:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: existing draft never overwritten
+not ok 124 - attack: existing draft never overwritten
+  ---
+  duration_ms: 2.732162
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:36:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: another user message during generation
+not ok 125 - attack: another user message during generation
+  ---
+  duration_ms: 4.176116
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:37:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: matching prefix but different full command
+not ok 126 - attack: matching prefix but different full command
+  ---
+  duration_ms: 2.440409
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:38:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: interrupted partial reply ending CONTINUE
+not ok 127 - attack: interrupted partial reply ending CONTINUE
+  ---
+  duration_ms: 3.24545
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:39:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: storage failure before send
+not ok 128 - attack: storage failure before send
+  ---
+  duration_ms: 2.74001
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:40:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: storage failure immediately before next send
+not ok 129 - attack: storage failure immediately before next send
+  ---
+  duration_ms: 2.166797
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:41:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: long generation remains active, no repeat
+not ok 130 - long generation remains active, no repeat
+  ---
+  duration_ms: 2.287121
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:42:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: reload in flight must not resend
+not ok 131 - attack: reload in flight must not resend
+  ---
+  duration_ms: 2.310786
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:43:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: quota mid generation
+not ok 132 - attack: quota mid generation
+  ---
+  duration_ms: 2.095408
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:44:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: cross project navigation
+not ok 133 - attack: cross project navigation
+  ---
+  duration_ms: 1.293783
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:45:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: transfer-ready is informational
+not ok 134 - transfer-ready is informational
+  ---
+  duration_ms: 1.502969
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:46:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: duplicate start does not double send
+not ok 135 - attack: duplicate start does not double send
+  ---
+  duration_ms: 3.500748
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:47:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: script-generated click cannot start dispatch
+not ok 136 - attack: script-generated click cannot start dispatch
+  ---
+  duration_ms: 1.990084
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:49:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: script-generated stop or reset cannot alter run
+not ok 137 - attack: script-generated stop or reset cannot alter run
+  ---
+  duration_ms: 2.062259
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:50:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: exact commands and manual rollover, new project chat, continue after DONE
+not ok 138 - exact commands and manual rollover, new project chat, continue after DONE
+  ---
+  duration_ms: 2.030279
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:53:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: hard context at first turn rolls immediately, exact new prompt
+not ok 139 - hard context at first turn rolls immediately, exact new prompt
+  ---
+  duration_ms: 1.999857
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:54:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: context after submission and no answer rolls without duplicate work
+not ok 140 - context after submission and no answer rolls without duplicate work
+  ---
+  duration_ms: 2.027513
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:55:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: large response alone does not override configured response count
+not ok 141 - large response alone does not override configured response count
+  ---
+  duration_ms: 2.380745
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:56:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: quota and context simultaneous never create chat
+not ok 142 - attack: quota and context simultaneous never create chat
+  ---
+  duration_ms: 3.442452
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:57:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: context notice remains on project page, no migration loop
+not ok 143 - attack: context notice remains on project page, no migration loop
+  ---
+  duration_ms: 2.86887
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:58:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: context error while generating waits for end
+not ok 144 - attack: context error while generating waits for end
+  ---
+  duration_ms: 4.726441
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:59:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: context with manual draft stops
+not ok 145 - attack: context with manual draft stops
+  ---
+  duration_ms: 2.189338
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:60:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: context with DONE still migrates
+not ok 146 - context with DONE still migrates
+  ---
+  duration_ms: 2.010221
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:61:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: context quoted in work answer is not UI alert
+not ok 147 - attack: context quoted in work answer is not UI alert
+  ---
+  duration_ms: 9.144616
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:62:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: context on new chat after submission pauses
+not ok 148 - attack: context on new chat after submission pauses
+  ---
+  duration_ms: 3.646353
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:63:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: identical answers do not stop manual-only mode
+not ok 149 - identical answers do not stop manual-only mode
+  ---
+  duration_ms: 2.519866
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:64:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: context with another user command does not migrate
+not ok 150 - attack: context with another user command does not migrate
+  ---
+  duration_ms: 2.835156
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:65:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: already running long answer does not trigger a repeat
+not ok 151 - already running long answer does not trigger a repeat
+  ---
+  duration_ms: 1.765319
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:67:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: rich editor with visual placeholder is empty, sends exact prompt
+not ok 152 - rich editor with visual placeholder is empty, sends exact prompt
+  ---
+  duration_ms: 1.687361
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:70:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: hidden backing textarea plus real rich editor sends once
+not ok 153 - hidden backing textarea plus real rich editor sends once
+  ---
+  duration_ms: 1.622428
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:71:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: non-editable prompt wrapper does not replace actual editor
+not ok 154 - non-editable prompt wrapper does not replace actual editor
+  ---
+  duration_ms: 4.320063
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:72:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: real rich text draft is not overwritten
+not ok 155 - real rich text draft is not overwritten
+  ---
+  duration_ms: 1.749054
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:73:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attachment-only draft is protected
+not ok 156 - attachment-only draft is protected
+  ---
+  duration_ms: 1.525266
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:74:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: ambiguous editors stop without sending
+not ok 157 - ambiguous editors stop without sending
+  ---
+  duration_ms: 1.527123
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:75:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: missing editor has a distinct diagnostic
+not ok 158 - missing editor has a distinct diagnostic
+  ---
+  duration_ms: 1.234232
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:76:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: rich editor with invisible empty marker sends
+not ok 159 - rich editor with invisible empty marker sends
+  ---
+  duration_ms: 1.315063
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:77:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attachment-only draft prevents rollover
+not ok 160 - attachment-only draft prevents rollover
+  ---
+  duration_ms: 1.522619
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:78:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: send button variant: id
+not ok 161 - send button variant: id
+  ---
+  duration_ms: 1.16717
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:81:75'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: send button variant: aria-ru
+not ok 162 - send button variant: aria-ru
+  ---
+  duration_ms: 1.096735
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:81:75'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: send button variant: aria-en
+not ok 163 - send button variant: aria-en
+  ---
+  duration_ms: 1.315548
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:81:75'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: send button variant: title-ru
+not ok 164 - send button variant: title-ru
+  ---
+  duration_ms: 1.211762
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:81:75'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: send button variant: composer-testid
+not ok 165 - send button variant: composer-testid
+  ---
+  duration_ms: 1.302313
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:81:75'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: send button beside form
+not ok 166 - send button beside form
+  ---
+  duration_ms: 1.215166
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:82:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: unknown button not clicked
+not ok 167 - attack: unknown button not clicked
+  ---
+  duration_ms: 1.311348
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:83:259'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: disabled button not clicked
+not ok 168 - attack: disabled button not clicked
+  ---
+  duration_ms: 1.19371
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:83:259'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: ariaDisabled button not clicked
+not ok 169 - attack: ariaDisabled button not clicked
+  ---
+  duration_ms: 1.46449
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:83:259'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: hidden button not clicked
+not ok 170 - attack: hidden button not clicked
+  ---
+  duration_ms: 1.977959
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:83:259'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: voice button not clicked
+not ok 171 - attack: voice button not clicked
+  ---
+  duration_ms: 2.502594
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:83:259'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: duplicate button not clicked
+not ok 172 - attack: duplicate button not clicked
+  ---
+  duration_ms: 2.279825
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:83:259'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: stop control means active generation, no click or draft
+not ok 173 - attack: stop control means active generation, no click or draft
+  ---
+  duration_ms: 2.576269
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:85:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: regression screenshot: exact retained work draft is adopted only on trusted start
+not ok 174 - regression screenshot: exact retained work draft is adopted only on trusted start
+  ---
+  duration_ms: 2.109168
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:87:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: prefix/suffix draft not adopted
+not ok 175 - attack: prefix/suffix draft not adopted
+  ---
+  duration_ms: 2.480709
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:88:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: exact command with attachment not adopted
+not ok 176 - attack: exact command with attachment not adopted
+  ---
+  duration_ms: 2.565751
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:89:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: edit after trusted start blocks adoption
+not ok 177 - attack: edit after trusted start blocks adoption
+  ---
+  duration_ms: 2.203464
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:90:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: exact work draft accepted even after DONE
+not ok 178 - exact work draft accepted even after DONE
+  ---
+  duration_ms: 7.0636
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:91:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: force rollover after one completed response (not before)
+not ok 179 - force rollover after one completed response (not before)
+  ---
+  duration_ms: 1.676487
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:92:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: forced rollover does not override account quota
+not ok 180 - attack: forced rollover does not override account quota
+  ---
+  duration_ms: 1.554611
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:93:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: context exhaustion overrides forced threshold with retained work draft
+not ok 181 - context exhaustion overrides forced threshold with retained work draft
+  ---
+  duration_ms: 1.53902
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:94:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: unconfirmed click cannot repeat on explicit restart
+not ok 182 - attack: unconfirmed click cannot repeat on explicit restart
+  ---
+  duration_ms: 1.625165
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:96:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: unconfirmed click cannot repeat after page reload
+not ok 183 - attack: unconfirmed click cannot repeat after page reload
+  ---
+  duration_ms: 1.425029
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:97:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: completed counter includes old answer and increases after completion
+not ok 184 - completed counter includes old answer and increases after completion
+  ---
+  duration_ms: 2.074886
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:99:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: threshold two waits for two completed answers
+not ok 185 - threshold two waits for two completed answers
+  ---
+  duration_ms: 2.180934
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:100:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: user threshold saved while idle
+not ok 186 - user threshold saved while idle
+  ---
+  duration_ms: 1.99988
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:101:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: virtualized transcript confirms delivery by message ID and waits through generation
+not ok 187 - virtualized transcript confirms delivery by message ID and waits through generation
+  ---
+  duration_ms: 8.805051
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:103:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: virtualized transcript detects foreign user message
+not ok 188 - virtualized transcript detects foreign user message
+  ---
+  duration_ms: 5.76102
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:104:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: text never controls dispatcher: DONE
+not ok 189 - text never controls dispatcher: DONE
+  ---
+  duration_ms: 6.671871
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:106:107'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: text never controls dispatcher: NEED_USER
+not ok 190 - text never controls dispatcher: NEED_USER
+  ---
+  duration_ms: 1.772214
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:106:107'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: text never controls dispatcher: BLOCKED
+not ok 191 - text never controls dispatcher: BLOCKED
+  ---
+  duration_ms: 1.877719
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:106:107'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: text never controls dispatcher: CONTINUE
+not ok 192 - text never controls dispatcher: CONTINUE
+  ---
+  duration_ms: 1.379066
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:106:107'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: text never controls dispatcher: Лимит модели обсуждался
+not ok 193 - text never controls dispatcher: Лимит модели обсуждался
+  ---
+  duration_ms: 1.719271
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:106:107'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: text never controls dispatcher: Ответ без статуса
+not ok 194 - text never controls dispatcher: Ответ без статуса
+  ---
+  duration_ms: 1.427986
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:106:107'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: 10 commands, 4 rollovers, until explicit stop
+not ok 195 - 10 commands, 4 rollovers, until explicit stop
+  ---
+  duration_ms: 1.564211
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:107:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: more than 200 work commands, no artificial run cap
+not ok 196 - more than 200 work commands, no artificial run cap
+  ---
+  duration_ms: 2.737871
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:108:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: seven prior answers: transfer before any extra work command
+not ok 197 - seven prior answers: transfer before any extra work command
+  ---
+  duration_ms: 2.021045
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:111:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: six prior answers: one work command then transfer at seventh completed answer
+not ok 198 - six prior answers: one work command then transfer at seventh completed answer
+  ---
+  duration_ms: 1.536679
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:112:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: nine prior answers and threshold seven: immediately transfer
+not ok 199 - nine prior answers and threshold seven: immediately transfer
+  ---
+  duration_ms: 1.563301
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:113:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: manual in-progress answer excluded until it finishes
+not ok 200 - manual in-progress answer excluded until it finishes
+  ---
+  duration_ms: 1.545344
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:114:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: multiple assistant fragments after one user counted once
+not ok 201 - multiple assistant fragments after one user counted once
+  ---
+  duration_ms: 1.708246
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:115:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: unanswered user message not counted
+not ok 202 - unanswered user message not counted
+  ---
+  duration_ms: 1.84589
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:116:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: stop and restart does not reset six historical answers
+not ok 203 - stop and restart does not reset six historical answers
+  ---
+  duration_ms: 1.998916
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:117:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: reload preserves accumulated count with virtual history
+not ok 204 - reload preserves accumulated count with virtual history
+  ---
+  duration_ms: 1.727374
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:118:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: missing message IDs: initial count plus confirmed new answer, no double count
+not ok 205 - missing message IDs: initial count plus confirmed new answer, no double count
+  ---
+  duration_ms: 1.516562
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:119:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: quota at existing threshold prevents transfer
+not ok 206 - quota at existing threshold prevents transfer
+  ---
+  duration_ms: 1.682861
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:120:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: context exhaustion triggers transfer before seven
+not ok 207 - context exhaustion triggers transfer before seven
+  ---
+  duration_ms: 1.579701
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:121:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: no-ID history collapses after four replies; fifth command completes, then transfer at seven
+not ok 208 - no-ID history collapses after four replies; fifth command completes, then transfer at seven
+  ---
+  duration_ms: 2.053228
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:124:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: no-ID virtual history: equal counts do not prevent confirmation or completion
+not ok 209 - no-ID virtual history: equal counts do not prevent confirmation or completion
+  ---
+  duration_ms: 2.233306
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:125:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: unconfirmed identical text and no new node must not be accepted
+not ok 210 - unconfirmed identical text and no new node must not be accepted
+  ---
+  duration_ms: 1.980149
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:126:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: completed response discovered after browser sleeps 46 minutes is not timed out
+not ok 211 - completed response discovered after browser sleeps 46 minutes is not timed out
+  ---
+  duration_ms: 1.479946
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:128:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: initial completed history after 46 minute timer gap still starts
+not ok 212 - initial completed history after 46 minute timer gap still starts
+  ---
+  duration_ms: 2.169277
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:129:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: attack: older history hydration after failed click with identical last text is not delivery
+not ok 213 - attack: older history hydration after failed click with identical last text is not delivery
+  ---
+  duration_ms: 1.701109
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:130:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: audit: fast completed reply between polls with virtualized user bubbles and reply IDs
+not ok 214 - audit: fast completed reply between polls with virtualized user bubbles and reply IDs
+  ---
+  duration_ms: 1.941727
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:133:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: audit: uncertain click remains locked despite hydration of older messages
+not ok 215 - audit: uncertain click remains locked despite hydration of older messages
+  ---
+  duration_ms: 3.103904
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:134:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: audit: 70 replies across 10 rollovers, reload after every fifth confirmed command
+not ok 216 - audit: 70 replies across 10 rollovers, reload after every fifth confirmed command
+  ---
+  duration_ms: 1.967601
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:135:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: audit: explicit stop during queued rollover prevents further commands
+not ok 217 - audit: explicit stop during queued rollover prevents further commands
+  ---
+  duration_ms: 6.055044
+  type: 'test'
+  location: '/mnt/data/ChatFlow_Suite_v0.5.0/tests/simulation.test.js:136:1'
+  failureType: 'unhandledRejection'
+  error: "Cannot set properties of undefined (setting 'onclick')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    evalmachine.<anonymous>:482:314
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+  ...
+# Subtest: зависимости блокируют преждевременный запуск
+ok 218 - зависимости блокируют преждевременный запуск
+  ---
+  duration_ms: 2.616719
+  type: 'test'
+  ...
+# Subtest: граф разработки с двумя параллельными проверками
+ok 219 - граф разработки с двумя параллельными проверками
+  ---
+  duration_ms: 3.901455
+  type: 'test'
+  ...
+# Subtest: результат модели не равен приёмке
+ok 220 - результат модели не равен приёмке
+  ---
+  duration_ms: 0.341111
+  type: 'test'
+  ...
+# Subtest: устаревший результат отвергается
+ok 221 - устаревший результат отвергается
+  ---
+  duration_ms: 0.402751
+  type: 'test'
+  ...
+# Subtest: три сбоя блокируют задачу до ручного разрешения
+ok 222 - три сбоя блокируют задачу до ручного разрешения
+  ---
+  duration_ms: 7.256651
+  type: 'test'
+  ...
+# Subtest: пауза не отменяет сохранение начатого результата
+ok 223 - пауза не отменяет сохранение начатого результата
+  ---
+  duration_ms: 0.531376
+  type: 'test'
+  ...
+# Subtest: смена исполнителя не стирает принятые зависимости
+ok 224 - смена исполнителя не стирает принятые зависимости
+  ---
+  duration_ms: 1.05366
+  type: 'test'
+  ...
+# Subtest: конфликт ревизий отклоняется
+ok 225 - конфликт ревизий отклоняется
+  ---
+  duration_ms: 0.379721
+  type: 'test'
+  ...
+# Subtest: круговые зависимости отклоняются при импорте
+ok 226 - круговые зависимости отклоняются при импорте
+  ---
+  duration_ms: 0.699248
+  type: 'test'
+  ...
+# Subtest: неизвестная зависимость отклоняется
+ok 227 - неизвестная зависимость отклоняется
+  ---
+  duration_ms: 0.581578
+  type: 'test'
+  ...
+# Subtest: контекст восстанавливается из резервной копии
+ok 228 - контекст восстанавливается из резервной копии
+  ---
+  duration_ms: 0.851457
+  type: 'test'
+  ...
+# Subtest: исследование и контент имеют разные шаблоны
+ok 229 - исследование и контент имеют разные шаблоны
+  ---
+  duration_ms: 0.296129
+  type: 'test'
+  ...
+# Subtest: два проекта изолированы
+ok 230 - два проекта изолированы
+  ---
+  duration_ms: 0.472185
+  type: 'test'
+  ...
+# Subtest: запрещено повторно принимать уже принятый результат
+ok 231 - запрещено повторно принимать уже принятый результат
+  ---
+  duration_ms: 0.357423
+  type: 'test'
+  ...
+# Subtest: передача содержит только принятые зависимости, не соседние задачи
+ok 232 - передача содержит только принятые зависимости, не соседние задачи
+  ---
+  duration_ms: 0.761264
+  type: 'test'
+  ...
+# Subtest: контрольная точка переносится и сохраняется в резервной копии
+ok 233 - контрольная точка переносится и сохраняется в резервной копии
+  ---
+  duration_ms: 0.361264
+  type: 'test'
+  ...
+# Subtest: устаревшая попытка не может менять контрольную точку
+ok 234 - устаревшая попытка не может менять контрольную точку
+  ---
+  duration_ms: 0.300683
+  type: 'test'
+  ...
+# Subtest: контрольная точка не открывает зависимые задачи
+ok 235 - контрольная точка не открывает зависимые задачи
+  ---
+  duration_ms: 0.298522
+  type: 'test'
+  ...
+# Subtest: dead heartbeat recovers once
+ok 236 - dead heartbeat recovers once
+  ---
+  duration_ms: 2.498372
+  type: 'test'
+  ...
+# Subtest: healthy page never reloads
+ok 237 - healthy page never reloads
+  ---
+  duration_ms: 0.243479
+  type: 'test'
+  ...
+# Subtest: live renderer but idle UI stalled
+ok 238 - live renderer but idle UI stalled
+  ---
+  duration_ms: 0.306077
+  type: 'test'
+  ...
+# Subtest: busy live renderer 29 minutes
+ok 239 - busy live renderer 29 minutes
+  ---
+  duration_ms: 0.228689
+  type: 'test'
+  ...
+# Subtest: busy live renderer 31 minutes warns without reload
+ok 240 - busy live renderer 31 minutes warns without reload
+  ---
+  duration_ms: 0.631145
+  type: 'test'
+  ...
+# Subtest: busy opt-in recovery
+ok 241 - busy opt-in recovery
+  ---
+  duration_ms: 0.226398
+  type: 'test'
+  ...
+# Subtest: old opt-in cannot override current setting
+ok 242 - old opt-in cannot override current setting
+  ---
+  duration_ms: 0.18947
+  type: 'test'
+  ...
+# Subtest: dead renderer during generation
+ok 243 - dead renderer during generation
+  ---
+  duration_ms: 0.164156
+  type: 'test'
+  ...
+# Subtest: draft, attachment or alert protects page
+ok 244 - draft, attachment or alert protects page
+  ---
+  duration_ms: 0.637749
+  type: 'test'
+  ...
+# Subtest: stale phase cannot authorize reload
+ok 245 - stale phase cannot authorize reload
+  ---
+  duration_ms: 0.626141
+  type: 'test'
+  ...
+# Subtest: already attempted recovery
+ok 246 - already attempted recovery
+  ---
+  duration_ms: 0.341207
+  type: 'test'
+  ...
+# Subtest: recovery grace
+ok 247 - recovery grace
+  ---
+  duration_ms: 0.154636
+  type: 'test'
+  ...
+# Subtest: loading navigation protected
+ok 248 - loading navigation protected
+  ---
+  duration_ms: 0.10865
+  type: 'test'
+  ...
+# Subtest: foreign chat protected
+ok 249 - foreign chat protected
+  ---
+  duration_ms: 0.107556
+  type: 'test'
+  ...
+# Subtest: foreign project protected
+ok 250 - foreign project protected
+  ---
+  duration_ms: 0.091971
+  type: 'test'
+  ...
+# Subtest: manual stop protected
+ok 251 - manual stop protected
+  ---
+  duration_ms: 0.08522
+  type: 'test'
+  ...
+# Subtest: pre-click protected
+ok 252 - pre-click protected
+  ---
+  duration_ms: 0.156213
+  type: 'test'
+  ...
+# Subtest: unconfirmed click eligible for safe refresh
+ok 253 - unconfirmed click eligible for safe refresh
+  ---
+  duration_ms: 0.099156
+  type: 'test'
+  ...
+# Subtest: transfer protected
+ok 254 - transfer protected
+  ---
+  duration_ms: 0.092876
+  type: 'test'
+  ...
+# Subtest: missing route pulse
+ok 255 - missing route pulse
+  ---
+  duration_ms: 0.085791
+  type: 'test'
+  ...
+# Subtest: progress resets clock but not recovery budget
+ok 256 - progress resets clock but not recovery budget
+  ---
+  duration_ms: 0.60837
+  type: 'test'
+  ...
+# Subtest: actual worker alarm reloads once, keeps pending click, then waits for progress
+ok 257 - actual worker alarm reloads once, keeps pending click, then waits for progress
+  ---
+  duration_ms: 10.324601
+  type: 'test'
+  ...
+# Subtest: worker disarms after manual stop even with stale pulse
+ok 258 - worker disarms after manual stop even with stale pulse
+  ---
+  duration_ms: 2.197531
+  type: 'test'
+  ...
+# Subtest: worker checks route and protects busy page with fresh pulses
+ok 259 - worker checks route and protects busy page with fresh pulses
+  ---
+  duration_ms: 9.523394
+  type: 'test'
+  ...
+# Subtest: audit: overlapping watchdog alarms cannot consume two reloads
+ok 260 - audit: overlapping watchdog alarms cannot consume two reloads
+  ---
+  duration_ms: 2.826871
+  type: 'test'
+  ...
+# Subtest: audit: two projects keep independent watchdog budgets and route guards
+ok 261 - audit: two projects keep independent watchdog budgets and route guards
+  ---
+  duration_ms: 5.109836
+  type: 'test'
+  ...
+# Subtest: offline browser never reloads even with stale healthy pulse
+ok 262 - offline browser never reloads even with stale healthy pulse
+  ---
+  duration_ms: 0.174116
+  type: 'test'
+  ...
+# Subtest: fresh offline pulse defers reload
+ok 263 - fresh offline pulse defers reload
+  ---
+  duration_ms: 0.12314
+  type: 'test'
+  ...
+# Subtest: dead offline renderer may recover after browser reports online
+ok 264 - dead offline renderer may recover after browser reports online
+  ---
+  duration_ms: 0.098203
+  type: 'test'
+  ...
+# Subtest: explicit connection lost: wait five minutes before reload
+ok 265 - explicit connection lost: wait five minutes before reload
+  ---
+  duration_ms: 0.333261
+  type: 'test'
+  ...
+# Subtest: explicit connection lost with no progress can recover after five minutes
+ok 266 - explicit connection lost with no progress can recover after five minutes
+  ---
+  duration_ms: 0.109391
+  type: 'test'
+  ...
+# Subtest: network error still protects draft
+ok 267 - network error still protects draft
+  ---
+  duration_ms: 0.092362
+  type: 'test'
+  ...
+# Subtest: network recovery budget remains bounded
+ok 268 - network recovery budget remains bounded
+  ---
+  duration_ms: 0.133409
+  type: 'test'
+  ...
+# Subtest: network verification can recover
+ok 269 - network verification can recover
+  ---
+  duration_ms: 0.109046
+  type: 'test'
+  ...
+# Subtest: network transfer still protected
+ok 270 - network transfer still protected
+  ---
+  duration_ms: 0.145676
+  type: 'test'
+  ...
+# Subtest: network recovery never retries known pre-click pending
+ok 271 - network recovery never retries known pre-click pending
+  ---
+  duration_ms: 0.156091
+  type: 'test'
+  ...
+# Subtest: worker network pulse triggers only one reload and preserves confirmed command
+ok 272 - worker network pulse triggers only one reload and preserves confirmed command
+  ---
+  duration_ms: 7.599466
+  type: 'test'
+  ...
+# Subtest: v0.4: a fresh safe pulse permits the second recovery
+ok 273 - v0.4: a fresh safe pulse permits the second recovery
+  ---
+  duration_ms: 0.168789
+  type: 'test'
+  ...
+# Subtest: v0.4: no second reload without a fresh pulse
+ok 274 - v0.4: no second reload without a fresh pulse
+  ---
+  duration_ms: 0.186304
+  type: 'test'
+  ...
+# Subtest: v0.4: increasing grace after the second recovery
+ok 275 - v0.4: increasing grace after the second recovery
+  ---
+  duration_ms: 0.150382
+  type: 'test'
+  ...
+# Subtest: v0.4: third recovery after 15 min and a fresh pulse
+ok 276 - v0.4: third recovery after 15 min and a fresh pulse
+  ---
+  duration_ms: 0.154234
+  type: 'test'
+  ...
+# Subtest: v0.4: no fourth recovery
+ok 277 - v0.4: no fourth recovery
+  ---
+  duration_ms: 0.232533
+  type: 'test'
+  ...
+# Subtest: v0.4: ordinary-chat watchdog matches only its own conversation
+ok 278 - v0.4: ordinary-chat watchdog matches only its own conversation
+  ---
+  duration_ms: 0.272568
+  type: 'test'
+  ...
+# Subtest: v0.4: network outage still blocks all extended recovery attempts
+ok 279 - v0.4: network outage still blocks all extended recovery attempts
+  ---
+  duration_ms: 0.151864
+  type: 'test'
+  ...
+# Subtest: v0.4: draft protection overrides extended recovery budget
+ok 280 - v0.4: draft protection overrides extended recovery budget
+  ---
+  duration_ms: 0.142728
+  type: 'test'
+  ...
+# Subtest: v0.4: worker recovers at most three times with fresh safe pulses
+ok 281 - v0.4: worker recovers at most three times with fresh safe pulses
+  ---
+  duration_ms: 3.419126
+  type: 'test'
+  ...
+1..281
+# tests 281
+# suites 0
+# pass 182
+# fail 99
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 562.701365

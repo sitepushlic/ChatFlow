@@ -1,0 +1,5 @@
+PASS unstable history bounded; verified tail resumes once
+PASS manual transfer does not wait on full scan
+PASS older message mount/unmount cannot reset latest answer timer
+PASS missing tail: pause, no false continuation or repeated scroll
+RESULT 4/4 PASS

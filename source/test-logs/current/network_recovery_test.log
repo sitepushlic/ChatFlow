@@ -1,0 +1,13 @@
+PASS: offline_before
+PASS: disconnected_with_stop
+PASS: disconnected_no_stop
+PASS: offline_long
+PASS: transient_server_error
+PASS: quote_not_system
+PASS: quota_priority
+PASS: manual_stop
+PASS: at_threshold
+PASS: no_duplicate_click
+PASS: real_stop
+PASS: own_draft_during_offline
+RESULT 12/12 PASS

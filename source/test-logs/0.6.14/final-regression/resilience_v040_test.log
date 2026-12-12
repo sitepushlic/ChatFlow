@@ -1,0 +1,22 @@
+PASS: temporary_button
+PASS: repeated_disabled
+PASS: user_edit_during_retry
+PASS: stop_during_retry
+PASS: composer_reappears
+PASS: composer_after_answer
+PASS: transient_storage
+PASS: click_commit_race
+PASS: regular_chat
+PASS: regular_chat_threshold
+PASS: regular_chat_context
+PASS: regular_chat_route_change
+FAIL: unsupported_gpt | {'now': 27000, 'state': {'owner': 1, 'phase': 'idle', 'log': [], 'total': 0, 'round': 3, 'rolls': 0, 'missing': 0, 'armed': False, 'counter': {'chat': 'old', 'ids': ['dil-answer:reply-1', 'dil-answer:reply-2', 'dil-answer:reply-3'], 'aliases': [], 'count': 3}, 'recoveryPolicy': {'refresh': True, 'refreshMinutes': 10, 'transfer': True, 'transferMinutes': 30}, 'recoveryScope': 'https://chatgpt.com/g/g-p-fixture/c/old', 'turns': 7, 'preferencesScope': 'https://chatgpt.com/g/g-p-fixture/c/old'}, 'tick': None, 'sends': [], 'navigation': None, 'navCalls': 0, 'seq': 3, 'online': True, 'failNext': 0, 'disableOnCommit': False, 'path': '/g/g-custom/c/other'}
+PASS: existing_chat_route_bounce
+PASS: pending_route_bounce
+PASS: offline_route_bounce
+PASS: navigate_retry
+PASS: navigate_retry_draft
+PASS: navigate_retry_bound
+PASS: reload_before_click
+PASS: reload_in_preflight
+RESULT 20/21 PASS
