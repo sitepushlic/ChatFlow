@@ -1,0 +1,12 @@
+PASS same_chat_returns
+PASS stable_slug_persistent
+PASS unknown_never_sends
+PASS manual_return_button
+PASS draft_protected
+PASS stop_is_final
+PASS foreign_chat_never_sends
+PASS start_after_unknown_route
+PASS storage_retry
+PASS safety_during_hold
+PASS quota_during_hold
+RESULT 11/11
