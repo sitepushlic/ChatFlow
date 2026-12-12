@@ -1,0 +1,11 @@
+Excerpt from original node.log in ChatFlow_Suite_v0.6.32_RC.zip (not a fresh run). Full log: 78975 bytes, Git blob SHA-1 12e83354c407d2d8eb0cd6ade22c00f5d44e3197. Full log not transferred in this commit.
+
+1..439
+# tests 439
+# suites 0
+# pass 439
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4121.163659

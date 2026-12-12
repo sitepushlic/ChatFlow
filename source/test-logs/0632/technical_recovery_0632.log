@@ -1,0 +1,12 @@
+PASS stall_exact
+PASS misleading_notice
+PASS negated_notice
+PASS stale_navigation
+PASS duplicate_button
+PASS delayed_button
+PASS delayed_button_manual_stop
+PASS delayed_button_user_draft
+PASS delayed_button_safety
+PASS delayed_button_limit
+PASS delayed_resume
+RESULT 11/11

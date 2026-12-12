@@ -1,0 +1,7 @@
+PASS: before_confirmation
+PASS: after_confirmation
+PASS: permanent_old
+PASS: foreign
+PASS: stop
+PASS: blocked
+RESULT 6/6 PASS

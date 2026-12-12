@@ -1,0 +1,12 @@
+FAIL stall_exact AssertionError([{'path': '/g/g-p-fixture/c/old', 'text': 'WORK DIALOG'}])
+FAIL misleading_notice AssertionError(('https://chatgpt.com/g/g-p-fixture/project', []))
+FAIL negated_notice AssertionError(('https://chatgpt.com/g/g-p-fixture/project', []))
+FAIL stale_navigation AssertionError(('https://chatgpt.com/g/g-p-fixture/project', [], 'rollover'))
+FAIL duplicate_button AssertionError('paused')
+FAIL delayed_button AssertionError(('paused', 'Кнопка отправки/редактор не восстановились за 3 минуты. Черновик сохранён; ничего не отправлено.'))
+PASS delayed_button_manual_stop
+PASS delayed_button_user_draft
+FAIL delayed_button_safety KeyError('terminalStop')
+PASS delayed_button_limit
+FAIL delayed_resume AssertionError()
+RESULT 3/11

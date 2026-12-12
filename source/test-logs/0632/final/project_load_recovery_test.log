@@ -1,0 +1,14 @@
+PASS: wrong_sidebar
+PASS: wrong_body
+PASS: editor_late
+PASS: bounded
+PASS: hidden_draft
+PASS: hidden_attachment
+PASS: offline
+PASS: limit
+PASS: safety
+PASS: manual_stop
+PASS: foreign_route
+PASS: disabled_refresh
+PASS: reload_state
+RESULT 13/13 PASS
