@@ -7,7 +7,7 @@ function checkpointUrl(sender){const C=globalThis.ChatFlowCore,source=C?.route(s
 // A browser-reported route alias is useful only for preserving an in-flight
 // transfer checkpoint. It does not authorize requests for another project.
 function runUrl(st,sender){const u=sender.tab?.url||sender.url,C=globalThis.ChatFlowCore,r=C?.route(u);return r||C?.transferRouteWait(st,u)?u:checkpointUrl(sender);}
-function runScope(st,url){return globalThis.ChatFlowCore?.transferRouteWait(st,url)?st.project:contextScope(url);}
+function runScope(st,url){return (globalThis.ChatFlowCore?.transferRouteWait(st,url)||globalThis.ChatFlowCore?.workRouteWait(st,url))?st.project:contextScope(url);}
 const stateKey=id=>'chatflow:'+id, watchKey=id=>'chatflow-watch:'+id;
 const activePhases=new Set(['active','waiting','sending','handoff','rollover']);
 const get=async k=>(await chrome.storage.session.get(k))[k]||null;
@@ -19,7 +19,7 @@ const backupKey=id=>'chatflow-run-backup:'+id, documentKey=id=>'chatflow-documen
 const backupTTL=24*60*60*1000;
 async function checkpointState(id,st,url){
  if(!W||!chrome.storage.local?.get||!chrome.storage.local?.remove)return;
- const k=backupKey(id),r=W.route(url),hold=globalThis.ChatFlowCore?.transferRouteWait(st,url);
+ const k=backupKey(id),r=W.route(url),hold=globalThis.ChatFlowCore?.transferRouteWait(st,url)||globalThis.ChatFlowCore?.workRouteWait(st,url);
  if(hold&&activePhases.has(st.phase)){if(hold.target)await chrome.storage.local.set({[k]:{at:Date.now(),route:hold.target,state:st}});return;}
  if(!st?.armed||!r||st.project!==r.project){await chrome.storage.local.remove(k);return;}
  // Paused/finished states are saved too: a reload must never clear a stop.
@@ -44,7 +44,7 @@ async function restoreCheckpoint(id,url){
  if(!W||!chrome.storage.local?.get)return null;
  const k=backupKey(id),b=(await chrome.storage.local.get(k))[k],r=W.route(url);
  if(!b||b.state?.owner!==id||b.state?.armed!==true||!Number.isFinite(b.at)||Date.now()-b.at>backupTTL||Date.now()<b.at)return null;
- const hold=globalThis.ChatFlowCore?.transferRouteWait(b.state,url);if(hold?.target&&b.route===hold.target)return b.state;
+ const hold=globalThis.ChatFlowCore?.transferRouteWait(b.state,url)||globalThis.ChatFlowCore?.workRouteWait(b.state,url);if(hold?.target&&b.route===hold.target)return b.state;
  if(!r||b.state.project!==r.project)return null;
  const exact=b.route===r.canonical;const migration=activePhases.has(b.state.phase)&&['rollover','sending'].includes(b.state.phase)&&W.matches(b.state,url);
  if(!exact&&!migration)return null;
@@ -105,13 +105,13 @@ async function independentWork(message,sender){
 }
 async function independentState(st,old,sender){
  if(!chrome.storage.local?.get||!globalThis.ChatFlowCore)return {ok:true};
- const actual=independentRoute(sender.tab?.url||sender.url);const r=independentSender(sender)||(st.terminalStop?.status==='SAFETY'&&actual?.chat&&st.safetyBlocked===actual.canonical?actual:null);if(!r)return st.independentRun&&activePhases.has(st.phase)?{ok:false,revoked:true,error:'Адрес независимой задачи изменился.'}:{ok:true};
+ const actual=independentRoute(sender.tab?.url||sender.url);const r=independentSender(sender)||(actual?.chat===st.chat&&actual?.project===st.project&&!st.independentRun?actual:null)||(st.terminalStop?.status==='SAFETY'&&actual?.chat&&st.safetyBlocked===actual.canonical?actual:null);if(!r)return st.independentRun&&activePhases.has(st.phase)?{ok:false,revoked:true,error:'Адрес независимой задачи изменился.'}:{ok:true};
  const db=await independentDB(),avail=await availability(),blocked=blockedKey(db,r);let changed=false;
  const transfer=st.preferenceTransfer,origin=independentRoute(transfer?.from);if(!st.independentRun&&st.phase==='waiting'&&st.pending?.kind==='resume'&&st.pending.confirmed===true&&transfer?.target===r.canonical&&origin?.chat&&origin.project===r.project&&origin.chat!==r.chat&&!blocked&&!blockedKey(db,origin)&&st.project===r.project&&st.chat===r.chat){const q=db.queues[origin.canonical];if(q&&!q.active&&!db.queues[r.canonical]&&q.tasks.every(t=>t.status==='queued')){db.queues[r.canonical]=q;delete db.queues[origin.canonical];changed=true;}}
  if(activePhases.has(st.phase)&&blocked)return {ok:false,revoked:true,error:'Задача заблокирована. Автоматический повтор запрещён.'};
  // The old warning's chat is quarantined permanently; clearing UI state is not permission.
- const safety=st.terminalStop?.status==='SAFETY'&&st.terminalStop.route===new URL(r.canonical).pathname&&st.project===r.project&&st.chat===r.chat;
- if(safety&&!blocked){db.blocked[r.canonical]={at:Date.now(),noticeAttempted:false};changed=true;const source=Object.keys(db.queues).find(k=>independentRoute(k)?.chat===r.chat),q=source&&db.queues[source];if(q&&st.armed&&avail.enabled){q.active=true;q.revision=avail.rev;q.sourceTab=sender.tab.id;const C=globalThis.ChatFlowCore,blockedPrompts=new Set([old?.pending?.text,st.prompts?.work,st.prompts?.resume,old?.prompts?.work,old?.prompts?.resume].filter(Boolean).map(C.normalize));for(const t of q.tasks)if(blockedPrompts.has(C.normalize(t.prompt)))t.status='blocked';}}
+ const safety=st.terminalStop?.status==='SAFETY'&&st.terminalStop.route===new URL(r.canonical).pathname&&st.chat===r.chat&&(st.project===r.project||st.safetyBlocked===r.canonical);
+ if(safety&&!blocked){db.blocked[r.canonical]={at:Date.now(),noticeAttempted:false};changed=true;const source=Object.keys(db.queues).find(k=>independentRoute(k)?.chat===r.chat),q=source&&db.queues[source];if(q&&st.armed&&avail.enabled&&st.project===r.project){q.active=true;q.revision=avail.rev;q.sourceTab=sender.tab.id;const C=globalThis.ChatFlowCore,blockedPrompts=new Set([old?.pending?.text,st.prompts?.work,st.prompts?.resume,old?.prompts?.work,old?.prompts?.resume].filter(Boolean).map(C.normalize));for(const t of q.tasks)if(blockedPrompts.has(C.normalize(t.prompt)))t.status='blocked';}}
  const run=st.independentRun,prev=old?.independentRun;
  if(run){const q=db.queues[run.source],task=q?.tasks.find(t=>t.route===r.canonical&&t.prompt===run.prompt);
   if(activePhases.has(st.phase)&&(!q?.active||q.revision!==avail.rev||run.route!==r.canonical||task?.status!=='running'||task.tab!==sender.tab.id))return {ok:false,revoked:true,error:'Независимая задача больше не зарезервирована.'};
@@ -364,11 +364,11 @@ const diagnosticCodes=new Set(['phase','manual-stop','done','route-stop','safety
 const diagnosticDetails=new Set(['','route-unrecognized','route-timeout','origin-timeout','lease','storage','safety','quota','delivery','editor','button','network','foreign-message','project-load','dialog','answer','other','report-timeout','not-armed','route-changed','context-limit','evidence-changed','stale-document','revoked','scope-changed','type-error','reference-error','plugin-selected','editor-before-fill','editor-remounted','preflight-changed','dispatcher-error','stall','threshold','manual','editor-write','transcript-unrecognized','pending-missing','history-not-loaded','generation-interrupted','no-progress','editor-busy','request-identity','tail-missing','notification-error','notification-unavailable','notification-denied','notification-timeout','notification-accepted','audio-unavailable','audio-muted','audio-coalesced','audio-started','audio-error','revalidate']);
 async function appendDiagnostic(tabId,data){
  if(!chrome.storage.local?.get||!diagnosticCodes.has(data?.code))return {ok:false};
- const clean={at:Date.now(),version:chrome.runtime.getManifest?.().version||'0.6.32',tab:tabId,code:data.code,detail:diagnosticDetails.has(data.detail)?data.detail:''};
+ const clean={at:Date.now(),version:chrome.runtime.getManifest?.().version||'0.6.35',tab:tabId,code:data.code,detail:diagnosticDetails.has(data.detail)?data.detail:''};
  for(const k of ['phase','route','pending','terminal']){const allowed={phase:['idle','active','waiting','sending','handoff','rollover','paused','done'],route:['standalone','project-chat','project-root','unknown'],pending:['','work','resume','handoff'],terminal:['','SAFETY','BLOCKED','NEED_USER','DONE','AMBIGUOUS','LIMIT','UI_EDITOR','UI_UNSTABLE','UI_DIALOG','DELIVERY_UNKNOWN','ROUTE_HOLD','PROJECT_LOAD','NETWORK','NETWORK_ERROR','STREAM_ERROR','NETWORK_INTERRUPTED','UNMARKED']}[k];if(allowed.includes(data[k]))clean[k]=data[k];}
  if(typeof data.shape==='string'&&data.shape.length<=100&&/^(?:(?:g|c|project|chat|share|work|codex|apps|new|project-id|id)(?:\/(?:g|c|project|chat|share|work|codex|apps|new|project-id|id))*)?$/.test(data.shape))clean.shape=data.shape;
  for(const k of ['project','chat','expectedProject','expectedChat','observedChat','originChat'])if(typeof data[k]==='string'&&/^[0-9a-f]{0,8}$/.test(data[k]))clean[k]=data[k];
- for(const k of ['armed','clicked','confirmed','reportQueued','reportReserved','online','busy','editor','after','finalFeedback','requestIdPresent','replyIdPresent','requestTextMatches','transferEnabled','pluginSelected','countTransfer'])if(typeof data[k]==='boolean')clean[k]=data[k];
+ for(const k of ['armed','clicked','confirmed','reportQueued','reportReserved','online','busy','editor','after','finalFeedback','requestIdPresent','replyIdPresent','requestTextMatches','transferEnabled','pluginSelected','countTransfer','contextNotice','contextTextSeen','contextActionSeen','contextPairSeen','contextNativeSeen','contextInTurn','contextRejected'])if(typeof data[k]==='boolean')clean[k]=data[k];
  for(const k of ['total','rolls','round','users','answers','expectedUsers','threshold','transferMinutes','editorCount','rollVerified'])if(Number.isSafeInteger(data[k])&&data[k]>=0&&data[k]<=100000)clean[k]=data[k];
  if(['managed','custom','default'].includes(data.commandSource))clean.commandSource=data.commandSource;
  for(const k of ['stallMs','sinceSendMs'])if(Number.isSafeInteger(data[k])&&data[k]>=0&&data[k]<=864000000)clean[k]=data[k];
@@ -388,8 +388,8 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if(message?.type==='attention-get'){chrome.storage.session.get(attentionKey).then(db=>reply({ok:true,value:attentionSummary(db)}),()=>reply({ok:false}));return true;}
   if(message?.type==='open-dashboard'){Promise.resolve().then(()=>chrome.tabs.create({url:chrome.runtime.getURL('popup.html')+'?view=dashboard'})).then(()=>reply({ok:true}),()=>reply({ok:false}));return true;}
   if(['context-get','context-save','context-progress','context-check','context-unlink'].includes(message?.type)){
-    const scope=contextScope(sender.url);if(!scope){reply({ok:false,error:'Неподдерживаемый чат'});return;}
-    serial('studio',async()=>{if(message.type==='context-get')return readContext(scope);if(message.type==='context-progress')return saveProgress(scope,message,sender);if(message.type==='context-check'){const st=await get(stateKey(sender.tab.id));if(!activePhases.has(st?.phase))throw Error(st?.reason||'Цикл уже остановлен.');const problem=await runProblem(st,scope);if(problem)throw Error(problem);return true;}const states=await chrome.storage.session.get(null);if(Object.entries(states).some(([k,v])=>/^chatflow:\d+$/.test(k)&&v?.project===scope&&activePhases.has(v.phase)))throw Error('Остановите цикл этого проекта перед изменением карточки.');return message.type==='context-unlink'?saveContext(scope,{enabled:false,card:''},message.rev,null,true):saveContext(scope,message.value,message.rev);}).then(data=>reply({ok:true,data}),e=>reply({ok:false,error:String(e.message||e)}));return true;
+    let scope=contextScope(sender.url);if(!scope&&!(message.type==='context-get'&&message.route)){reply({ok:false,error:'Неподдерживаемый чат'});return;}
+    serial('studio',async()=>{if(message.type==='context-get'){if(message.route){const C=globalThis.ChatFlowCore,source=C.route(sender.url),target=C.route(message.route),doc=sender.documentId?await get(documentKey(sender.tab.id)):null;let tabUrl=sender.tab.url;try{if(chrome.tabs.get)tabUrl=(await chrome.tabs.get(sender.tab.id)).url||tabUrl;}catch{throw Error('Маршрут недоступен');}if(!target||C.route(tabUrl)?.canonical!==target.canonical||(doc&&doc!==sender.documentId)||(source?.project!==target.project&&!(doc&&doc===sender.documentId&&(!source||source.chat===target.chat))))throw Error('Не подтверждён текущий адрес карточки');scope=target.project;}return readContext(scope);}if(message.type==='context-progress')return saveProgress(scope,message,sender);if(message.type==='context-check'){const st=await get(stateKey(sender.tab.id));if(!activePhases.has(st?.phase))throw Error(st?.reason||'Цикл уже остановлен.');const problem=await runProblem(st,scope);if(problem)throw Error(problem);return true;}const states=await chrome.storage.session.get(null);if(Object.entries(states).some(([k,v])=>/^chatflow:\d+$/.test(k)&&v?.project===scope&&activePhases.has(v.phase)))throw Error('Остановите цикл этого проекта перед изменением карточки.');return message.type==='context-unlink'?saveContext(scope,{enabled:false,card:''},message.rev,null,true):saveContext(scope,message.value,message.rev);}).then(data=>reply({ok:true,data}),e=>reply({ok:false,error:String(e.message||e)}));return true;
   }
   const tabId=sender.tab.id, key=stateKey(tabId);
   if(['independent-get','independent-save','independent-claim'].includes(message?.type)){serial('independent',()=>independentWork(message,sender)).then(reply,e=>reply({ok:false,error:String(e.message||e)}));return true;}
@@ -399,12 +399,12 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     // Use the browser-reported current tab route, but only within the sender's
     // project and only if it matches the content script's expected chat exactly.
     serial('recovery',async()=>{
-      const C=globalThis.ChatFlowCore,source=C?.route(sender.url);if(!source||!chrome.storage.local?.get)return {ok:false};
+      const C=globalThis.ChatFlowCore,source=C?.route(sender.url);if(!C||!chrome.storage.local?.get)return {ok:false};
       const currentDoc=sender.documentId?await get(documentKey(tabId)):null;
       if(currentDoc&&currentDoc!==sender.documentId)return {ok:false};
       let r=source;
       if(message.route){
-        const expected=C.route(message.route);if(!expected?.chat||expected.project!==source.project)return {ok:false};
+        const expected=C.route(message.route);if(!expected?.chat||(expected.project!==source?.project&&!(currentDoc&&currentDoc===sender.documentId&&(!source||source.chat===expected.chat))))return {ok:false};
         let tabUrl=sender.tab.url;try{if(chrome.tabs.get)tabUrl=(await chrome.tabs.get(tabId)).url||tabUrl;}catch{return {ok:false};}
         r=C.route(tabUrl||sender.url);if(!r?.chat||r.canonical!==expected.canonical)return {ok:false};
       }
@@ -412,7 +412,15 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
       const k='chatflow-recovery:'+r.canonical,old=(await chrome.storage.local.get(k))[k]||{};
       const recentKey='chatflow-command-history:'+r.project;const recent=(await chrome.storage.local.get(recentKey))[recentKey]||{work:[],resume:[]};
       const profileKey='chatflow-project-preferences:'+r.project;
-      if(message.type==='recovery-get'){return {ok:true,value:old.value||null,preferences:old.preferences||null,recent,fromProfile:false};}
+      if(message.type==='recovery-get'){
+        // A renamed project can have an older durable key for this exact chat.
+        // No project-wide profile and no fallback when candidate settings conflict.
+        if(!old.value&&!old.preferences&&C.stableProjectId(r.project)){
+          const all=await chrome.storage.local.get(null),matches=Object.entries(all).filter(([key,v])=>{if(!key.startsWith('chatflow-recovery:')||!validRecovery(v?.value)||!validPreferences(v?.preferences))return false;const a=C.route(key.slice('chatflow-recovery:'.length));return a?.chat===r.chat&&C.stableProjectId(a.project)===C.stableProjectId(r.project);});
+          const variants=new Map(matches.map(([,v])=>[JSON.stringify([v.value,v.preferences]),v]));if(variants.size===1){const v=variants.values().next().value;return {ok:true,value:v.value,preferences:v.preferences,recent,fromProfile:true};}
+        }
+        return {ok:true,value:old.value||null,preferences:old.preferences||null,recent,fromProfile:false};
+      }
       const v=message.value;if(!v||typeof v.refresh!=='boolean'||typeof v.transfer!=='boolean'||![v.refreshMinutes,v.transferMinutes].every(n=>Number.isInteger(n)&&n>=1&&n<=120))return {ok:false};
       const next={value:{refresh:v.refresh,refreshMinutes:v.refreshMinutes,transfer:v.transfer,transferMinutes:v.transferMinutes},at:Date.now()};
       if(old.preferences)next.preferences=old.preferences;if(old.inheritedFrom)next.inheritedFrom=old.inheritedFrom;
@@ -425,10 +433,10 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     }).then(reply,()=>reply({ok:false}));return true;
   }
   if(['history-get','history-save','history-replace'].includes(message?.type)){
-    const C=globalThis.ChatFlowCore,source=C?.route(sender.url);if(!source||!chrome.storage.local?.get){reply({ok:false});return;}
+    const C=globalThis.ChatFlowCore,source=C?.route(sender.url);if(!C||!chrome.storage.local?.get){reply({ok:false});return;}
     serial('history',async()=>{
       const doc=sender.documentId?await get(documentKey(tabId)):null;if(doc&&doc!==sender.documentId)return {ok:false};
-      let r=source;if(message.route){const target=C.route(message.route);if(!target?.chat||target.project!==source.project)return {ok:false};let url=sender.tab.url;try{if(chrome.tabs.get)url=(await chrome.tabs.get(tabId)).url||url;}catch{return {ok:false};}r=C.route(url||sender.url);if(!r?.chat||r.canonical!==target.canonical)return {ok:false};}
+      let r=source;if(message.route){const target=C.route(message.route);if(!target?.chat||(target.project!==source?.project&&!(doc&&doc===sender.documentId&&(!source||source.chat===target.chat))))return {ok:false};let url=sender.tab.url;try{if(chrome.tabs.get)url=(await chrome.tabs.get(tabId)).url||url;}catch{return {ok:false};}r=C.route(url||sender.url);if(!r?.chat||r.canonical!==target.canonical)return {ok:false};}
       if(!r?.chat)return {ok:false};const hkey='chatflow-history:'+r.canonical;
       const old=(await chrome.storage.local.get(hkey))[hkey];
       const revision=Number.isSafeInteger(old?.revision)?old.revision:0;
@@ -445,7 +453,7 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
   }
   if (message?.type === 'identity') {reply({tabId});return;}
   if (message?.type === 'state-get') {
-    serial('studio',()=>serial(tabId,async()=>{await startupCleanup;let st=await get(key);if(!st){st=await restoreCheckpoint(tabId,sender.tab?.url||checkpointUrl(sender));if(st)await put(key,st);}if(sender.documentId)await put(documentKey(tabId),sender.documentId);const avail=await availability();if(!avail.enabled&&activePhases.has(st?.phase)){st=disabledRun(st);await put(key,st);await chrome.storage.local?.remove?.(backupKey(tabId));}if(activePhases.has(st?.phase)){const problem=await runProblem(st,runScope(st,runUrl(st,sender)));if(problem){await stopStored(tabId,st,problem);st=await get(key);}}let independent=null;if(chrome.storage.local?.get&&globalThis.ChatFlowCore){const r=independentSender(sender);if(r){independent=await serial('independent',async()=>{const db=await independentDB();return independentView(db,r,avail);});if(independent.blocked){st={...(st||{owner:tabId}),project:r.project,chat:r.chat,phase:'paused',armed:true,safetyBlocked:r.canonical,terminalStop:{route:new URL(r.canonical).pathname,status:'SAFETY'},reason:'Задача заблокирована. Автоматический повтор запрещён.'};delete st.pending;delete st.safeReportQueue;await put(key,st);}}}return {state:st,availability:avail,independent};})).then(reply,()=>reply({error:true}));return true;
+    serial('studio',()=>serial(tabId,async()=>{await startupCleanup;let st=await get(key);if(!st){st=await restoreCheckpoint(tabId,sender.tab?.url||checkpointUrl(sender));if(st)await put(key,st);}if(sender.documentId)await put(documentKey(tabId),sender.documentId);const avail=await availability();if(!avail.enabled&&activePhases.has(st?.phase)){st=disabledRun(st);await put(key,st);await chrome.storage.local?.remove?.(backupKey(tabId));}if(activePhases.has(st?.phase)){const problem=await runProblem(st,runScope(st,runUrl(st,sender)));if(problem){await stopStored(tabId,st,problem);st=await get(key);}}let independent=null;if(chrome.storage.local?.get&&globalThis.ChatFlowCore){const r=independentSender(sender)||independentRoute(sender.tab?.url||sender.url);if(r){independent=await serial('independent',async()=>{const db=await independentDB();return independentView(db,r,avail);});if(independent.blocked){st={...(st||{owner:tabId}),project:r.project,chat:r.chat,phase:'paused',armed:true,safetyBlocked:r.canonical,terminalStop:{route:new URL(r.canonical).pathname,status:'SAFETY'},reason:'Задача заблокирована. Автоматический повтор запрещён.'};delete st.pending;delete st.safeReportQueue;await put(key,st);}}}return {state:st,availability:avail,independent};})).then(reply,()=>reply({error:true}));return true;
   }
   if (message?.type === 'state-put' && message.state?.owner===tabId) {
     if(JSON.stringify(message.state).length>120000){reply({ok:false});return;}
