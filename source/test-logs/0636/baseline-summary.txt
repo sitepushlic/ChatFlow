@@ -1,0 +1,16 @@
+Original run excerpt: baseline 0.6.35
+FAIL active_root_returns
+FAIL waiting_root_returns
+FAIL root_stop
+FAIL root_then_foreign
+FAIL root_stays
+FAIL emptied_draft
+FAIL missing_history
+PASS foreign_draft
+FAIL reply_timeout
+FAIL reply_editor_missing
+PASS reply_manual_stop
+FAIL reply_safety
+FAIL interrupted_unknown
+RESULT 2/13
+Full traceback output retained in ZIP, not reconstructed here.

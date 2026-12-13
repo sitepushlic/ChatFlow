@@ -1,0 +1,12 @@
+node 0
+baseline 1
+technical_holds_0636 0
+route_restart_0635 0
+reply_reassociation_0626 0
+transport_interruption_0628 0
+technical_recovery_0632 0
+independent_queue_browser_0629 0
+network_recovery_test 0
+context_card_0634 0
+manual_preferences_0633 0
+project_isolation_browser_0631 0
