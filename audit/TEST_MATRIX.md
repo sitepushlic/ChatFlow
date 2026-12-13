@@ -17,7 +17,10 @@
 | DOM classifier core | 71/71 PASS | Unit/classifier only, not live page |
 | Playwright Python browser suite | NOT RUN | Chromium wrapper targets missing /usr/lib/chromium/chromium; 61 files found |
 | Chrome MV3 / live ChatGPT | NOT RUN | chrome://extensions blocked by cloud-browser URL policy |
-| R01–R84, chaos, endurance, multi-tab stress | NOT RUN as specified | Individual evidence missing; see TRACEABILITY.tsv |
+| Полная приёмка R01–R84 | NOT RUN as specified | Individual acceptance sequences/invariants not all exercised; see TRACEABILITY.tsv |
+| 30 парных chaos | 30/30 PASS | Synthetic pairwise simulation; see CHAOS_2026-12-13.md |
+| Endurance 100/10/20 | PASS in simulation | 100 replies, 10 transfers, 20 content-script reloads; real worker restarts NOT RUN |
+| Multi-tab stress on 3 projects / 5 tabs | NOT RUN | No live Chrome MV3 worker/storage run |
 
 Counts from focused agents overlap; do not add them. A09 independently ran 480/480 before the final chaos/stress tests were added; coordinator reran the full suite at 512/512. Previous audit section below is historical and its 465-test count is superseded. Earlier local-Chromium passes were not repeated this turn and are not represented as current live evidence.
 
