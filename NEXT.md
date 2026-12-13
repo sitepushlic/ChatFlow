@@ -5,8 +5,9 @@
 - В 0.6.36 объединены кнопка Start без блокировок интерфейсом, таймаут/автоповтор lease, retry ручной проверки истории и автоматическое восстановление после длительной ошибки `state-put`.
 - После F39 исправлена очередь заранее утверждённых sibling-чатов того же проекта. Cross-check подтвердил, что конкретный заблокированный sibling изолируется, а следующий разрешённый остаётся доступен.
 - После F40 долгий UI dialog или отсутствие редактора не выключают диспетчер: он ждёт без отправки и продолжает после восстановления UI.
-- Полный Node suite: 527/527 PASS; simulation: 168/168 PASS; targeted queue: 18/18 PASS. Ранее: 10 fixed seed 10/10; 30 pairwise fault cases и endurance 100/10/20 в синтетическом окружении.
-- ZIP `dist/ChatFlow_0.6.36_RC_autorecovery.zip` собран и проверен. Точный SHA/состав в `audit/INTEGRATION_0.6.36.md`.
+- После F41 полный Node suite: 529/529 PASS; simulation: 170/170 PASS; targeted F41 cross-check: 11/11 PASS; targeted queue ранее: 18/18 PASS. Ранее: 10 fixed seed 10/10; 30 pairwise fault cases и endurance 100/10/20 в синтетическом окружении.
+- F41: неполный assistant-only DOM удерживает armed цикл без отправки и продолжает после возврата user history; ожидание 240 секунд, затем одна отправка. NEED_USER/BLOCKED/DONE/safety gates проверены отдельно. См. `audit/F41-TRANSCRIPT-RECOVERY.md`.
+- ZIP пересобран после F41; точный SHA/состав находится в `audit/INTEGRATION_0.6.36.md`.
 
 ## Открытые проверки, необходимые для приёмки
 

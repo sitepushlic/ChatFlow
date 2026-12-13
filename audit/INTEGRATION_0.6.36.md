@@ -23,6 +23,16 @@
 
 - `node --test source/tests/independent_queue_0629.test.js` — **18/18 PASS**, включая same-project sibling dispatch и изоляцию заблокированного sibling.
 - `node --test source/tests/*.test.js` — **527/527 PASS**, exit 0; полный TAP: `audit/logs/node-full-0636-f40.tap`. Это локальные unit/VM/simulation тесты.
+
+## Дополнительное исправление F41 — неполная история
+
+Assistant-only DOM больше не переводит dispatcher в paused. При отсутствии распознанных user-пузырей расширение ждёт восстановления истории без отправки, сохраняя `active/armed`. Сначала применяется `projectGate()` к видимому ответу, поэтому `NEED_USER`, `BLOCKED`, `DONE` и safety notice сохраняют прежнее terminal поведение.
+
+Проверки после F41: `node --test source/tests/*.test.js` — **529/529 PASS**, TAP `audit/logs/node-full-0636-f41.tap`; simulation 170/170; независимая targeted перекрёстная проверка 11/11 в `audit/agents/F41-REVIEW.md`. Это только VM/synthetic evidence.
+
+Пересобран `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 18 файлов, Manifest V3, `manifest.version=0.6.36`, ZIP integrity PASS, `content.js` совпадает с исходником. SHA-256: `16821cd5517ca70a2fb126852a3d41d0dc8fc1ec8892eb6e324ccb14cc2b4c40`.
+
+Полная живая приёмка всё ещё не выполнена: R01–R84, настоящий Chrome MV3/ChatGPT и стресс нескольких проектов/вкладок остаются блокерами финального статуса.
 - `node --test source/tests/simulation.test.js` — **168/168 PASS** (включает две F40 проверки), TAP `audit/logs/simulation-0636-f40.tap`.
 - `node --test source/tests/background.test.js` — **8/8 PASS**, включая один concurrent mock-прогон 5 вкладок / 3 проекта; это не MV3 worker.
 - Ранее зафиксированная simulation endurance: 30 парных сбоев, 10 фиксированных recovery seed, 100 ответов, 10 переносов и 20 перезагрузок content script. В актуальном полном simulation suite 168/168 PASS. Это synthetic-испытание, не worker restart. Логи: `audit/logs/simulation-0636-f40.tap`, предыдущий seed-прогон `audit/logs/seeded-chaos-0636.tap`.
