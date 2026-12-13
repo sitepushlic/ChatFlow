@@ -1,28 +1,20 @@
-# Повторный аудит 13.12.2026
-
-## Итоги актуального прохода
+# Повторный аудит 0.6.36 RC после интеграции — 13.12.2026
 
 | Набор | Результат | Тип доказательства |
 |---|---:|---|
-| Полный Node suite | 512/512 PASS, exit 0 | Локальные unit/VM/simulation; лог logs/node-full-512.tap |
-| Simulation | 156/156 PASS | Synthetic DOM/storage/fault simulation; включает bootstrap retry, 30 парных отказов и endurance test |
-| History + simulation после исправления retry | 162/162 PASS | Regression + synthetic dispatch |
-| Парные chaos-комбинации | 30/30 PASS | 10 fault classes, pairs; no duplicate send invariant; synthetic only |
-| Endurance simulation | 100 replies, 10 transfers, 20 tab reloads | Content-script reinitialization only; no real MV3 worker restart |
-| Routing + simulation + durable preferences | 219/219 PASS | Перекрывающаяся targeted выборка A02 |
-| Delivery/recovery/watchdog | 138/138 PASS | Перекрывающаяся targeted выборка A03 |
-| Storage/checkpoint/activation | 32/32 PASS | Перекрывающаяся targeted выборка A07 |
-| Security/independent queue | 20/20 PASS | Synthetic tests A08 |
-| Settings/activation | 26/26 PASS | Targeted tests A06 |
-| DOM classifier core | 71/71 PASS | Unit/classifier only, not live page |
-| Playwright Python browser suite | NOT RUN | Chromium wrapper targets missing /usr/lib/chromium/chromium; 61 files found |
-| Chrome MV3 / live ChatGPT | NOT RUN | chrome://extensions blocked by cloud-browser URL policy |
-| Полная приёмка R01–R84 | NOT RUN as specified | Individual acceptance sequences/invariants not all exercised; see TRACEABILITY.tsv |
-| 30 парных chaos | 30/30 PASS | Synthetic pairwise simulation; see CHAOS_2026-12-13.md |
-| Endurance 100/10/20 | PASS in simulation | 100 replies, 10 transfers, 20 content-script reloads; real worker restarts NOT RUN |
-| Multi-tab stress on 3 projects / 5 tabs | NOT RUN | No live Chrome MV3 worker/storage run |
+| Полный Node suite объединённой версии | 513/513 PASS, exit 0 | Локальные unit/VM/simulation; `logs/node-full-513-0636.tap` |
+| Simulation | 156/156 PASS | Synthetic DOM/storage; includes state-write retry, safety holds |
+| State-write outage | PASS после более чем 3 неудачных попыток | Synthetic storage fault; подтверждённое сообщение не дублируется |
+| Pairwise chaos | 30/30 PASS | Synthetic fault combinations |
+| Endurance | 100 ответов, 10 переносов, 20 reloads | Content script reload only; no worker restart |
+| Изоляция фоновых состояний в 5 mock-вкладках / 3 mock-проектах | 1/1 PASS (в составе 8 тестов background) | Node mock `background.test.js`; это не настоящий MV3 worker и не live UI |
+| Полные R01–R84 | NOT_RUN_AS_SPECIFIED | Все 84 строки сохранены в `TRACEABILITY.tsv`; per-ID full steps не исполнены |
+| 10 seed | NOT_RUN | Нет отдельного seed-прогона |
+| 3 проекта / 5 вкладок в реальном браузере | NOT_RUN | Нет совместного MV3-погона; mock-покрытие отмечено отдельно выше |
+| 0.6.36 Playwright DOM | NOT_RUN | Chromium launcher завершился с кодом 127; binary отсутствует |
+| Chrome MV3 / live ChatGPT | NOT_RUN | `chrome://extensions` отклонён cloud-browser URL policy |
 
-Counts from focused agents overlap; do not add them. A09 independently ran 480/480 before the final chaos/stress tests were added; coordinator reran the full suite at 512/512. Previous audit section below is historical and its 465-test count is superseded. Earlier local-Chromium passes were not repeated this turn and are not represented as current live evidence.
+Сценарии и нагрузки Node являются синтетическими. Полное независимое заключение остаётся **FAIL / RC only**.
 
 # Ограниченный аудит ChatFlow 0.6.35 RC — исторические результаты
 

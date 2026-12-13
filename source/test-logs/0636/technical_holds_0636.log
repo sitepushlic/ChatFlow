@@ -1,0 +1,14 @@
+PASS active_root_returns
+PASS waiting_root_returns
+PASS root_stop
+PASS root_then_foreign
+PASS root_stays
+PASS emptied_draft
+PASS missing_history
+PASS foreign_draft
+PASS reply_timeout
+PASS reply_editor_missing
+PASS reply_manual_stop
+PASS reply_safety
+PASS interrupted_unknown
+RESULT 13/13

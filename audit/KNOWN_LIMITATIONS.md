@@ -16,3 +16,12 @@
 - Реальный Chrome MV3 service worker и storage не подтверждены.
 - Две исторические проверки ожидают автоматическую отправку после блокировки задачи. Эти ожидания не соответствуют требованию не повторять заблокированную задачу.
 - Установочный ZIP не подготовлен до полной регрессии и проверки manifest.
+
+
+## Дополнение для объединённой 0.6.36 RC
+
+- State-put recovery проверена только в Node simulation. Реальный Chrome MV3 service worker и storage не тестировались.
+- `R01–R84` имеют отдельные строки, но остаются `NOT_RUN_AS_SPECIFIED`, если точная последовательность не была исполнена.
+- 20 reloads — перезагрузка content-script harness, не рестарт MV3 worker. 30 chaos cases — synthetic pairs.
+- Chromium wrapper завершился на отсутствующем `/usr/lib/chromium/chromium`; cloud browser блокирует `chrome://extensions`. Никаких обходов не применяли.
+- Поэтому архив не является проверенным live-install и кандидат не получает ACCEPTED.

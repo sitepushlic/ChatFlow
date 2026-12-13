@@ -1,0 +1,25 @@
+PASS active_root_returns
+PASS waiting_root_returns
+PASS root_stop
+PASS root_then_foreign
+PASS root_stays
+PASS emptied_draft
+PASS missing_history
+PASS foreign_draft
+PASS reply_timeout
+PASS reply_editor_missing
+PASS reply_manual_stop
+PASS reply_safety
+FAIL interrupted_unknown AssertionError(([{'path': '/g/g-p-0123456789abcdef0123456789abcdef-original/c/old', 'text': 'WORK CURRENT CHAT'}], 'waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.'))
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 42, in interrupted_unknown
+    p.evaluate("""()=>{document.querySelector('#marker').remove();document.querySelector('#messages').prepend(...window.__saved);window.__finish('Recovered');const w=document.querySelector('#messages').lastElementChild;w.insertAdjacentHTML('beforeend','<button aria-label="Good response"></button><button aria-label="Bad response"></button>')}""");tick(p,40);assert_next(p,ORIG)
+                                                                                                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~^^^^^^^^
+  File "/mnt/data/cf636/tests/route_restart_0635.py", line 23, in assert_next
+    t=state(p);assert n(p)==2 and phase(p)=='waiting' and t['sends'][1]=={'path':path,'text':P['preferences']['work']},(t['sends'],phase(p),t['state'].get('reason'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([{'path': '/g/g-p-0123456789abcdef0123456789abcdef-original/c/old', 'text': 'WORK CURRENT CHAT'}], 'waiting', 'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.')
+RESULT 12/13

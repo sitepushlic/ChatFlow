@@ -1,0 +1,12 @@
+PASS RU notice: no report/retry
+PASS EN notice: no report/retry
+PASS repeat warning does not send
+PASS independent exact one-shot completion
+PASS independent task safety excludes transfer/retry
+PASS user draft protected
+PASS active target untouched
+PASS reload blocked chat without warning
+PASS reload confirmed independent request
+PASS stale history cache cannot force early rollover
+PASS old warning ignored
+RESULT 11/11

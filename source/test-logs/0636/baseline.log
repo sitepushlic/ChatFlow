@@ -1,0 +1,114 @@
+FAIL active_root_returns AssertionError()
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 12, in active_root_returns
+    move(p,'/');tick(p,8);assert phase(p)=='active' and state(p)['state']['armed'] and not state(p)['navigation'] and n(p)==0
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+FAIL waiting_root_returns AssertionError(('paused', 'Адрес текущего проекта изменился или не распознан.'))
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 15, in waiting_root_returns
+    go(p,q);move(p,'/');tick(p,8);assert_wait(p);move(p,ORIG);finish(p);tick(p,35);assert_next(p,ORIG)
+                                  ~~~~~~~~~~~^^^
+  File "/mnt/data/cf636/tests/route_restart_0635.py", line 20, in assert_wait
+    t=state(p);assert n(p)==1 and phase(p)=='waiting' and t['state']['pending']['confirmed'] and t['state']['armed'] and not t['navigation'],(phase(p),t['state'].get('reason'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('paused', 'Адрес текущего проекта изменился или не распознан.')
+FAIL root_stop AssertionError(('paused', 'Адрес текущего проекта изменился или не распознан.'))
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 17, in root_stop
+    go(p,q);move(p,'/');tick(p,8);assert_wait(p);q.locator('#stop').click();move(p,ORIG);finish(p);tick(p,40);assert n(p)==1 and phase(p)=='paused' and not state(p)['state']['armed']
+                                  ~~~~~~~~~~~^^^
+  File "/mnt/data/cf636/tests/route_restart_0635.py", line 20, in assert_wait
+    t=state(p);assert n(p)==1 and phase(p)=='waiting' and t['state']['pending']['confirmed'] and t['state']['armed'] and not t['navigation'],(phase(p),t['state'].get('reason'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('paused', 'Адрес текущего проекта изменился или не распознан.')
+FAIL root_then_foreign AssertionError(('paused', 'Адрес текущего проекта изменился или не распознан.'))
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 19, in root_then_foreign
+    go(p,q);move(p,'/');tick(p,8);assert_wait(p);move(p,UNKNOWN.replace('/old','/different'));tick(p,40);assert n(p)==1 and not state(p)['navigation'] and phase(p)=='paused'
+                                  ~~~~~~~~~~~^^^
+  File "/mnt/data/cf636/tests/route_restart_0635.py", line 20, in assert_wait
+    t=state(p);assert n(p)==1 and phase(p)=='waiting' and t['state']['pending']['confirmed'] and t['state']['armed'] and not t['navigation'],(phase(p),t['state'].get('reason'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('paused', 'Адрес текущего проекта изменился или не распознан.')
+FAIL root_stays AssertionError(('paused', 'Адрес текущего проекта изменился или не распознан.'))
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 21, in root_stays
+    go(p,q);move(p,'/');tick(p,200);assert_wait(p)
+                                    ~~~~~~~~~~~^^^
+  File "/mnt/data/cf636/tests/route_restart_0635.py", line 20, in assert_wait
+    t=state(p);assert n(p)==1 and phase(p)=='waiting' and t['state']['pending']['confirmed'] and t['state']['armed'] and not t['navigation'],(phase(p),t['state'].get('reason'))
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('paused', 'Адрес текущего проекта изменился или не распознан.')
+FAIL emptied_draft AssertionError()
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 23, in emptied_draft
+    p.evaluate("window.__test.fault='empty-editor'");start(q);tick(p,60);assert n(p)==1 and phase(p)=='waiting' and state(p)['sends'][0]['text']==P['preferences']['work']
+                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+FAIL missing_history AssertionError()
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 25, in missing_history
+    p.evaluate("window.__test.fault='empty-history'");start(q);tick(p,30);assert n(p)==0 and state(p)['state'].get('technicalHold');p.evaluate("document.querySelector('#messages').append(...window.__saved)");tick(p,40);assert n(p)==1 and phase(p)=='waiting' and state(p)['sends'][0]['text']==P['preferences']['work']
+                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+PASS foreign_draft
+FAIL reply_timeout AssertionError(('paused', 'Завершение ответа не удалось подтвердить за 3 минуты. Требуется внимание; команда не отправлена.'))
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 32, in reply_timeout
+    go(p,q);finish(p);unanchor(p);tick(p,210);t=state(p);assert n(p)==1 and phase(p)=='waiting' and t['state']['pending']['confirmed'] and t['state'].get('replyHold'),(phase(p),t['state'].get('reason'));p.evaluate("document.querySelector('#messages').prepend(...window.__saved)");tick(p,40);assert_next(p,ORIG)
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('paused', 'Завершение ответа не удалось подтвердить за 3 минуты. Требуется внимание; команда не отправлена.')
+FAIL reply_editor_missing AssertionError()
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 34, in reply_editor_missing
+    go(p,q);finish(p);p.evaluate("document.querySelector('#prompt-textarea').hidden=true");tick(p,140);assert n(p)==1 and phase(p)=='waiting' and state(p)['state'].get('replyHold');p.evaluate("document.querySelector('#prompt-textarea').hidden=false");tick(p,40);assert_next(p,ORIG)
+                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+PASS reply_manual_stop
+FAIL reply_safety AssertionError()
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 38, in reply_safety
+    go(p,q);finish(p);unanchor(p);tick(p,210);p.evaluate("""()=>{const a=document.createElement('div');a.setAttribute('role','alert');a.textContent='Этот контент нельзя показать из соображений безопасности';document.body.append(a)}""");tick(p,30);assert n(p)==1 and phase(p)=='paused' and state(p)['state']['terminalStop']['status']=='SAFETY'
+                                                                                                                                                                                                                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+FAIL interrupted_unknown AssertionError()
+Traceback (most recent call last):
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 48, in <module>
+    try:fn(p,q);passed+=1;print('PASS '+fn.__name__,flush=True)
+        ~~^^^^^
+  File "/mnt/data/cf636/tests/technical_holds_0636.py", line 40, in interrupted_unknown
+    go(p,q);p.evaluate("""()=>{const a=document.createElement('div');a.id='net';a.setAttribute('role','alert');a.textContent='Network error';document.body.append(a)}""");tick(p,5);p.evaluate("""()=>{document.querySelector('#net').remove();const m=document.querySelector('#messages');window.__saved=[...m.children].slice(0,-1);const u=m.lastElementChild;u.replaceWith(u.cloneNode(true));while(m.children.length>1)m.firstChild.remove();window.__busy(false);const a=document.createElement('div');a.id='marker';a.textContent='Вы остановили выполнение через 17 мин 49 с';m.append(a)}""");tick(p,25);assert n(p)==1 and phase(p)=='waiting' and state(p)['state']['network']['identityHold'];tick(p,140);assert n(p)==1 and phase(p)=='waiting'
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+RESULT 2/13
