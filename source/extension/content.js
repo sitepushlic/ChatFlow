@@ -1,11 +1,13 @@
 (async function(){
 'use strict';
 if(document.getElementById('chatflow-host'))return;
+let startupAttempts=0,startupTimer=null,startupBusy=false;
+let contextLost=false,tickTimer;
+let retireContext=()=>{contextLost=true;};
+async function initialize(){
 const C=globalThis.ChatFlowCore;
 // Reloading an extension invalidates the old document's Chrome API context.
 // This is terminal for this script instance, not a transient network failure.
-let contextLost=false,tickTimer;
-let retireContext=()=>{contextLost=true;};
 async function runtimeMessage(message){
   if(contextLost)return null;
   let timer;
@@ -14,8 +16,8 @@ async function runtimeMessage(message){
 }
 async function startupRequest(type){for(let i=0;i<5;i++){try{const v=await runtimeMessage({type});if(v&&!v.error)return v;}catch{}if(contextLost)return null;if(i<4)await new Promise(r=>setTimeout(r,300*(i+1)));}return null;}
 const id=await startupRequest('identity');
-if(!id||id.tabId==null)return;
-let availability={enabled:true,rev:0};let s,independentView=null;try{const reply=await startupRequest('state-get');if(!reply||reply.error||!Object.hasOwn(reply,'state'))return;s=reply.state;independentView=reply.independent||null;if(reply.availability)availability=reply.availability;}catch{return;}
+if(!id||id.tabId==null)return false;
+let availability={enabled:true,rev:0};let s,independentView=null;try{const reply=await startupRequest('state-get');if(!reply||reply.error||!Object.hasOwn(reply,'state'))return false;s=reply.state;independentView=reply.independent||null;if(reply.availability)availability=reply.availability;}catch{return false;}
 if(!s||s.owner!==id.tabId)s={owner:id.tabId,phase:'idle',log:[],total:0,round:0,rolls:0,missing:0};
 delete s.safeReportQueue;delete s.safeReportRequest;
 if(s.terminalStop?.status==='SAFETY'&&s.terminalStop.route===location.pathname){s.safetyBlocked=C.route(location.href)?.canonical;s.phase='paused';delete s.pending;}
@@ -50,7 +52,7 @@ let autoReport=null,safeReportBusy=false;
 let diagnosticLast="", diagnosticAt=-Infinity;
 // The scroll scan is document-local; never reuse an old "complete" flag after reload.
 let historyScan=null, historyChecked=null, historyFailed=null, historyRestoring=null, historyRoute=null, historyScrolled=false, historyRetryAt=0, historyRetryCount=0, historyManualKey=null, historyDeadline=null, historyAnchor=null, historyManualDraft=null, historyReplacePending=null;
-const HISTORY_BUDGET=90000, HISTORY_MAX_RETRIES=0;
+const HISTORY_BUDGET=90000, HISTORY_MAX_RETRIES=1;
 let stallWatch=null;
 const MINUTE=60000;
 const policyDefaults={refresh:true,refreshMinutes:10,transfer:true,transferMinutes:30};
@@ -600,7 +602,7 @@ function historyGate(r,x){
     beginRestore(a,true);return false;
   }
   if(x.stop||networkSignal()||blockingDialog())return false;
-  const el=historyScroller(x);if(!el){if(historyAnchor&&!matchesTail(historyAnchor,x))return failHistory(r,'Последний ответ после изменения контейнера не подтверждён.');historyChecked=key;historyManualKey=null;historyDeadline=null;historyAnchor=null;delete s.historyIncomplete;if(historyManualDraft){syncCounter(r.chat,x);if(x.users&&x.after&&x.answer)commitManualHistory(r);else{historyManualDraft=null;s.historyIncomplete=true;}}saveHistory(r);persist();render();return true;}
+  const el=historyScroller(x);if(!el){if(historyAnchor&&!matchesTail(historyAnchor,x))return failHistory(r,'Последний ответ после изменения контейнера не подтверждён.');historyChecked=key;historyManualKey=null;historyRetryCount=0;historyDeadline=null;historyAnchor=null;delete s.historyIncomplete;if(historyManualDraft){syncCounter(r.chat,x);if(x.users&&x.after&&x.answer)commitManualHistory(r);else{historyManualDraft=null;s.historyIncomplete=true;}}saveHistory(r);persist();render();return true;}
   if(now>=historyDeadline)return failHistory(r,'Истекло время проверки истории.');
   scrollHistory(el,bottomOf(el));historyScan={el,start:now,stable:now,sig:'',steps:0,tailId:'',tailReplyId:'',tailSignature:'',atTail:true};
   s.historyIncomplete=true;persist();render();return false;
@@ -1519,4 +1521,8 @@ if(!running()){const r=C.route(location.href);prepareHistory(r);if(r?.chat){cons
 document.addEventListener?.('click',ev=>{if(!running()||!ev.isTrusted)return;const b=stopButton();if(b?.matches?.('button,[role=button]')&&b.contains(ev.target))halt('Генерация остановлена пользователем. Автоматическое продолжение отключено.',false,true);},true);
 document.addEventListener?.('input',ev=>{if((running()||s.technicalHold)&&!writingDraft&&ev.isTrusted&&ev.target!==host&&composer()?.contains?.(ev.target)){if(s.technicalHold||s.retryDraft||s.pending&&!s.pending.clicked&&s.pending.draftWritten){halt('Пользователь изменил подготовленный черновик. Автоотправка отменена.');return;}lastPulse=-Infinity;pulse();}},true);
 window.addEventListener('pagehide',()=>{epoch++;release();});persist();render();let availabilityBusy=false;async function refreshAvailability(){if(availabilityBusy)return;availabilityBusy=true;try{const res=await runtimeMessage({type:'availability-get'});if(res?.ok&&res.value)applyAvailability(res.value);}catch{}finally{availabilityBusy=false;}}async function tick(){if(contextLost)return;try{await refreshAvailability();if(!contextLost){void refreshAttentionPanel();await step();}}catch(e){if(/extension context invalidated/i.test(String(e?.message||e)))retireContext();else {diagnostic('tick-error',null,e?.name==='TypeError'?'type-error':e?.name==='ReferenceError'?'reference-error':'other');console.warn("ChatFlow: сбой проверки состояния",e);}}}if(!contextLost){tickTimer=setInterval(tick,1000);tick();}
+return true;
+}
+async function start(){if(startupBusy||document.getElementById('chatflow-host'))return;startupBusy=true;let ready=false;try{ready=await initialize();}catch(error){if(contextLost)return;console.warn('ChatFlow: запуск отложен после ошибки хранилища или runtime',error);}finally{startupBusy=false;}if(ready||contextLost||document.getElementById('chatflow-host'))return;const delay=Math.min(30000,1000*Math.pow(2,Math.min(startupAttempts,5)));startupAttempts++;startupTimer=window.setTimeout(()=>{startupTimer=null;void start();},delay);}
+void start();
 })();

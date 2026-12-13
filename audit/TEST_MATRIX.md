@@ -1,4 +1,25 @@
-# Ограниченный аудит ChatFlow 0.6.35 RC
+# Повторный аудит 13.12.2026
+
+## Итоги актуального прохода
+
+| Набор | Результат | Тип доказательства |
+|---|---:|---|
+| Полный Node suite | 481/481 PASS, exit 0 | Локальные unit/VM/simulation; финальный повтор координатора после startup regression |
+| Simulation | 125/125 PASS | Детерминированная synthetic DOM/storage/fault simulation; включает identity/state-get retry |
+| History + simulation после исправления retry | 131/131 PASS | Regression + synthetic dispatch |
+| Routing + simulation + durable preferences | 219/219 PASS | Перекрывающаяся targeted выборка A02 |
+| Delivery/recovery/watchdog | 138/138 PASS | Перекрывающаяся targeted выборка A03 |
+| Storage/checkpoint/activation | 32/32 PASS | Перекрывающаяся targeted выборка A07 |
+| Security/independent queue | 20/20 PASS | Synthetic tests A08 |
+| Settings/activation | 26/26 PASS | Targeted tests A06 |
+| DOM classifier core | 71/71 PASS | Unit/classifier only, not live page |
+| Playwright Python browser suite | NOT RUN | Chromium wrapper targets missing /usr/lib/chromium/chromium; 61 files found |
+| Chrome MV3 / live ChatGPT | NOT RUN | chrome://extensions blocked by cloud-browser URL policy |
+| R01–R84, chaos, endurance, multi-tab stress | NOT RUN as specified | Individual evidence missing; see TRACEABILITY.tsv |
+
+Counts from focused agents overlap; do not add them. A09 independently ran 480/480 before the extra startup regression was added; final coordinator rerun is 481/481. Previous audit section below is historical and its 465-test count is superseded by current 481/481 Node run. Earlier local-Chromium passes were not repeated this turn and are not represented as current live evidence.
+
+# Ограниченный аудит ChatFlow 0.6.35 RC — исторические результаты
 
 Исходная база `a69854a421b62dd4aeab254463374c71f13eeed4`. Рабочая ветка `audit/codex-20261213`.
 

@@ -66,3 +66,23 @@ test('duplicate stable ID across different requests cannot donate content', () =
   assert.equal(harness.answerText(replies[0]), 'Original answer');
   assert.equal(harness.completedTurns(users, replies, false).length, 1);
 });
+
+test('manual history recount gets exactly one retry after a transient scan failure', () => {
+  const failHistory = read('function failHistory(', 'function beginRestore(');
+  const h = vm.runInNewContext(`
+    let historyManualKey='/c/test', historyScan={}, historyRestoring={}, historyRetryCount=0;
+    let historyDeadline=Date.now()+60000, historyFailed=null, historyRetryAt=0;
+    let historyManualDraft={chat:'test'}, historyAnchor={}, s={};
+    const HISTORY_MAX_RETRIES=1;
+    ${failHistory}
+    ({failHistory, get state(){return {historyManualKey,historyRetryCount,historyFailed,historyRetryAt,historyManualDraft,historyAnchor,reason:s.reason}}})
+  `, {Date, currentChatKey:()=>'/c/test', persist(){}, render(){}});
+  assert.equal(h.failHistory({canonical:'/c/test'}, 'Контейнер истории изменился.'), false);
+  assert.equal(h.state.historyRetryCount, 1);
+  assert.equal(h.state.historyFailed, '/c/test');
+  assert.match(h.state.reason, /Одна повторная попытка/);
+  assert.equal(h.failHistory({canonical:'/c/test'}, 'Контейнер истории изменился.'), false);
+  assert.equal(h.state.historyManualKey, null);
+  assert.equal(h.state.historyFailed, null);
+  assert.match(h.state.reason, /Пересчёт остановлен/);
+});
