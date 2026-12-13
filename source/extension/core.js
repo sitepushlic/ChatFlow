@@ -34,18 +34,22 @@ function transferRouteWait(st,value){
   const target=route(base+'/g/'+st.project+'/c/'+known);
   return target?{kind:'known-chat',target:target.canonical}:null;
 }
-// A route change is not permission to send. Preserve the exact prior conversation
-// only when the browser still shows its chat ID. A full project ID proves a slug
-// alias; a different/unknown project ID does not.
+// A route change is not permission to send. Wait through a transient loading
+// route and retain the prior identity. A full project ID proves a slug alias.
 function stableProjectId(v){return /^g-p-([0-9a-f]{32})(?:-[a-zA-Z0-9-]+)?$/i.exec(v||'')?.[1]?.toLowerCase()||null;}
 function workRouteWait(st,value){
- if(!st?.armed||!['active','waiting','sending'].includes(st.phase)||st.independentRun||st.contextRun?.enabled||st.pending?.kind==='resume'||!st.chat||!/^g-p-[a-zA-Z0-9-]+$/.test(st.project||''))return null;
- const r=route(value),target=route(base+'/g/'+st.project+'/c/'+st.chat);
- if(!target)return null;
- // A transient home route has no chat identity. Hold the original checkpoint,
- // never send or navigate automatically from this route.
- if(!r){try{const u=new URL(value,base);if(u.origin===base&&u.pathname==='/')return {kind:'loading-root',target:target.canonical};}catch{}return null;}
- if(r.chat!==st.chat||r.project===st.project)return null;
+ if(!st?.armed||!['active','waiting','sending','handoff'].includes(st.phase)||st.independentRun||!st.chat)return null;
+ const resume=st.pending?.kind==='resume',managed=st.contextRun?.enabled;
+ if(resume&&!st.pending.confirmed||managed&&st.contextRun.project!==st.project)return null;
+ const standalone=st.project==='standalone:'+st.chat;
+ const target=route(standalone?base+'/c/'+st.chat:base+'/g/'+st.project+'/c/'+st.chat);
+ if(!target||target.chat!==st.chat||target.project!==st.project)return null;
+ let url;try{url=new URL(value,base);}catch{return null;}
+ if(url.origin!==base)return null;
+ const r=route(url.href);
+ if(!r&&url.pathname==='/')return {kind:'loading-root',target:target.canonical};
+ if(!r&&/^\/(?:g|c)\//.test(url.pathname)||r?.project===st.project&&!r.chat)return {kind:'loading-route',target:target.canonical};
+ if(!r||resume||managed||standalone||r.chat!==st.chat||r.project===st.project)return null;
  const same=!!stableProjectId(st.project)&&stableProjectId(st.project)===stableProjectId(r.project);
  if(!same&&!st.routeHold&&!st.pending?.confirmed)return null;
  return {kind:same?'project-alias':'unverified-project',target:target.canonical};

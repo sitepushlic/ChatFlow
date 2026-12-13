@@ -42,7 +42,7 @@ def a03(browser):
 def a04(browser):
     p,panel=make(browser);banner(p,'hidden');start(panel);drive(p,25);assert not nav(p) and len(state(p)['sends'])==1;p.close()
 def a05(browser):
-    p,panel=waiting(browser);banner(p);quota(p);drive(p,3);assert not nav(p) and state(p)['state']['phase']=='paused';p.close()
+    p,panel=waiting(browser);banner(p);quota(p);drive(p,3);assert not nav(p) and state(p)['state']['phase']=='waiting';p.close()
 def a06(browser):
     p,panel=waiting(browser);panel.locator('#stop').click();banner(p);drive(p,10);assert not nav(p) and len(state(p)['sends'])==1;p.close()
 def a07(browser):

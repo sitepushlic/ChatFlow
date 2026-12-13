@@ -58,7 +58,7 @@ with sync_playwright() as p:
  # Exactly six prior answers: first send confirmed, wait for answer, then roll.
  page,panel=setup(browser,6);assert count(panel)=='6 / 7';start(panel);tick(page);t=state(page)
  assert len(t['sends'])==1 and t['sends'][0]['text']==WORK and t['state']['phase']=='waiting' and t['state']['total']==1,t
- assert panel.locator('#start').is_disabled();tick(page,120);assert len(state(page)['sends'])==1
+ assert panel.locator('#start').is_enabled();tick(page,120);assert len(state(page)['sends'])==1
  page.evaluate('window.__finish("Seventh reply")');tick(page);t=state(page)
  assert len(t['sends'])==1 and t['navigation']=='https://chatgpt.com/g/g-p-fixture/project',t
  check('six prior answers, exact command confirmed, no duplicates during generation, seventh triggers transfer')

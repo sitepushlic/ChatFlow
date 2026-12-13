@@ -27,7 +27,7 @@ def transient_server_error(page,panel):
 def quote_not_system(page,panel):
  page.evaluate('document.querySelector("[data-dil-response] p").textContent='+repr(BANNER));begin(page,panel)
 def quota_priority(page,panel):
- banner(page,'Usage limit reached',True);online(page,False);start(panel);tick(page,25);t=state(page);assert not t['sends'] and t['state']['phase']=='paused',t
+ banner(page,'Usage limit reached',True);online(page,False);start(panel);tick(page,25);t=state(page);assert not t['sends'] and t['state']['phase']=='active',t
 def manual_stop(page,panel):
  begin(page,panel);banner(page);tick(page,25);panel.locator('#stop').click();clear(page);page.evaluate('window.__finish("Recovered")');tick(page,25);t=state(page);assert len(t['sends'])==1 and t['state']['phase']=='paused',t
 def at_threshold(page,panel):

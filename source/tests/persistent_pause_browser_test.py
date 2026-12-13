@@ -23,7 +23,7 @@ with sync_playwright() as p:
  try:
   start_wait(page,panel);saved=state(page)['state'];saved['phase']='active';saved.pop('pending',None);page.close()
   page,panel=setup_new(browser,prior=3,initialState=saved);tick(page,30)
-  assert phase(page)=='waiting' and nsend(page)==1 and panel.locator('#start').text_content()=='Цикл включён' and panel.locator('#start').is_disabled(),state(page)
+  assert phase(page)=='waiting' and nsend(page)==1 and panel.locator('#start').text_content()=='Цикл включён' and panel.locator('#start').is_enabled(),state(page)
   panel.locator('#stop').click();tick(page,2);saved=state(page)['state'];page.close()
   page,panel=setup_new(browser,prior=3,initialState=saved);tick(page,80)
   assert nsend(page)==0 and not state(page)['state']['armed'] and panel.locator('#start').text_content()=='Запустить цикл'

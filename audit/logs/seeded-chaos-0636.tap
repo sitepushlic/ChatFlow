@@ -1,0 +1,18 @@
+✔ fixed-seed recovery trace 6360001 (296.303065ms)
+✔ fixed-seed recovery trace 6360002 (165.06111ms)
+✔ fixed-seed recovery trace 6360003 (104.612212ms)
+✔ fixed-seed recovery trace 6360004 (102.887466ms)
+✔ fixed-seed recovery trace 6360005 (83.387067ms)
+✔ fixed-seed recovery trace 6360006 (90.629959ms)
+✔ fixed-seed recovery trace 6360007 (71.011462ms)
+✔ fixed-seed recovery trace 6360008 (70.455719ms)
+✔ fixed-seed recovery trace 6360009 (85.464938ms)
+✔ fixed-seed recovery trace 636000a (79.455831ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1384.673845

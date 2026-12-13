@@ -40,9 +40,9 @@ def start_after_unknown_route(p,q):
 def storage_retry(p,q):
  p.evaluate('window.__test.failWrites=3');start(q);tick(p,20);assert n(p)==0 and q.locator('#start').is_enabled();p.evaluate('window.__test.failWrites=0');start(q);tick(p,35);assert n(p)==1 and phase(p)=='waiting',(state(p)['sends'],phase(p),q.locator('#reason').text_content())
 def safety_during_hold(p,q):
- go(p,q);move(p,ALIAS);p.evaluate('window.__finish("Этот контент нельзя показать из соображений безопасности")');tick(p,35);assert n(p)==1 and phase(p)=='paused' and not state(p)['navigation'] and not q.locator('#start').is_enabled(),state(p)
+ go(p,q);move(p,ALIAS);p.evaluate('window.__finish("Этот контент нельзя показать из соображений безопасности")');tick(p,35);assert n(p)==1 and phase(p)=='paused' and not state(p)['navigation'] and q.locator('#start').is_enabled(),state(p)
 def quota_during_hold(p,q):
- go(p,q);move(p,ALIAS);p.evaluate('''()=>{const a=document.createElement('div');a.setAttribute('role','alert');a.textContent='Usage limit reached';document.body.append(a)}''');tick(p,35);assert n(p)==1 and phase(p)=='paused' and not state(p)['navigation']
+ go(p,q);move(p,ALIAS);p.evaluate('''()=>{const a=document.createElement('div');a.setAttribute('role','alert');a.textContent='Usage limit reached';document.body.append(a)}''');tick(p,35);assert n(p)==1 and phase(p)=='waiting' and not state(p)['navigation']
 cases=[same_chat_returns,stable_slug_persistent,unknown_never_sends,manual_return_button,draft_protected,stop_is_final,foreign_chat_never_sends,start_after_unknown_route,storage_retry,safety_during_hold,quota_during_hold]
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);passed=0

@@ -84,11 +84,11 @@ with sync_playwright() as p:
 }'''
  page.evaluate(continuous,CONTENT);panel=page.locator('#chatflow-host');panel.locator('#start').wait_for();panel.locator('#start').click();page.evaluate('window.__run()')
  assert page.evaluate('window.__test.sends.length')==1
- assert panel.locator('#start').is_disabled() and panel.locator('#stop').is_enabled()
+ assert panel.locator('#start').is_enabled() and panel.locator('#stop').is_enabled()
  page.evaluate('window.__extraHistory()')
  for index,answer in enumerate(['Work one','Work two','Work three','Unmarked reply','CONTINUE']):
   page.evaluate('window.__finish',answer);page.evaluate('window.__run()');assert page.evaluate('window.__test.sends.length')==index+2
-  assert panel.locator('#start').is_disabled() and panel.locator('#stop').is_enabled()
+  assert panel.locator('#start').is_enabled() and panel.locator('#stop').is_enabled()
  panel.locator('#stop').click();page.evaluate('window.__finish','After manual stop');page.evaluate('window.__run()')
  assert page.evaluate('window.__test.sends.length')==6
  assert panel.locator('#start').is_enabled() and panel.locator('#stop').is_disabled()

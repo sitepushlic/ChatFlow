@@ -1,0 +1,46 @@
+✔ network: screenshot Russian disconnect banner (3.941331ms)
+✔ network: English waiting full response (1.414418ms)
+✔ network: offline before send (0.244685ms)
+✔ network: server error (0.248006ms)
+✔ network: explicit stop is not a network error (3.354622ms)
+✔ network: quota is not a network error (4.056906ms)
+✔ attack: quota mid generation waits, preserves request, then continues once (167.343652ms)
+✔ fault 04: simultaneous network and quota signals hold safely then resume without rollover (18.707179ms)
+✔ fault 05: user draft added during network wait remains untouched (18.644388ms)
+✔ attack: quota and context simultaneous wait for quota before any rollover (11.165327ms)
+✔ force rollover after one completed response (not before) (40.610708ms)
+✔ quota at existing threshold waits, then permits the already eligible transfer (31.502519ms)
+✔ completed response discovered after browser sleeps 46 minutes is not timed out (21.161702ms)
+✔ initial completed history after 46 minute timer gap still starts (14.727086ms)
+✔ chaos pair: quota + network never duplicates a confirmed send (22.724588ms)
+✔ chaos pair: network + stream-error never duplicates a confirmed send (15.797324ms)
+✔ chaos pair: network + safety never duplicates a confirmed send (16.311981ms)
+✔ chaos pair: network + generation-interrupted never duplicates a confirmed send (18.537222ms)
+✔ chaos pair: network + user-draft never duplicates a confirmed send (11.729938ms)
+✔ chaos pair: network + storage-failure never duplicates a confirmed send (1020.327251ms)
+✔ chaos pair: network + manual-stop never duplicates a confirmed send (48.984687ms)
+✔ chaos pair: network + project-landing never duplicates a confirmed send (17.839806ms)
+✔ chaos pair: network + foreign-project never duplicates a confirmed send (18.904054ms)
+✔ same project transient root while active waits rather than disarms (22.260153ms)
+✔ progress resets clock but not recovery budget (2.864472ms)
+✔ offline browser never reloads even with stale healthy pulse (0.918259ms)
+✔ fresh offline pulse defers reload (0.304659ms)
+✔ dead offline renderer may recover after browser reports online (0.315173ms)
+✔ network error still protects draft (0.166253ms)
+✔ network recovery budget remains bounded (0.147567ms)
+✔ network verification can recover (0.111904ms)
+✔ network transfer still protected (1.454406ms)
+✔ network recovery never retries known pre-click pending (0.200657ms)
+✔ worker network pulse triggers only one reload and preserves confirmed command (26.708035ms)
+✔ v0.4: network outage still blocks all extended recovery attempts (0.247447ms)
+✔ project stall policy keeps network recovery enabled (0.174423ms)
+✔ configured live refresh actually reaches worker reload only after chosen threshold (4.832386ms)
+✔ 0618 offline time cannot trigger immediate reload on reconnect (0.310002ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1822.319726

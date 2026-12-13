@@ -31,7 +31,7 @@ def successful_late_reply(page,panel):
 def manual_stop_during_error(page,panel):
  fail_stream(page,panel);panel.locator('#stop').click();clear(page);page.evaluate('window.__finish("Recovered reply")');expire(page);paused(page)
 def quota_wins_over_network(page,panel):
- fail_stream(page,panel);page.evaluate('''()=>{let x=document.createElement('div');x.setAttribute('role','alert');x.textContent='Usage limit reached';document.body.append(x)}''');tick(page,3);paused(page,reason='Лимит')
+ fail_stream(page,panel);page.evaluate('''()=>{let x=document.createElement('div');x.setAttribute('role','alert');x.textContent='Usage limit reached';document.body.append(x)}''');tick(page,3);assert state(page)['state']['phase'] in ('active','waiting') and 'Лимит' in state(page)['state']['reason']
 def safety_wins_over_network(page,panel):
  fail_stream(page,panel);page.evaluate('''()=>{let x=document.createElement('div');x.setAttribute('role','alert');x.textContent='Этот контент нельзя показать из соображений безопасности';document.body.append(x)}''');tick(page,3);paused(page,reason='безопасности')
 def hidden_error_ignored(page,panel):

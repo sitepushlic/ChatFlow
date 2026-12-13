@@ -19,7 +19,7 @@ const backupKey=id=>'chatflow-run-backup:'+id, documentKey=id=>'chatflow-documen
 const backupTTL=24*60*60*1000;
 async function checkpointState(id,st,url){
  if(!W||!chrome.storage.local?.get||!chrome.storage.local?.remove)return;
- const k=backupKey(id),r=W.route(url),hold=globalThis.ChatFlowCore?.transferRouteWait(st,url)||globalThis.ChatFlowCore?.workRouteWait(st,url);
+ const k=backupKey(id),r=W.route(url),hold=globalThis.ChatFlowCore?.workRouteWait(st,url)||globalThis.ChatFlowCore?.transferRouteWait(st,url);
  if(hold&&activePhases.has(st.phase)){if(hold.target)await chrome.storage.local.set({[k]:{at:Date.now(),route:hold.target,state:st}});return;}
  if(!st?.armed||!r||st.project!==r.project){await chrome.storage.local.remove(k);return;}
  // Paused/finished states are saved too: a reload must never clear a stop.
@@ -44,7 +44,7 @@ async function restoreCheckpoint(id,url){
  if(!W||!chrome.storage.local?.get)return null;
  const k=backupKey(id),b=(await chrome.storage.local.get(k))[k],r=W.route(url);
  if(!b||b.state?.owner!==id||b.state?.armed!==true||!Number.isFinite(b.at)||Date.now()-b.at>backupTTL||Date.now()<b.at)return null;
- const hold=globalThis.ChatFlowCore?.transferRouteWait(b.state,url)||globalThis.ChatFlowCore?.workRouteWait(b.state,url);if(hold?.target&&b.route===hold.target)return b.state;
+ const hold=globalThis.ChatFlowCore?.workRouteWait(b.state,url)||globalThis.ChatFlowCore?.transferRouteWait(b.state,url);if(hold?.target&&b.route===hold.target)return b.state;
  if(!r||b.state.project!==r.project)return null;
  const exact=b.route===r.canonical;const migration=activePhases.has(b.state.phase)&&['rollover','sending'].includes(b.state.phase)&&W.matches(b.state,url);
  if(!exact&&!migration)return null;
@@ -72,7 +72,10 @@ function cleanIndependentTasks(r,items,st){
  const C=globalThis.ChatFlowCore;if(!Array.isArray(items)||items.length>12)throw Error('До 12 независимых задач.');
  const seen=new Set(),forbidden=new Set([C.initial,C.resumeText,C.safeFollowup,st?.prompts?.work,st?.prompts?.resume,st?.pending?.text].filter(Boolean).map(C.normalize));
  return items.map(v=>{const target=independentRoute(v?.route),prompt=typeof v?.prompt==='string'?v.prompt.trim():'';
-  if(!target?.chat||target.canonical!==v.route||target.chat===r.chat||target.project===r.project||seen.has(target.chat))throw Error('Для каждой задачи нужен отдельный существующий чат другого проекта или обычный чат.');
+  // An explicitly preapproved task may live in a sibling chat of the same
+  // project. Isolation is by conversation identity and exact prompt, not by
+  // project boundary; only the blocked source conversation is quarantined.
+  if(!target?.chat||target.canonical!==v.route||target.chat===r.chat||seen.has(target.chat))throw Error('Для каждой задачи нужен отдельный существующий чат.');
   if(!prompt||prompt.length>500||/[\r\n\u0000-\u001f]/.test(prompt)||forbidden.has(C.normalize(prompt))||/^(?:продолж(?:ай|и|ить)|возобнови|continue|resume)(?:\b|\s|$)/iu.test(prompt))throw Error('Нужна конкретная самостоятельная задача, а не команда продолжения.');
   seen.add(target.chat);return {route:target.canonical,prompt,status:'queued'};
  });
@@ -360,15 +363,15 @@ async function updateAvailability(enabled){
 // A separate bounded local ring survives reloads, tab closure and session loss.
 // Never accept free-form text, raw URLs, message content or arbitrary fields.
 const diagnosticKey='chatflow-diagnostics-v1';
-const diagnosticCodes=new Set(['phase','manual-stop','done','route-stop','safety-stop','storage-stop','other-stop','route-hold','route-restored','route-identity-observed','work-click','report-eligible','report-queued','report-restored','report-not-eligible','report-cancelled','report-draft-protected','report-wait-editor','report-preflight','report-reserved','report-click','tick-error','pulse','background-stop','background-reject','reply-reassociated','reply-identity-wait','rollover-intent','rollover-rejected','preflight-retry','report-completed','notification','network-interrupted','network-recovery-request','task-safety-blocked','independent-claimed','independent-completed']);
-const diagnosticDetails=new Set(['','route-unrecognized','route-timeout','origin-timeout','lease','storage','safety','quota','delivery','editor','button','network','foreign-message','project-load','dialog','answer','other','report-timeout','not-armed','route-changed','context-limit','evidence-changed','stale-document','revoked','scope-changed','type-error','reference-error','plugin-selected','editor-before-fill','editor-remounted','preflight-changed','dispatcher-error','stall','threshold','manual','editor-write','transcript-unrecognized','pending-missing','history-not-loaded','generation-interrupted','no-progress','editor-busy','request-identity','tail-missing','notification-error','notification-unavailable','notification-denied','notification-timeout','notification-accepted','audio-unavailable','audio-muted','audio-coalesced','audio-started','audio-error','revalidate']);
+const diagnosticCodes=new Set(['phase','manual-stop','done','route-stop','safety-stop','storage-stop','storage-recovered','other-stop','route-hold','route-restored','route-identity-observed','work-click','report-eligible','report-queued','report-restored','report-not-eligible','report-cancelled','report-draft-protected','report-wait-editor','report-preflight','report-reserved','report-click','tick-error','pulse','background-stop','background-reject','reply-reassociated','reply-identity-wait','completion-hold','rollover-intent','rollover-rejected','preflight-retry','preflight-rejected','preflight-intent','report-completed','notification','network-interrupted','network-recovery-request','task-safety-blocked','independent-claimed','independent-completed']);
+const diagnosticDetails=new Set(['','route-unrecognized','route-timeout','origin-timeout','lease','storage','safety','quota','delivery','editor','button','network','foreign-message','project-load','dialog','answer','other','report-timeout','not-armed','route-changed','context-limit','evidence-changed','stale-document','revoked','scope-changed','type-error','reference-error','plugin-selected','editor-before-fill','editor-remounted','preflight-changed','attachments','draft-changed','tail-changed','editor-focus','dispatcher-error','stall','threshold','manual','editor-write','transcript-unrecognized','pending-missing','history-not-loaded','generation-interrupted','no-progress','editor-busy','request-identity','tail-missing','notification-error','notification-unavailable','notification-denied','notification-timeout','notification-accepted','audio-unavailable','audio-muted','audio-coalesced','audio-started','audio-error','revalidate']);
 async function appendDiagnostic(tabId,data){
  if(!chrome.storage.local?.get||!diagnosticCodes.has(data?.code))return {ok:false};
  const clean={at:Date.now(),version:chrome.runtime.getManifest?.().version||'0.6.36',tab:tabId,code:data.code,detail:diagnosticDetails.has(data.detail)?data.detail:''};
  for(const k of ['phase','route','pending','terminal']){const allowed={phase:['idle','active','waiting','sending','handoff','rollover','paused','done'],route:['standalone','project-chat','project-root','unknown'],pending:['','work','resume','handoff'],terminal:['','SAFETY','BLOCKED','NEED_USER','DONE','AMBIGUOUS','LIMIT','UI_EDITOR','UI_UNSTABLE','UI_DIALOG','DELIVERY_UNKNOWN','ROUTE_HOLD','PROJECT_LOAD','NETWORK','NETWORK_ERROR','STREAM_ERROR','NETWORK_INTERRUPTED','UNMARKED']}[k];if(allowed.includes(data[k]))clean[k]=data[k];}
  if(typeof data.shape==='string'&&data.shape.length<=100&&/^(?:(?:g|c|project|chat|share|work|codex|apps|new|project-id|id)(?:\/(?:g|c|project|chat|share|work|codex|apps|new|project-id|id))*)?$/.test(data.shape))clean.shape=data.shape;
  for(const k of ['project','chat','expectedProject','expectedChat','observedChat','originChat'])if(typeof data[k]==='string'&&/^[0-9a-f]{0,8}$/.test(data[k]))clean[k]=data[k];
- for(const k of ['armed','clicked','confirmed','reportQueued','reportReserved','online','busy','editor','after','finalFeedback','requestIdPresent','replyIdPresent','requestTextMatches','transferEnabled','pluginSelected','countTransfer','contextNotice','contextTextSeen','contextActionSeen','contextPairSeen','contextNativeSeen','contextInTurn','contextRejected'])if(typeof data[k]==='boolean')clean[k]=data[k];
+ for(const k of ['armed','clicked','clickInvoked','confirmed','reportQueued','reportReserved','online','busy','editor','after','finalFeedback','requestIdPresent','replyIdPresent','requestTextMatches','transferEnabled','pluginSelected','countTransfer','contextNotice','contextTextSeen','contextActionSeen','contextPairSeen','contextNativeSeen','contextInTurn','contextRejected'])if(typeof data[k]==='boolean')clean[k]=data[k];
  for(const k of ['total','rolls','round','users','answers','expectedUsers','threshold','transferMinutes','editorCount','rollVerified'])if(Number.isSafeInteger(data[k])&&data[k]>=0&&data[k]<=100000)clean[k]=data[k];
  if(['managed','custom','default'].includes(data.commandSource))clean.commandSource=data.commandSource;
  for(const k of ['stallMs','sinceSendMs'])if(Number.isSafeInteger(data[k])&&data[k]>=0&&data[k]<=864000000)clean[k]=data[k];
