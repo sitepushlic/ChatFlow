@@ -32,7 +32,7 @@ Assistant-only DOM больше не переводит dispatcher в paused. П
 
 Пересобран `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 18 файлов, Manifest V3, `manifest.version=0.6.36`, ZIP integrity PASS, `content.js` совпадает с исходником. SHA-256: `16821cd5517ca70a2fb126852a3d41d0dc8fc1ec8892eb6e324ccb14cc2b4c40`.
 
-Полная живая приёмка всё ещё не выполнена: R01–R84, настоящий Chrome MV3/ChatGPT и стресс нескольких проектов/вкладок остаются блокерами финального статуса.
+Watchdog threshold boundary tests R61: 2/2 PASS для 9→10 мин refresh и 29→30 мин transfer (`audit/logs/r61-thresholds-0636.tap`); только изолированные decision tests. Полная живая приёмка всё ещё не выполнена: R01–R84, настоящий Chrome MV3/ChatGPT и стресс нескольких проектов/вкладок остаются блокерами финального статуса.
 
 ## Дополнительное исправление F42 — 60-секундные history hard-stop
 
@@ -75,4 +75,4 @@ R01–R84 и живая приёмка в Chrome/ChatGPT не выполнены
 
 Внешний `catch` `step()` переводил задачу на паузу после любого исключения DOM/runtime. Теперь он удерживает активное состояние и повторяет проверки с backoff 1–30 секунд; аналогичный retry действует при временном сбое первоначального старта на том же чате, заново проходя все проверки. Неопределённый/уже подтверждённый click остаётся на наблюдении; повтор запрещён. Точно неотправленный pending может стать валидируемым `retryDraft`. Таймаут в три минуты для восстановления editor/send control больше не выключает цикл: безопасный черновик сохраняется, проверки продолжаются без небезопасного клика.
 
-Проверки после F44: `node --test source/tests/*.test.js` — **538/538 PASS** (`audit/logs/node-full-0636-f44.tap`); simulation **179/179 PASS** (`audit/logs/simulation-0636-f44.tap`); пять F44 сценариев и шесть вариантов Send **11/11 PASS**; независимая route-race проверка — **1/1 PASS**. Синтетические VM проверки. ZIP пересобран: 18 файлов, Manifest V3 0.6.36, checksum `a8091c067d29243332d038a9026c05415032e81d62a34bda42f879e253ceac97`, integrity PASS, `content.js` совпадает с исходником. R01–R84 и живая Chrome/MV3/ChatGPT приёмка остаются открытыми, статус RC.
+Проверки после F44: `node --test source/tests/*.test.js` — **540/540 PASS** (`audit/logs/node-full-0636-f44.tap`); simulation **179/179 PASS** (`audit/logs/simulation-0636-f44.tap`); пять F44 сценариев и шесть вариантов Send **11/11 PASS**; независимая route-race проверка — **1/1 PASS**. Синтетические VM проверки. ZIP пересобран: 18 файлов, Manifest V3 0.6.36, checksum `a8091c067d29243332d038a9026c05415032e81d62a34bda42f879e253ceac97`, integrity PASS, `content.js` совпадает с исходником. R01–R84 и живая Chrome/MV3/ChatGPT приёмка остаются открытыми, статус RC.

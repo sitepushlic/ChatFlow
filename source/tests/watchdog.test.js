@@ -15,6 +15,8 @@ check('draft, attachment or alert protects page',{safe:false},'protected');
 check('stale phase cannot authorize reload',{phase:'active'},'protected');
 check('already attempted recovery',{recoveries:1},'exhausted');
 check('recovery grace',{recoveries:1,recoveredAt:now-m},'reloaded');
+test('audit R61: configured refresh holds at 9 minutes and recovers at 10',()=>{const state={...s,recoveryPolicy:{refresh:true,refreshMinutes:10,transfer:true,transferMinutes:30}},pulse={...w,lastSeen:now,progressAt:now,awaiting:true};assert.equal(W.decision(state,{...pulse,stallElapsed:9*m},tab,now).status,'ok');assert.equal(W.decision(state,{...pulse,stallElapsed:10*m},tab,now).status,'recover');});
+test('audit R61: configured transfer holds at 29 minutes and takes priority at 30',()=>{const state={...s,recoveryPolicy:{refresh:true,refreshMinutes:30,transfer:true,transferMinutes:30}},pulse={...w,lastSeen:now,progressAt:now,awaiting:true};assert.equal(W.decision(state,{...pulse,stallElapsed:29*m},tab,now).status,'ok');assert.equal(W.decision(state,{...pulse,stallElapsed:30*m},tab,now).status,'slow');});
 check('loading navigation protected',{},'loading',{}, {status:'loading'});
 check('foreign chat protected',{},'route',{}, {url:url+'x'});
 check('foreign project protected',{},'route',{}, {url:'https://chatgpt.com/g/g-p-other/c/b'});
