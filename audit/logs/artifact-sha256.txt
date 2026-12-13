@@ -11,3 +11,7 @@ a6084c8b412c6ab5fd3bc4802c3d82988b327ceddadb2fbbfe4fe5676e9dd766  dist/ChatFlow_
 3c0b34d332d8ad7ca4cdcf094ab753247ddc891a4ec4c5eee107d78348b60ee0  source/extension/content.js
 4624107e0dd8816d6179c7ce76c71629d22f3b6a54f1b8e5b03107bf9e5b4bf6  audit/logs/node-full-0636-f40.tap
 e9319ae89f0159ed2a0e65e2446314cfcea8e91d313f82cba92944c9b6c96278  audit/logs/simulation-0636-f40.tap
+
+ae15328b94b669cad82a29ec5743f4a9f16bf107080c4e28a9d03d7ed021afc9  dist/ChatFlow_0.6.36_RC_autorecovery.zip (F44)
+
+a8091c067d29243332d038a9026c05415032e81d62a34bda42f879e253ceac97  dist/ChatFlow_0.6.36_RC_autorecovery.zip (F44 final)

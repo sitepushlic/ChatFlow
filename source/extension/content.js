@@ -3,6 +3,7 @@
 if(document.getElementById('chatflow-host'))return;
 let startupAttempts=0,startupTimer=null,startupBusy=false;
 let contextLost=false,tickTimer;
+let dispatcherFailures=0;
 let retireContext=()=>{contextLost=true;};
 async function initialize(){
 const C=globalThis.ChatFlowCore;
@@ -232,7 +233,7 @@ function diagnostic(code,x=null,detail=''){
 }
 function event(msg){s.log=(s.log||[]).concat(new Date().toLocaleTimeString()+' '+msg).slice(-50);persist();render();}
 function release(){if(leaseRelease){leaseRelease();leaseRelease=null;}}
-function halt(reason,done=false,manual=false,technical=null){if(contextLost)return;diagnostic(manual?'manual-stop':done?'done':/Адрес|Маршрут|адрес|маршрут/.test(reason)?'route-stop':/безопасности/.test(reason)?'safety-stop':/сохранить состояние/.test(reason)?'storage-stop':'other-stop',null,stopDetail(reason));cancelHistory();emptyStartPermit=null;emptySince=null;dialogSince=null;completionWait=null;deliveryWait=null;if(manual){autoReport=null;delete s.safeReportQueue;s.armed=false;delete s.terminalStop;delete s.terminalOverride;}epoch++;if(technical&&!manual&&!done)s.technicalHold=technical;else delete s.technicalHold;stallWatch=null;delete s.stallClock;delete s.stallFrom;approvedDraft=null;delete s.retryDraft;delete s.retryAt;if(s.pending?.clicked&&!s.pending.confirmed)s.uncertain={route:s.pending.route,users:s.pending.users,assist:s.pending.assist,text:s.pending.text,userId:s.pending.userId||'',answerId:s.pending.answerId||''};s.phase=done?'done':'paused';s.reason=reason;const stoppedRoute=C.route(location.href);if(stoppedRoute?.project===s.project)s.attentionRoute=stoppedRoute.canonical;delete s.rollOrigin;delete s.payload;delete s.pending;delete s.network;delete s.transportRecovery;delete s.resumeRouteSince;delete s.transferRouteWait;delete s.routeHold;delete s.replyHold;diagnostic('phase');release();event(reason);}
+function halt(reason,done=false,manual=false,technical=null){if(contextLost)return;diagnostic(manual?'manual-stop':done?'done':/Адрес|Маршрут|адрес|маршрут/.test(reason)?'route-stop':/безопасности/.test(reason)?'safety-stop':/сохранить состояние/.test(reason)?'storage-stop':'other-stop',null,stopDetail(reason));cancelHistory();emptyStartPermit=null;emptySince=null;dialogSince=null;completionWait=null;deliveryWait=null;if(manual){autoReport=null;delete s.safeReportQueue;delete s.startRetry;s.armed=false;delete s.terminalStop;delete s.terminalOverride;}epoch++;if(technical&&!manual&&!done)s.technicalHold=technical;else delete s.technicalHold;stallWatch=null;delete s.stallClock;delete s.stallFrom;approvedDraft=null;delete s.retryDraft;delete s.retryAt;if(s.pending?.clicked&&!s.pending.confirmed)s.uncertain={route:s.pending.route,users:s.pending.users,assist:s.pending.assist,text:s.pending.text,userId:s.pending.userId||'',answerId:s.pending.answerId||''};s.phase=done?'done':'paused';s.reason=reason;const stoppedRoute=C.route(location.href);if(stoppedRoute?.project===s.project)s.attentionRoute=stoppedRoute.canonical;delete s.rollOrigin;delete s.payload;delete s.pending;delete s.network;delete s.transportRecovery;delete s.resumeRouteSince;delete s.transferRouteWait;delete s.routeHold;delete s.replyHold;diagnostic('phase');release();event(reason);}
 function lease(project,timeoutMs=5000){return new Promise(resolve=>{if(!navigator.locks){resolve(false);return;}let settled=false,acquired=false,controller,timer;const settle=value=>{if(settled)return;settled=true;if(timer!==undefined)window.clearTimeout(timer);resolve(value);};try{controller=new AbortController();timer=window.setTimeout(()=>{if(acquired)return;controller.abort();settle(false);},timeoutMs);const request=navigator.locks.request('chatflow:'+(C.stableProjectId(project)||project),{ifAvailable:true,signal:controller.signal},async lock=>{if(!lock){settle(false);return;}acquired=true;if(settled)return;await new Promise(r=>{leaseRelease=r;settle(true);});});Promise.resolve(request).catch(()=>settle(false));}catch{settle(false);}});}
 function visible(el){return !!el&&el.isConnected&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none';}
 function first(selectors,scope=document){for(const sel of selectors){const e=[...scope.querySelectorAll(sel)].find(visible);if(e)return e;}return null;}
@@ -1268,12 +1269,13 @@ async function holdWorkRoute(hold,manual=false){
 }
 async function step(){
   if(contextLost||!availability.enabled||startBusy||saveFailed)return;
+  if(Number.isFinite(s.dispatcherRetryAt)){if(Date.now()<s.dispatcherRetryAt)return;delete s.dispatcherRetryAt;}
   pulse();
   if(inflight||lockBusy)return;if(!running()){
     await loadPolicy();syncPromptFields();const scope=C.route(location.href)?.project||null;if(contextScope!==scope)await loadContext();
     // Awaited storage calls may have overlapped a start or a route change.
     if(contextLost||!availability.enabled||running()||lockBusy||inflight)return;
-    if(s.startRetry){const r=C.route(location.href);if(r?.canonical!==s.startRetry.route||r.project!==s.startRetry.project){delete s.startRetry;await persist();s.reason='Автозапуск отменён: адрес чата изменился.';render();return;}startBusy=true;try{await startRunChecked(false);}finally{startBusy=false;render();if(running())void step();}return;}
+    if(s.startRetry){if(!s.armed){delete s.startRetry;await persist();return;}const r=C.route(location.href);if(r?.canonical!==s.startRetry.route||r.project!==s.startRetry.project){delete s.startRetry;await persist();s.reason='Автозапуск отменён: адрес чата изменился.';render();return;}startBusy=true;try{await startRunChecked(false);}finally{startBusy=false;render();if(running())void step();}return;}
     if(await tryIndependentTask())return;
     if(await tryResumeUnsent())return;
     const r=C.route(location.href),key=currentChatKey(r);prepareHistory(r);
@@ -1282,7 +1284,7 @@ async function step(){
       else{if(historyScan||historyRestoring)cancelHistory();if(!historyChecked&&historyScroller(x)&&!s.historyIncomplete){s.historyIncomplete=true;changed=true;}saveHistory(r);}
       if(changed)persist();render();
     }return;
-  }inflight=true;
+  }inflight=true;let stepFailed=false;
   try{
     const r=safeRoute();if(r&&s.phase==='sending'&&s.pending?.kind==='resume'&&s.pending.clicked&&!s.pending.confirmed){
       const z=snap(),p=s.pending;
@@ -1314,7 +1316,7 @@ async function step(){
     if(!s.retryDraft&&!C.contextNotice(alert)&&completionLiveness(r,x))return;
     if(s.retryDraft?.kind){
       const retry=s.retryDraft,ed=composer();
-      if(Number.isFinite(retry.firstAt)&&Date.now()-retry.firstAt>=180000){const hold=!s.independentRun&&!s.contextRun?.enabled&&!s.uncertain?{...retry,project:s.project,chat:s.chat,phase:s.phase,holdAt:Date.now()}:null;return halt(hold?'Интерфейс недоступен. Команда не отправлена; ждём автоматического восстановления на том же месте.':'Кнопка отправки/редактор не восстановились за 3 минуты. Черновик сохранён; ничего не отправлено.',false,false,hold);}
+      if(Number.isFinite(retry.firstAt)&&Date.now()-retry.firstAt>=180000&&(!Number.isFinite(retry.waitNoticeAt)||Date.now()-retry.waitNoticeAt>=180000)){retry.waitNoticeAt=Date.now();s.reason='Интерфейс ещё не восстановился. Цикл и точный неотправленный черновик сохранены; проверка продолжается. Ничего не отправлено.';event(s.reason);persist();render();}
       if(retry.route!==location.pathname)return halt('Адрес изменился после подготовки черновика. Ничего не отправлено.');
       if(ed&&(hasAttachments(ed)||hasDraft(ed)&&(!retry.draftWritten||!draftMatches(ed,retry.text))))return halt('Черновик изменён после подготовки. Ничего не отправлено.');
       if(!ed||x.stop||missingUnsentTail(retry,x)){s.reason='Ожидаем восстановления редактора и истории. Подготовленная команда не отправлена.';render();return;}
@@ -1440,7 +1442,25 @@ async function step(){
       const verified=observeRollCount(r,x);if(!s.retryDraft&&!r.standalone&&(s.manual||(s.countTransfer!==false&&C.shouldRoll({round:verified,turns:s.turns}))))return await rollover(s.manual?'Перенос запрошен пользователем.':'Достигнут подтверждённый порог ответов текущего чата: '+verified+'/'+s.turns+'.');
       return await send(promptFor(s.project).work,'work');
     }
-  }catch(e){halt('Ошибка диспетчера: '+String(e.message||e));}finally{inflight=false;}
+  }catch(e){
+    stepFailed=true;
+    if(!contextLost&&running()&&s.armed){
+      // A transient DOM/runtime exception must not disarm the dispatcher. If a
+      // click may already have happened, keep polling that exact pending send;
+      // only a definitely unclicked draft may enter the validated retry path.
+      const p=s.pending;
+      if(p&&!p.clicked&&!p.confirmed){s.retryDraft=unsentCheckpoint(p);approvedDraft={...s.retryDraft};s.phase=p.kind==='resume'?'rollover':'active';delete s.pending;}
+      dispatcherFailures=Math.min(dispatcherFailures+1,6);
+      s.dispatcherRetryAt=Date.now()+Math.min(30000,1000*2**(dispatcherFailures-1));
+      s.reason='Временный сбой интерфейса. Повторяем проверку автоматически; команда с неопределённой отправкой не повторяется.';
+      try{diagnostic('dispatcher-retry',null,e?.name==='TypeError'?'type-error':e?.name==='ReferenceError'?'reference-error':'other');}catch{}
+      try{persist();}catch{}
+      try{render();}catch{}
+    }else if(!contextLost){
+      try{diagnostic('dispatcher-error',null,e?.name==='TypeError'?'type-error':e?.name==='ReferenceError'?'reference-error':'other');}catch{}
+      console.warn('ChatFlow: сбой проверки состояния',e);
+    }
+  }finally{if(!stepFailed)dispatcherFailures=0;inflight=false;}
 }
 for(const k of ['busyRecovery','refreshMinutes','stallTransfer','transferMinutes'])if($(k))$(k).onchange=changePolicy;
 if($('workPrompt'))$('workPrompt').onchange=e=>changePrompt('workPrompt','work',e);
@@ -1480,7 +1500,12 @@ async function startRun(e,manualConfirmed=false){
   if(!availability.enabled)return;
   if(startBusy||lockBusy||inflight||independentBusy){s.reason='Завершается текущая проверка состояния. Нажатие не отправило команду.';render();return;}
   if(running()){const hold=s.routeHold&&C.workRouteWait(s,location.href);if(hold){startBusy=true;render();try{await holdWorkRoute(hold,true);}finally{startBusy=false;render();}}else{s.reason='Цикл уже выполняется. Проверяю сохранённое состояние текущего чата.';render();}return;}
-  startBusy=true;render();try{await startRunChecked(manualConfirmed);}finally{startBusy=false;render();if(running())void step();}
+  const startRequestEpoch=epoch,startRequestRoute=C.route(location.href)?.canonical;startBusy=true;render();try{await startRunChecked(manualConfirmed);}catch(e){
+    // A one-off DOM/runtime fault during user-initiated startup must not eat the
+    // start request. Retry only on the same recognized route; startRunChecked
+    // repeats all safety, storage, identity, and lease checks before dispatch.
+    const r=C.route(location.href);if(!contextLost&&epoch===startRequestEpoch&&availability.enabled&&!running()&&r?.chat&&r.canonical===startRequestRoute){release();s.armed=true;s.phase='paused';s.startRetry={route:r.canonical,project:r.project,attempt:(s.startRetry?.attempt||0)+1,at:Date.now()};s.reason='Временный сбой запуска. Повторяем проверку на том же чате; отправка ждёт полной повторной валидации.';try{persist();}catch{}try{render();}catch{} }
+  }finally{startBusy=false;try{render();}catch{}if(running())void step();}
 }
 async function startRunChecked(manualConfirmed){
   const requestEpoch=epoch;
