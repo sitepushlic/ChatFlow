@@ -6,7 +6,7 @@ Command: `node --test --test-name-pattern='network|offline|configured live refre
 
 - R61 offline/online: watchdog tests defer while offline and prevent immediate reload after reconnect; simulation has temporary route/network holds. Synthetic.
 - R62 server error: core classifier and watchdog network recovery cases pass; no live service error was induced.
-- R63: isolated configured threshold edges now pass: refresh 9→10 minutes (hold→recover) and transfer 29→30 minutes (hold→transfer-priority), `audit/logs/r61-thresholds-0636.tap` 2/2. These are watchdog decision tests; the full combined network/stall sequence remains incomplete.
+- R63: isolated configured threshold edges now pass: refresh 9→10 minutes (hold→recover) and transfer priority 29→30 minutes (`ok`→`slow`, which defers reload), `audit/logs/r61-thresholds-0636.tap` 2/2. These are watchdog decision tests; watchdog does not create a chat or initiate transfer. Independent review: `audit/agents/R61-THRESHOLD-REVIEW.md`. The full combined network/stall sequence remains incomplete.
 - R64 progress resets timer: watchdog acceptance test confirms progress timestamp reset without resetting recovery budget.
 - R65 sleep/clock jump: simulation discovers a completed response after a synthetic 46-minute jump; no real machine sleep tested.
 - R66 closed dialog: no exact isolated dialog-close sequence found.

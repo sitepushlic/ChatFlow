@@ -32,7 +32,7 @@ Assistant-only DOM больше не переводит dispatcher в paused. П
 
 Пересобран `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 18 файлов, Manifest V3, `manifest.version=0.6.36`, ZIP integrity PASS, `content.js` совпадает с исходником. SHA-256: `16821cd5517ca70a2fb126852a3d41d0dc8fc1ec8892eb6e324ccb14cc2b4c40`.
 
-Watchdog threshold boundary tests R61: 2/2 PASS для 9→10 мин refresh и 29→30 мин transfer (`audit/logs/r61-thresholds-0636.tap`); только изолированные decision tests. Полная живая приёмка всё ещё не выполнена: R01–R84, настоящий Chrome MV3/ChatGPT и стресс нескольких проектов/вкладок остаются блокерами финального статуса.
+Watchdog threshold boundary tests R61: 2/2 PASS для refresh 9→10 мин и transfer-priority 29→30 мин (`audit/logs/r61-thresholds-0636.tap`); второй тест только подавляет конкурирующий reload, чат запускает dispatcher. Independent review: `audit/agents/R61-THRESHOLD-REVIEW.md`. Только изолированные decision tests. Полная живая приёмка всё ещё не выполнена: R01–R84, настоящий Chrome MV3/ChatGPT и стресс нескольких проектов/вкладок остаются блокерами финального статуса.
 
 ## Дополнительное исправление F42 — 60-секундные history hard-stop
 

@@ -56,7 +56,7 @@ A02 сообщил 30/30 целевых route/preference тестов. A04 со�
 | R21–R28 delivery/editor | 18/18 | Synthetic; late Send, real remount и focus loss не покрыты; 9 условий на 8 IDs |
 | R29–R44 routes/transfers | 24/24 durable preferences; full simulation now 168/168 | Mock/synthetic; actual incident URLs, F5/update/restart/new tab IDs NOT_RUN |
 | R45–R52 storage/MV3 | 3/3 + 2/2 + 8/8 + 30/30 | Mock only; nine subconditions for eight IDs, actual worker/quota NOT_RUN |
-| R61–R68 network/watchdog | 38/38 | Synthetic; isolated 9→10/29→30 watchdog boundaries 2/2; combined network/dialog/UI sequences NOT_RUN |
+| R61–R68 network/watchdog | 38/38 | Synthetic; isolated refresh 9→10 and transfer-priority 29→30 decision boundaries 2/2; full combined network/dialog/UI sequences NOT_RUN |
 | R69–R84 safety/queue/Studio | Initial 297/297; after F39 target 18/18 | Synthetic/mock; R77 same-project queue covered synthetically; R71 selected plugin, Windows notification/sound and MV3 NOT_RUN |
 
 Эти результаты показывают доступное частичное покрытие, но **не меняют** статусы R01–R84: полные приёмочные последовательности на ID не были выполнены.
