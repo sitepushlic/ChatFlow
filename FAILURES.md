@@ -36,3 +36,6 @@
 
 ## Независимый аудит
 Дополненный реестр F01–F32: [AUDIT_DEFECTS_2026-12-12.md](AUDIT_DEFECTS_2026-12-12.md). Второй реальный route-stop: [неизвестный маршрут](evidence/incident-2026-12-12-unknown-route.md). Предыдущие исправления не приняты live.
+
+## Инцидент 13.12.2026 (0.6.35)
+[Семь остановок, причины и узкий фикс](evidence/incident-2026-12-13-multiple-stops.md). F25 повторился трижды; F33 preflight-changed, F34 UI_UNSTABLE, F35 NETWORK_INTERRUPTED — открытые задачи. F04 safety-stop: отдельную задачу не повторять.

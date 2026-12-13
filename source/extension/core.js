@@ -41,7 +41,11 @@ function stableProjectId(v){return /^g-p-([0-9a-f]{32})(?:-[a-zA-Z0-9-]+)?$/i.ex
 function workRouteWait(st,value){
  if(!st?.armed||!['active','waiting','sending'].includes(st.phase)||st.independentRun||st.contextRun?.enabled||st.pending?.kind==='resume'||!st.chat||!/^g-p-[a-zA-Z0-9-]+$/.test(st.project||''))return null;
  const r=route(value),target=route(base+'/g/'+st.project+'/c/'+st.chat);
- if(!target||!r||r.chat!==st.chat||r.project===st.project)return null;
+ if(!target)return null;
+ // A transient home route has no chat identity. Hold the original checkpoint,
+ // never send or navigate automatically from this route.
+ if(!r){try{const u=new URL(value,base);if(u.origin===base&&u.pathname==='/')return {kind:'loading-root',target:target.canonical};}catch{}return null;}
+ if(r.chat!==st.chat||r.project===st.project)return null;
  const same=!!stableProjectId(st.project)&&stableProjectId(st.project)===stableProjectId(r.project);
  if(!same&&!st.routeHold&&!st.pending?.confirmed)return null;
  return {kind:same?'project-alias':'unverified-project',target:target.canonical};

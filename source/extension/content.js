@@ -1089,7 +1089,7 @@ async function holdWorkRoute(hold,manual=false){
  if(safetyGate(a,x))return;
  if(C.limit(a))return halt('Лимит ChatGPT. Автоматическое возобновление отключено.');
  if(completedTerminal(x))return projectGate(x.answer);
- if(!s.routeHold){s.routeHold={target:hold.target,since:now,returned:false};clearStall();stableKey='';diagnostic('route-hold',x,hold.kind);event('Адрес проекта изменился, ID чата совпадает. Запрос и настройки сохранены. Отправка приостановлена до подтверждения маршрута.');}
+ if(!s.routeHold){s.routeHold={target:hold.target,since:now,returned:false};clearStall();stableKey='';diagnostic('route-hold',x,hold.kind);s.reason=hold.kind==='loading-root'?'Адрес чата временно не распознан. Запрос и настройки сохранены; ждём подтверждения исходного чата. Ничего не отправляем.':'Адрес проекта изменился, ID чата совпадает. Запрос и настройки сохранены. Отправка приостановлена до подтверждения маршрута.';event(s.reason);}
  const h=s.routeHold,p=s.pending;
  // Unknown project: only a real user click may request the previously verified URL.
  // For a verified slug alias, return once after the exact request has finished.

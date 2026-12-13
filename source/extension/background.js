@@ -6,7 +6,7 @@ const allowed = sender => {try{return sender.frameId === 0 && sender.tab?.id != 
 function checkpointUrl(sender){const C=globalThis.ChatFlowCore,source=C?.route(sender.url),tab=C?.route(sender.tab?.url);return source&&tab&&source.project===tab.project?tab.canonical:sender.url;}
 // A browser-reported route alias is useful only for preserving an in-flight
 // transfer checkpoint. It does not authorize requests for another project.
-function runUrl(st,sender){const u=sender.tab?.url||sender.url,C=globalThis.ChatFlowCore,r=C?.route(u);return r||C?.transferRouteWait(st,u)?u:checkpointUrl(sender);}
+function runUrl(st,sender){const u=sender.tab?.url||sender.url,C=globalThis.ChatFlowCore,r=C?.route(u);return r||C?.transferRouteWait(st,u)||C?.workRouteWait(st,u)?u:checkpointUrl(sender);}
 function runScope(st,url){return (globalThis.ChatFlowCore?.transferRouteWait(st,url)||globalThis.ChatFlowCore?.workRouteWait(st,url))?st.project:contextScope(url);}
 const stateKey=id=>'chatflow:'+id, watchKey=id=>'chatflow-watch:'+id;
 const activePhases=new Set(['active','waiting','sending','handoff','rollover']);
