@@ -38,7 +38,9 @@ def wrong_chat(page,panel):
  first(page,panel);page.evaluate('window.__test.path="/g/g-p-fixture/c/other"');tick(page,3);t=state(page);assert t['state']['phase']=='paused' and len(t['sends'])==1,t
 
 def prolonged_root(page,panel):
- first(page,panel);page.evaluate('(path)=>window.__test.path=path',ROOT);tick(page,125);t=state(page);assert t['state']['phase']=='paused' and len(t['sends'])==1,t
+ first(page,panel);page.evaluate('(path)=>window.__test.path=path',ROOT);tick(page,125);t=state(page);assert t['state']['phase']=='waiting' and t['state']['pending']['confirmed'] and len(t['sends'])==1,t
+ page.evaluate('(path)=>window.__test.path=path',NEW);page.evaluate('window.__finish("First reply in new chat")');tick(page,25)
+ t=state(page);assert t['state']['phase']=='waiting' and len(t['sends'])==2 and t['sends'][-1]['text']==WORK,t
 
 def stop_during_root(page,panel):
  first(page,panel);page.evaluate('(path)=>window.__test.path=path',ROOT);tick(page,2);panel.locator('#stop').click(timeout=1500);page.evaluate('(path)=>window.__test.path=path',NEW);page.evaluate('window.__finish("First reply")');tick(page,25);t=state(page);assert t['state']['phase']=='paused' and len(t['sends'])==1,t

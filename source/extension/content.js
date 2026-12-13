@@ -57,8 +57,9 @@ const policyDefaults={refresh:true,refreshMinutes:10,transfer:true,transferMinut
 function policy(value){return {refresh:typeof value?.refresh==='boolean'?value.refresh:true,refreshMinutes:C.bounded(value?.refreshMinutes,1,120,10),transfer:typeof value?.transfer==='boolean'?value.transfer:true,transferMinutes:C.bounded(value?.transferMinutes,1,120,30)};}
 let recentCommands={work:[],resume:[]};
 let policyScope=null,policyLoading=false,policySeq=0,policyError='',policyRetryAt=0;
+const policyEdits=new Map();
 function currentPolicy(){return policy(s.recoveryPolicy);}
-function showPolicy(){const v=currentPolicy(),r=C.route(location.href),locked=running()||lockBusy||policyLoading;for(const [id,val] of [['busyRecovery',v.refresh],['stallTransfer',v.transfer]])if($(id)){$(id).checked=val;$(id).disabled=locked||(id==='stallTransfer'&&!!r?.standalone);}for(const [id,val,on] of [['refreshMinutes',v.refreshMinutes,v.refresh],['transferMinutes',v.transferMinutes,v.transfer]])if($(id)){$(id).value=String(val);$(id).disabled=locked||!on||(id==='transferMinutes'&&!!r?.standalone);}if($('recoveryStatus'))$('recoveryStatus').textContent=policyLoading?'Загрузка настроек…':policyError||'Настройки сохранены для этого чата. Менять после остановки.';}
+function showPolicy(){const v=currentPolicy(),r=C.route(location.href),locked=running()||lockBusy||policyLoading||!!s.technicalHold;for(const [id,val] of [['busyRecovery',v.refresh],['stallTransfer',v.transfer]])if($(id)){$(id).checked=val;$(id).disabled=locked||(id==='stallTransfer'&&!!r?.standalone);}for(const [id,val,on] of [['refreshMinutes',v.refreshMinutes,v.refresh],['transferMinutes',v.transferMinutes,v.transfer]])if($(id)){$(id).value=String(val);$(id).disabled=locked||!on||(id==='transferMinutes'&&!!r?.standalone);}if($('recoveryStatus'))$('recoveryStatus').textContent=policyLoading?'Загрузка настроек…':policyError||'Настройки сохранены для этого чата. Менять после остановки.';}
 function preferences(r){const p=s.prompts?.project===r.project?s.prompts:null;return {turns:C.bounded(s.turns,1,200,C.defaults.turns),work:p?.work||'',resume:p?.resume||'',...(typeof s.countTransfer==='boolean'?{countTransfer:s.countTransfer}:{})};}
 async function savePreferences(r,explicit=false){if(!r?.chat)return false;const result=await runtimeMessage({type:'recovery-save',route:r.canonical,value:currentPolicy(),preferences:preferences(r),explicit});return result?.ok===true;}
 // Freeze the source settings before navigation. A pause is not permission to
@@ -67,11 +68,18 @@ function transferredPreferences(r){const f=s.preferenceTransfer;return f?.target
 function applyPreferenceBundle(r,f){s.recoveryPolicy=policy(f.value);s.turns=C.bounded(f.preferences?.turns,1,200,C.defaults.turns);s.prompts={project:r.project,work:C.command(f.preferences?.work,''),resume:C.command(f.preferences?.resume,'')};if(typeof f.preferences?.countTransfer==='boolean')s.countTransfer=f.preferences.countTransfer;else delete s.countTransfer;}
 // Only same-tab source settings may initialize a new, unconfigured chat.
 // A known target always wins; never inherit a project-wide last-writer profile.
-function manualSource(r){const from=C.route(s.preferencesScope);return r&&!r.standalone&&from?.chat&&from.project===r.project&&from.canonical!==r.canonical&&s.recoveryScope===from.canonical?from:null;}
+function manualSource(r){const from=C.route(s.preferencesScope);return r&&!r.standalone&&!policyEdits.has(from?.canonical)&&from?.chat&&from.project===r.project&&from.canonical!==r.canonical&&s.recoveryScope===from.canonical?from:null;}
 function rememberManualRoot(r){const from=manualSource(r);if(!r?.chat&&from&&!running()){if(s.manualPreferences?.from!==from.canonical){s.manualPreferences={from:from.canonical,project:from.project,value:currentPolicy(),preferences:preferences(from)};persist();}}else if(s.manualPreferences&&r?.project!==s.manualPreferences.project){delete s.manualPreferences;persist();}}
 function manualInheritance(r,result){if(result.preferences||result.value||!r?.chat)return null;const from=manualSource(r);if(!from)return null;const x=snap();if(x.assist||x.users>1)return null;const saved=s.manualPreferences;return saved?.from===from.canonical&&saved.project===r.project?saved:{from:from.canonical,project:r.project,value:currentPolicy(),preferences:preferences(from)};}
 async function loadPolicy(){
- const r=C.route(location.href);rememberManualRoot(r);if(!r?.chat||policyLoading||policyScope===r.canonical||Date.now()<policyRetryAt)return;
+ const r=C.route(location.href);rememberManualRoot(r);if(!r?.chat||policyLoading||Date.now()<policyRetryAt)return;
+ const edit=policyEdits.get(r.canonical);
+ if(edit){
+  applyPreferenceBundle(r,edit);policyScope=r.canonical;s.preferencesScope=r.canonical;s.recoveryScope=r.canonical;
+  $('roll').value=String(s.turns);syncPromptFields(true);
+  await saveEditedPreferences(r);return;
+ }
+ if(policyScope===r.canonical)return;
  const seq=++policySeq;recentCommands={work:[],resume:[]};policyLoading=true;policyError='';
  showPolicy();render();
  try{
@@ -97,8 +105,32 @@ async function loadPolicy(){
    if(seq===policySeq&&C.route(location.href)?.canonical===r.canonical){policyScope=null;policyRetryAt=Date.now()+5000;policyError='Хранилище настроек временно недоступно. Повторим автоматически.';}
  }finally{if(seq===policySeq){policyLoading=false;showPolicy();render();}}
 }
-async function changePolicy(e){if(e?.isTrusted!==true||running()||lockBusy||policyLoading)return;const r=C.route(location.href);if(!r?.chat||policyScope!==r.canonical)return;if(s.technicalHold){delete s.technicalHold;s.armed=false;}const next=policy({refresh:$('busyRecovery').checked,refreshMinutes:$('refreshMinutes').value,transfer:$('stallTransfer').checked,transferMinutes:$('transferMinutes').value});policyLoading=true;policyError='';const prev=currentPolicy();if(transferredPreferences(r))delete s.preferenceTransfer;s.recoveryPolicy=next;showPolicy();try{if(!await savePreferences(r,true))throw Error('storage');if(C.route(location.href)?.canonical!==r.canonical)return;s.recoveryScope=r.canonical;s.recoverBusy=next.refresh;s.stallTransfer=next.transfer&&!r.standalone;await persist();}catch{s.recoveryPolicy=prev;policyError='Не удалось сохранить настройки. Повтори попытку.';}finally{policyLoading=false;showPolicy();render();}}
-async function saveEditedPreferences(r){if(s.technicalHold){delete s.technicalHold;s.armed=false;}if(transferredPreferences(r))delete s.preferenceTransfer;policyLoading=true;policyError='';render();try{if(!await savePreferences(r,true))throw Error('storage');s.preferencesScope=r.canonical;await persist();return true;}catch{policyError='Настройки изменены в этой вкладке, но не записаны. Повтори сохранение перед обновлением.';return false;}finally{policyLoading=false;showPolicy();render();}}
+async function changePolicy(e){
+ if(e?.isTrusted!==true||running()||lockBusy||policyLoading||s.technicalHold)return;
+ const r=C.route(location.href);if(!r?.chat||policyScope!==r.canonical)return;
+ s.recoveryPolicy=policy({refresh:$('busyRecovery').checked,refreshMinutes:$('refreshMinutes').value,transfer:$('stallTransfer').checked,transferMinutes:$('transferMinutes').value});
+ showPolicy();
+ await saveEditedPreferences(r);
+}
+async function saveEditedPreferences(r){
+ if(transferredPreferences(r))delete s.preferenceTransfer;
+ const value=currentPolicy();
+ policyEdits.set(r.canonical,{value,preferences:preferences(r)});
+ policyLoading=true;policyError='';showPolicy();render();
+ try{
+  if(!await savePreferences(r,true))throw Error('storage');
+  policyEdits.delete(r.canonical);policyRetryAt=0;
+  if(C.route(location.href)?.canonical!==r.canonical)return false;
+  s.preferencesScope=r.canonical;s.recoveryScope=r.canonical;
+  s.recoverBusy=value.refresh;s.stallTransfer=value.transfer&&!r.standalone;
+  await persist();
+  return true;
+ }catch{
+  policyRetryAt=Date.now()+5000;
+  policyError='Настройки пока не записаны. Повторим после восстановления связи.';
+  return false;
+ }finally{policyLoading=false;showPolicy();render();}
+}
 function stallLabel(){const v=currentPolicy(),r=C.route(location.href),options=[];if(v.refresh)options.push('обновление '+v.refreshMinutes+' мин');if(v.transfer&&!r?.standalone)options.push('новый чат '+v.transferMinutes+' мин');return options.length?options.join(' · '):'автовосстановление выключено';}
 function paintStall(){const last=s.lastTransfer,r=C.route(location.href),el=$('lastTransfer');if(el){el.hidden=!last||last.project!==r?.project||!(last.target===r.canonical||last.from===r.canonical||running()&&s.phase==='rollover');if(!el.hidden)el.textContent='Последний перенос: '+last.reason;}if($('recoverySummary'))$('recoverySummary').textContent='При зависании: '+stallLabel()+'.';if($('stallInfo')){const a=$('stallInfo');a.hidden=!stallWatch||!running();if(!a.hidden)a.textContent='Без изменений: '+Math.max(0,Math.floor((Date.now()-stallWatch.since)/MINUTE))+' мин · '+stallLabel();}}
 function clearStall(){stallWatch=null;if(s.stallClock){delete s.stallClock;persist();}}
@@ -127,10 +159,10 @@ function rememberCommand(key,value){if(!C.command(value,''))return;const old=Arr
 function refreshPresets(){for(const key of ['work','resume']){const el=$(key+'Preset');if(!el)continue;const options=[['Выбрать команду…',''],...presets[key],...(Array.isArray(recentCommands[key])?recentCommands[key]:[]).filter(v=>C.command(v,'')&&!presets[key].some(p=>p[1]===v)).map(v=>['Недавняя: '+v.slice(0,75),v])];el.replaceChildren();for(const [label,value] of options){const op=document.createElement('option');op.textContent=label;op.value=value;el.append(op);}el.value='';}}
 let promptUIProject;
 function syncPromptFields(force=false){const r=C.route(location.href),hold=running()&&(C.transferRouteWait(s,location.href)||C.workRouteWait(s,location.href)),scope=hold||(!r?.chat&&manualSource(r))?s.preferencesScope:r?.canonical,project=hold?s.project:r?.project;if(!force&&promptUIProject===scope)return;promptUIProject=scope;const p=s.prompts?.project===project&&s.preferencesScope===scope?s.prompts:null;if($('workPrompt'))$('workPrompt').value=p?.work||'';if($('resumePrompt'))$('resumePrompt').value=p?.resume||'';refreshPresets();}
-async function changePrompt(field,key,e){if(e?.isTrusted!==true||running()||lockBusy||inflight||policyLoading)return;const r=C.route(location.href),project=r?.project;if(!r?.chat||policyScope!==r.canonical)return;const value=$(field).value.trim();if(value.length>500||/[\r\n\u0000-\u001f]/.test(value)){syncPromptFields(true);s.reason='Команда должна быть одной строкой до 500 символов.';render();return;}const previous=s.prompts?.project===project?s.prompts:{project};s.prompts={...previous,[key]:value};rememberCommand(key,value);refreshPresets();persist();await saveEditedPreferences(r);}
+async function changePrompt(field,key,e){if(e?.isTrusted!==true||running()||lockBusy||inflight||policyLoading||s.technicalHold)return;const r=C.route(location.href),project=r?.project;if(!r?.chat||policyScope!==r.canonical)return;const value=$(field).value.trim();if(value.length>500||/[\r\n\u0000-\u001f]/.test(value)){syncPromptFields(true);s.reason='Команда должна быть одной строкой до 500 символов.';render();return;}const previous=s.prompts?.project===project?s.prompts:{project};s.prompts={...previous,[key]:value};rememberCommand(key,value);refreshPresets();await saveEditedPreferences(r);}
 
 function persist(){if(contextLost)return Promise.resolve(false);const snapshot=JSON.parse(JSON.stringify(s)),activationRev=availability.rev;saveQueue=saveQueue.then(async()=>{if(saveFailed||contextLost)return false;try{for(let i=0;i<3;i++){if(contextLost)return false;try{const reply=await runtimeMessage({type:'state-put',state:snapshot,availabilityRev:activationRev});if(reply?.ok===true)return true;if(reply?.revoked){if(running())halt(reply.error||'Карточка отозвана.');return false;}}catch{}if(i<2)await new Promise(r=>setTimeout(r,200*(i+1)));}throw Error('storage');}catch{saveFailed=true;s.phase='paused';s.reason='Не удалось сохранить состояние. Автоматизация остановлена.';diagnostic('storage-stop');release();render();return false;}});return saveQueue;}
-function render(){ if(contextLost)return; if($('scopeHint'))$('scopeHint').textContent=(running()?s.contextRun?.enabled:contextCfg.enabled)?'Перенос с карточкой задания':C.route(location.href)?.standalone?'Обычный чат · без автоматического переноса':'Перенос без карточки';$('state').setAttribute?.('data-phase',s.phase);$('state').textContent=(phases[s.phase]||s.phase)+(s.routeHold?' · проверка адреса':s.technicalHold?' · автовосстановление':s.armed&&!running()?' · цикл на паузе':'')+' · команд '+(s.total||0)+' · переносов '+(s.rolls||0);$('reason').textContent=s.reason||'';if($('safetyHelp'))$('safetyHelp').hidden=s.safetyBlocked!==C.route(location.href)?.canonical&&s.terminalStop?.status!=='SAFETY';$('log').textContent=(s.log||[]).slice(-12).join('\n');$('log').scrollTop=$('log').scrollHeight;const currentRoute=C.route(location.href);const routeBlocked=!!currentRoute?.chat&&((!!s.safetyBlocked&&C.route(s.safetyBlocked)?.chat===currentRoute.chat)||s.independentRun?.route===currentRoute.canonical);$('start').disabled=startBusy||lockBusy||policyLoading||routeBlocked||(running()&&!s.routeHold);$('start').title=routeBlocked?'Повтор этой задачи запрещён':s.routeHold?'Вернуться к подтверждённому адресу исходного чата':saveFailed?'Повторить сохранение и запуск':'';const recovery=!!s.uncertain&&s.uncertain.route===location.pathname&&!running();if($('manualRecovery'))$('manualRecovery').hidden=!recovery;if($('confirmManual'))$('confirmManual').disabled=!recovery||lockBusy||policyLoading||inflight;$('start').textContent=startBusy?'Проверяем запуск…':s.routeHold?'Вернуться к рабочему чату':running()?'Цикл включён':s.armed?'Возобновить цикл':'Запустить цикл';$('stop').disabled=!s.armed&&!running()&&!lockBusy&&!startBusy;$('new').disabled=!!s.routeHold||!!s.independentRun||!!C.route(location.href)?.standalone||!['active','waiting'].includes(s.phase);$('reset').disabled=running()||s.safetyBlocked===C.route(location.href)?.canonical||s.independentRun?.route===C.route(location.href)?.canonical&&!s.independentRun.completed;$('roll').disabled=!!C.route(location.href)?.standalone||running()||lockBusy||policyLoading||s.countTransfer===false;if($('countTransfer')){$('countTransfer').checked=s.countTransfer!==false;$('countTransfer').disabled=!!C.route(location.href)?.standalone||running()||lockBusy||policyLoading;}$('count').textContent=(historyScan||historyRestoring||historyFailed||s.historyIncomplete?'≥ ':'')+String(historyManualDraft?.count??s.round??0)+(C.route(location.href)?.standalone?'':' / '+String(C.bounded($('roll').value,1,200,C.defaults.turns)));if($('progressTrack')&&$('progressFill')){const r=C.route(location.href);$('progressTrack').hidden=!r?.chat||!!r.standalone;$('progressFill').style.width=Math.max(0,Math.min(100,(s.round||0)/C.bounded($('roll').value,1,200,C.defaults.turns)*100))+'%';}if($('historyInfo'))$('historyInfo').textContent=historyInfo;paintStall();for(const k of ['busyRecovery','refreshMinutes','stallTransfer','transferMinutes']){const el=$(k);if(el)el.disabled=running()||lockBusy||policyLoading||(k==='refreshMinutes'&&!$('busyRecovery').checked)||(['stallTransfer','transferMinutes'].includes(k)&&!!C.route(location.href)?.standalone)||(k==='transferMinutes'&&!$('stallTransfer').checked);}if($('historyBrief'))$('historyBrief').textContent=historyScan||historyRestoring||historyManualKey?('Загружаем историю · найдено '+(historyManualDraft?.count??s.round??0)+' ответов.'):historyFailed?'История не проверена · пересчёт по кнопке.':historyChecked?(historyScrolled?(s.historyIncomplete?'История проверена частично · число не меньше указанного.':'Учтена доступная история; полное число не гарантировано.'):'Учтены только видимые ответы · полное число неизвестно.'):running()?'Учтены видимые и сохранённые ответы · без автопрокрутки. Полное число не гарантировано.':'Учтены видимые и сохранённые ответы · без автопрокрутки. Полное число не гарантировано.';if($('historyBrief')&&running()&&C.route(location.href)?.chat&&!C.route(location.href)?.standalone)$('historyBrief').textContent+=' Для автопереноса подтверждено: '+verifiedRollCount(C.route(location.href),null)+' / '+C.bounded(s.turns,1,200,C.defaults.turns)+'.';if($('independentSave')){$('independentSave').disabled=running()||s.safetyBlocked===C.route(location.href)?.canonical||!!independentView?.active||!!s.independentRun;$('independentTasks').disabled=$('independentSave').disabled;}if($('recount'))$('recount').textContent=historyManualKey?'Отменить пересчёт':'Пересчитать историю';syncPromptFields();for(const key of ['workPrompt','resumePrompt','workPreset','resumePreset','recount'])if($(key))$(key).disabled=running()||lockBusy||policyLoading;contextMessage();}
+function render(){ if(contextLost)return; if($('scopeHint'))$('scopeHint').textContent=(running()?s.contextRun?.enabled:contextCfg.enabled)?'Перенос с карточкой задания':C.route(location.href)?.standalone?'Обычный чат · без автоматического переноса':'Перенос без карточки';$('state').setAttribute?.('data-phase',s.phase);$('state').textContent=(phases[s.phase]||s.phase)+(s.routeHold?' · проверка адреса':s.technicalHold?' · автовосстановление':s.armed&&!running()?' · цикл на паузе':'')+' · команд '+(s.total||0)+' · переносов '+(s.rolls||0);$('reason').textContent=s.reason||'';if($('safetyHelp'))$('safetyHelp').hidden=s.safetyBlocked!==C.route(location.href)?.canonical&&s.terminalStop?.status!=='SAFETY';$('log').textContent=(s.log||[]).slice(-12).join('\n');$('log').scrollTop=$('log').scrollHeight;const currentRoute=C.route(location.href);const routeBlocked=!!currentRoute?.chat&&((!!s.safetyBlocked&&C.route(s.safetyBlocked)?.chat===currentRoute.chat)||s.independentRun?.route===currentRoute.canonical);$('start').disabled=false;$('start').title=routeBlocked?'Нажми, чтобы увидеть причину запрета повтора':s.routeHold?'Вернуться к подтверждённому адресу исходного чата':saveFailed?'Повторить сохранение и запуск':'';const recovery=!!s.uncertain&&s.uncertain.route===location.pathname&&!running();if($('manualRecovery'))$('manualRecovery').hidden=!recovery;if($('confirmManual'))$('confirmManual').disabled=!recovery||lockBusy||policyLoading||inflight;$('start').textContent=startBusy?'Проверяем запуск…':s.routeHold?'Вернуться к рабочему чату':running()?'Цикл включён':s.armed?'Возобновить цикл':'Запустить цикл';$('stop').disabled=!s.armed&&!running()&&!lockBusy&&!startBusy;$('new').disabled=!!s.routeHold||!!s.independentRun||!!C.route(location.href)?.standalone||!['active','waiting'].includes(s.phase);$('reset').disabled=running()||s.safetyBlocked===C.route(location.href)?.canonical||s.independentRun?.route===C.route(location.href)?.canonical&&!s.independentRun.completed;$('roll').disabled=!!C.route(location.href)?.standalone||running()||lockBusy||policyLoading||!!s.technicalHold||s.countTransfer===false;if($('countTransfer')){$('countTransfer').checked=s.countTransfer!==false;$('countTransfer').disabled=!!C.route(location.href)?.standalone||running()||lockBusy||policyLoading||!!s.technicalHold;}$('count').textContent=(historyScan||historyRestoring||historyFailed||s.historyIncomplete?'≥ ':'')+String(historyManualDraft?.count??s.round??0)+(C.route(location.href)?.standalone?'':' / '+String(C.bounded($('roll').value,1,200,C.defaults.turns)));if($('progressTrack')&&$('progressFill')){const r=C.route(location.href);$('progressTrack').hidden=!r?.chat||!!r.standalone;$('progressFill').style.width=Math.max(0,Math.min(100,(s.round||0)/C.bounded($('roll').value,1,200,C.defaults.turns)*100))+'%';}if($('historyInfo'))$('historyInfo').textContent=historyInfo;paintStall();for(const k of ['busyRecovery','refreshMinutes','stallTransfer','transferMinutes']){const el=$(k);if(el)el.disabled=running()||lockBusy||policyLoading||!!s.technicalHold||(k==='refreshMinutes'&&!$('busyRecovery').checked)||(['stallTransfer','transferMinutes'].includes(k)&&!!C.route(location.href)?.standalone)||(k==='transferMinutes'&&!$('stallTransfer').checked);}if($('historyBrief'))$('historyBrief').textContent=historyScan||historyRestoring||historyManualKey?('Загружаем историю · найдено '+(historyManualDraft?.count??s.round??0)+' ответов.'):historyFailed?'История не проверена · пересчёт по кнопке.':historyChecked?(historyScrolled?(s.historyIncomplete?'История проверена частично · число не меньше указанного.':'Учтена доступная история; полное число не гарантировано.'):'Учтены только видимые ответы · полное число неизвестно.'):running()?'Учтены видимые и сохранённые ответы · без автопрокрутки. Полное число не гарантировано.':'Учтены видимые и сохранённые ответы · без автопрокрутки. Полное число не гарантировано.';if($('historyBrief')&&running()&&C.route(location.href)?.chat&&!C.route(location.href)?.standalone)$('historyBrief').textContent+=' Для автопереноса подтверждено: '+verifiedRollCount(C.route(location.href),null)+' / '+C.bounded($('roll').value,1,200,C.defaults.turns)+'.';if($('independentSave')){$('independentSave').disabled=running()||s.safetyBlocked===C.route(location.href)?.canonical||!!independentView?.active||!!s.independentRun;$('independentTasks').disabled=$('independentSave').disabled;}if($('recount'))$('recount').textContent=historyManualKey?'Отменить пересчёт':'Пересчитать историю';syncPromptFields();for(const key of ['workPrompt','resumePrompt','workPreset','resumePreset','recount'])if($(key))$(key).disabled=running()||lockBusy||policyLoading||(key!=='recount'&&!!s.technicalHold);contextMessage();}
 // Diagnostics contain metadata only, never prompts, replies, credentials or URLs.
 function stopDetail(reason){
   const t=String(reason||'');
@@ -175,7 +207,7 @@ function diagnostic(code,x=null,detail=''){
   if(contextLost)return;
   const r=C.route(location.href),p=s.pending;
   const shape=location.pathname.split('/').filter(Boolean).slice(0,8).map(v=>/^(g|c|project|chat|share|work|codex|apps|new)$/.test(v)?v:/^g-p-[a-zA-Z0-9-]+$/.test(v)?'project-id':'id').join('/');
-  const data={code,detail,shape,phase:s.phase,armed:!!s.armed,route:r?(r.standalone?'standalone':r.chat?'project-chat':'project-root'):'unknown',project:r?C.fingerprint(r.project):'',chat:r?.chat?C.fingerprint(r.chat):'',expectedProject:s.project?C.fingerprint(s.project):'',expectedChat:s.chat?C.fingerprint(s.chat):'',observedChat:p?.observedChat?C.fingerprint(p.observedChat):'',originChat:p?.originChat?C.fingerprint(p.originChat):'',pending:p?.kind||'',clicked:!!p?.clicked,confirmed:!!p?.confirmed,terminal:s.terminalStop?.status||'',total:s.total||0,rolls:s.rolls||0,round:s.round||0,reportQueued:!!autoReport,reportReserved:!!s.safeReportRequest,online:navigator.onLine!==false};
+  const data={code,detail,shape,phase:s.phase,armed:!!s.armed,route:r?(r.standalone?'standalone':r.chat?'project-chat':'project-root'):'unknown',project:r?C.fingerprint(r.project):'',chat:r?.chat?C.fingerprint(r.chat):'',expectedProject:s.project?C.fingerprint(s.project):'',expectedChat:s.chat?C.fingerprint(s.chat):'',observedChat:p?.observedChat?C.fingerprint(p.observedChat):'',originChat:p?.originChat?C.fingerprint(p.originChat):'',pending:p?.kind||'',clicked:!!p?.clicked,clickInvoked:!!p?.clickInvoked,confirmed:!!p?.confirmed,terminal:s.terminalStop?.status||'',total:s.total||0,rolls:s.rolls||0,round:s.round||0,reportQueued:!!autoReport,reportReserved:!!s.safeReportRequest,online:navigator.onLine!==false};
   Object.assign(data,{rollVerified:r?.chat?verifiedRollCount(r,x):0,countTransfer:s.countTransfer!==false,threshold:C.bounded(s.turns,1,200,C.defaults.turns),transferMinutes:currentPolicy().transferMinutes,transferEnabled:currentPolicy().transfer,stallMs:Math.max(0,Math.floor(stallWatch?Date.now()-stallWatch.since:0)),sinceSendMs:Math.max(0,Math.floor(Number.isFinite(p?.sentAt)?Date.now()-p.sentAt:0))});
   if(x)Object.assign(data,{contextNotice:x.contextNotice,contextTextSeen:x.contextTextSeen,contextActionSeen:x.contextActionSeen,contextPairSeen:x.contextPairSeen,contextNativeSeen:x.contextNativeSeen,contextInTurn:x.contextInTurn,contextRejected:x.contextRejected,editorCount:editorCandidates().length,pluginSelected:hasSelectedPlugin(composer()),users:x.users,answers:x.assist,busy:!!x.stop,editor:!!x.composer,after:!!x.after,finalFeedback:!!x.finalFeedback,requestIdPresent:!!x.userId,replyIdPresent:!!x.answerId,expectedUsers:p?.confirmedUsers??0,requestTextMatches:!!p&&C.normalize(x.user)===C.normalize(p.text)});
   if(p){const prefs=s.prompts?.project===s.project?s.prompts:null;data.commandSource=s.contextRun?.enabled?'managed':(p.kind==='resume'?prefs?.resume:prefs?.work)?'custom':'default';}
@@ -184,8 +216,8 @@ function diagnostic(code,x=null,detail=''){
 }
 function event(msg){s.log=(s.log||[]).concat(new Date().toLocaleTimeString()+' '+msg).slice(-50);persist();render();}
 function release(){if(leaseRelease){leaseRelease();leaseRelease=null;}}
-function halt(reason,done=false,manual=false,technical=null){if(contextLost)return;diagnostic(manual?'manual-stop':done?'done':/Адрес|Маршрут|адрес|маршрут/.test(reason)?'route-stop':/безопасности/.test(reason)?'safety-stop':/сохранить состояние/.test(reason)?'storage-stop':'other-stop',null,stopDetail(reason));cancelHistory();emptyStartPermit=null;emptySince=null;dialogSince=null;completionWait=null;deliveryWait=null;if(manual){autoReport=null;delete s.safeReportQueue;s.armed=false;delete s.terminalStop;delete s.terminalOverride;}epoch++;if(technical&&!manual&&!done)s.technicalHold=technical;else delete s.technicalHold;stallWatch=null;delete s.stallClock;delete s.stallFrom;approvedDraft=null;delete s.retryDraft;delete s.retryAt;if(s.pending?.clicked&&!s.pending.confirmed)s.uncertain={route:s.pending.route,users:s.pending.users,assist:s.pending.assist,text:s.pending.text,userId:s.pending.userId||'',answerId:s.pending.answerId||''};s.phase=done?'done':'paused';s.reason=reason;const stoppedRoute=C.route(location.href);if(stoppedRoute?.project===s.project)s.attentionRoute=stoppedRoute.canonical;delete s.rollOrigin;delete s.payload;delete s.pending;delete s.network;delete s.transportRecovery;delete s.resumeRouteSince;delete s.transferRouteWait;delete s.routeHold;diagnostic('phase');release();event(reason);}
-function lease(project){return new Promise(resolve=>{if(!navigator.locks){resolve(false);return;}navigator.locks.request('chatflow:'+(C.stableProjectId(project)||project),{ifAvailable:true},async lock=>{if(!lock){resolve(false);return;}await new Promise(r=>{leaseRelease=r;resolve(true);});}).catch(()=>resolve(false));});}
+function halt(reason,done=false,manual=false,technical=null){if(contextLost)return;diagnostic(manual?'manual-stop':done?'done':/Адрес|Маршрут|адрес|маршрут/.test(reason)?'route-stop':/безопасности/.test(reason)?'safety-stop':/сохранить состояние/.test(reason)?'storage-stop':'other-stop',null,stopDetail(reason));cancelHistory();emptyStartPermit=null;emptySince=null;dialogSince=null;completionWait=null;deliveryWait=null;delete s.startRetry;if(manual){autoReport=null;delete s.safeReportQueue;s.armed=false;delete s.terminalStop;delete s.terminalOverride;}epoch++;if(technical&&!manual&&!done)s.technicalHold=technical;else delete s.technicalHold;stallWatch=null;delete s.stallClock;delete s.stallFrom;approvedDraft=null;delete s.retryDraft;delete s.retryAt;if(s.pending?.clicked&&!s.pending.confirmed)s.uncertain={route:s.pending.route,users:s.pending.users,assist:s.pending.assist,text:s.pending.text,userId:s.pending.userId||'',answerId:s.pending.answerId||''};s.phase=done?'done':'paused';s.reason=reason;const stoppedRoute=C.route(location.href);if(stoppedRoute?.project===s.project)s.attentionRoute=stoppedRoute.canonical;delete s.rollOrigin;delete s.payload;delete s.pending;delete s.network;delete s.transportRecovery;delete s.resumeRouteSince;delete s.transferRouteWait;delete s.routeHold;diagnostic('phase');release();event(reason);}
+function lease(project,timeoutMs=5000){return new Promise(resolve=>{if(!navigator.locks){resolve(false);return;}let settled=false,acquired=false,controller,timer;const settle=value=>{if(settled)return;settled=true;if(timer!==undefined)window.clearTimeout(timer);resolve(value);};try{controller=new AbortController();timer=window.setTimeout(()=>{if(acquired)return;controller.abort();settle(false);},timeoutMs);const request=navigator.locks.request('chatflow:'+(C.stableProjectId(project)||project),{ifAvailable:true,signal:controller.signal},async lock=>{if(!lock){settle(false);return;}acquired=true;if(settled)return;await new Promise(r=>{leaseRelease=r;settle(true);});});Promise.resolve(request).catch(()=>settle(false));}catch{settle(false);}});}
 function visible(el){return !!el&&el.isConnected&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).display!=='none';}
 function first(selectors,scope=document){for(const sel of selectors){const e=[...scope.querySelectorAll(sel)].find(visible);if(e)return e;}return null;}
 function main(){return document.querySelector('main')||document;}
@@ -217,7 +249,7 @@ function sendControl(e){
   for(let i=0;parent&&i<6&&parent!==document.body&&parent!==document.documentElement;i++,parent=parent.parentElement)scopes.push(parent);
   for(const scope of new Set(scopes)){
     const candidates=[...new Set(SEND_SELECTORS.flatMap(q=>[...scope.querySelectorAll(q)]))].filter(b=>isSendControl(b,e));
-    if(candidates.length>1){const enabled=candidates.filter(b=>canSend(b,e));if(enabled.length===1)return {button:enabled[0],why:''};return {button:null,why:'несколько кнопок отправки'};}
+    if(candidates.length>1)return {button:null,why:'несколько кнопок отправки'};
     if(candidates.length===1)return {button:candidates[0],why:''};
   }
   return {button:null,why:'кнопка отправки не найдена в редакторе'};
@@ -270,19 +302,31 @@ function feedbackAnswerText(node){
   }
   return read(node).trim();
 }
-function answerText(entry){const text=entry?.idx!=null?feedbackAnswerText(entry.node):plainAnswerText(entry?.node);if(text)return text;const media=contentMedia(entry?.node);if(!media.length)return '';const mark=media.map(n=>{const src=n.getAttribute('src')||n.getAttribute('href')||'';return [n.tagName,src.length,src.slice(0,128),src.slice(-128),n.getAttribute('alt')||''];});return '[Медиа-ответ:'+C.fingerprint(JSON.stringify(mark))+']';}
+function answerText(entry){
+  const nodes=entry?.fragments||[entry?.node];
+  const text=[...new Set(nodes.map(node=>entry?.idx!=null?feedbackAnswerText(node):plainAnswerText(node)).filter(Boolean))].join('\n');
+  if(text)return text;
+  const media=nodes.flatMap(contentMedia);if(!media.length)return '';const mark=media.map(n=>{const src=n.getAttribute('src')||n.getAttribute('href')||'';return [n.tagName,src.length,src.slice(0,128),src.slice(-128),n.getAttribute('alt')||''];});return '[Медиа-ответ:'+C.fingerprint(JSON.stringify(mark))+']';
+}
 
 // Additional reply marker observed in the user's browser, not inferred from old fixtures.
 const OBSERVED_REPLY='[data-dil-response]';
 function observedReplyId(e){return e?.getAttribute('data-dil-message-id')||'';}
 function messageId(e){return e?.getAttribute('data-message-id')||e?.closest?.('[data-message-id]')?.getAttribute('data-message-id')||observedReplyId(e)||'';}
-function observedReplies(scope){
+function observedReplies(scope,users=[]){
   const byId=new Map();
+  let userIndex=-1;
   for(const node of scope.querySelectorAll(OBSERVED_REPLY)){
     if(!historyAllowed(node)||actualClosest(node.parentElement,OBSERVED_REPLY))continue;
+    while(userIndex+1<users.length&&follows(users[userIndex+1].key,node))userIndex++;
     const id=observedReplyId(node),key=id||node,prior=byId.get(key);
-    // Multiple rendered fragments of one message must not inflate the count.
-    if(!prior||(!prior.hasText&&hasContent(node)))byId.set(key,{key:node,node,id,hasText:hasContent(node)});
+    const hasText=hasContent(node);
+    if(!prior){byId.set(key,{key:node,node,id,hasText,userIndex});continue;}
+    // Same ID under a different request is ambiguous. Keep the original
+    // association and never borrow text from the other request.
+    if(prior.userIndex!==userIndex||!hasText)continue;
+    if(!prior.hasText){Object.assign(prior,{key:node,node,hasText});continue;}
+    (prior.fragments??=[prior.node]).push(node);
   }
   return [...byId.values()];
 }
@@ -332,7 +376,13 @@ function feedbackKind(b){
   return '';
 }
 function mergeRoles(a,b){
-  const out=[];for(const v of [...a,...b]){const i=out.findIndex(w=>w.key===v.key||w.key.contains?.(v.key)||v.key.contains?.(w.key)||(w.id&&v.id&&w.id===v.id));if(i<0)out.push(v);else if(!out[i].hasText&&v.hasText)out[i]=v;}
+  const sameNode=(a,b)=>a===b||a.contains?.(b)||b.contains?.(a);
+  const out=[];for(const v of [...a,...b]){
+    const i=out.findIndex(w=>sameNode(w.key,v.key)||(w.id&&v.id&&w.id===v.id));
+    if(i<0)out.push(v);
+    else if(!out[i].hasText&&v.hasText)out[i]=v;
+    else if(v.fragments&&sameNode(out[i].key,v.key))out[i]={...out[i],fragments:v.fragments};
+  }
   return out.sort((x,y)=>x.key===y.key?0:follows(x.key,y.key)?-1:1);
 }
 function feedbackReplies(us,as){
@@ -365,10 +415,12 @@ function feedbackReplies(us,as){
 function transcript(){
   const scope=main();let us=roleNodes('user',scope),as=roleNodes('assistant',scope);
   if(scope!==document){us=mergeRoles(us,roleNodes('user',document));as=mergeRoles(as,roleNodes('assistant',document));}
-  const observed=observedReplies(document),observedU=observedUsers(document);
+  const observedU=observedUsers(document);
   // One chat may contain both old and new rendering formats. Keep the union,
   // not whichever representation has the larger number of messages.
-  as=mergeRoles(as,observed);us=mergeRoles(us,observedU);
+  us=mergeRoles(us,observedU);
+  const observed=observedReplies(document,us);
+  as=mergeRoles(as,observed);
   const feedback=feedbackReplies(us,as);as=mergeRoles(as,feedback);
   return {us,as,observed,observedU,feedback};
 }
@@ -616,12 +668,25 @@ function safetyGate(alert,x,explicitStart=false){
 // Do not accept authored content or a historical card; never click the control.
 const NATIVE_LIMIT_SENTENCE=/^(?:вы достигли максимальной длины этого (?:обсуждения|разговора|диалога|чата|беседы), но можете продолжить (?:обсуждение|разговор|диалог|чат|беседу), начав новый (?:чат|разговор|диалог)[.!]?|you(?:’ve|'ve| have) reached the maximum length (?:for|of) this conversation, but you can keep talking by starting a new chat[.!]?)$/iu;
 const NATIVE_LIMIT_ACTION=/^(?:начать новый чат|начать новый разговор|start (?:a )?new chat|start (?:a )?new conversation)$/iu;
-const NATIVE_LIMIT_BLOCK='[data-message-author-role="user"],[data-turn="user"],[data-search-result-target],.markdown,pre,code,blockquote,[contenteditable="true"],aside,nav,[hidden],[aria-hidden="true"],[inert],[role="dialog"],dialog,#chatflow-host';
+const NOTICE_BLOCK='.markdown,pre,code,blockquote,form,[contenteditable="true"],aside,nav,[hidden],[aria-hidden="true"],[inert],[role="dialog"],dialog,#chatflow-host';
+const USER_NOTICE_BLOCK='[data-message-author-role="user"],[data-turn="user"],[data-search-result-target]';
+const NATIVE_LIMIT_BLOCK=USER_NOTICE_BLOCK+','+NOTICE_BLOCK;
 const NATIVE_LIMIT_BODY='[data-message-author-role="assistant"],[data-turn="assistant"],[data-message-id],[data-dil-response]';
 const NATIVE_LIMIT_MARK='[role="alert"],[data-testid="conversation-error"],[data-testid="conversation-limit"],[data-testid="context-limit"],[data-testid="error-message"],[data-testid="conversation-error-message"],[data-testid="conversation-length-error"],[data-testid="conversation-limit-error"]';
 let nativeLimitTrace={contextTextSeen:false,contextActionSeen:false,contextPairSeen:false,contextNativeSeen:false,contextInTurn:false,contextRejected:false};
-function nativeLimitText(e){return C.normalize(getText(e)).replace(/[\u200b\u200e\u200f\ufeff]/g,'').trim();}
-function nativeLimitVisible(e){return visible(e)&&!actualClosest(e,NATIVE_LIMIT_BLOCK)&&getComputedStyle(e).opacity!=='0';}
+function nativeLimitText(e){return C.normalize(e.innerText??e.textContent).replace(/[\u200b\u200e\u200f\ufeff]/g,'').trim();}
+function noticeVisible(e,excluded){
+  if(!visible(e)||actualClosest(e,excluded))return false;
+  for(let n=e;n;n=n.parentElement){
+    const style=getComputedStyle(n);
+    if(style.opacity==='0'||style.contentVisibility==='hidden')return false;
+  }
+  return true;
+}
+function nativeLimitVisible(e){return noticeVisible(e,NATIVE_LIMIT_BLOCK);}
+function lastNoticeUser(){
+  return [...document.querySelectorAll(USER_NOTICE_BLOCK)].filter(e=>historyAllowed(e)&&!actualClosest(e,'[data-message-author-role="assistant"],'+NOTICE_BLOCK)).at(-1);
+}
 function nativeLimitRed(e){const c=getComputedStyle(e).color.match(/\d+(?:\.\d+)?/g)?.slice(0,3).map(Number);return !!c&&c.length===3&&c[0]>=100&&c[0]-c[1]>=35&&c[0]-c[2]>=25;}
 function nativeLimitErrorMark(text,card){
   // Recognize an explicit UI marker or error-colored text in an error-styled card.
@@ -636,15 +701,12 @@ function nativeLimitErrorMark(text,card){
     if(n===card)break;
   }return false;
 }
-function nativeLimitCard(){
+function nativeLimitCard(last){
   const trace={contextTextSeen:false,contextActionSeen:false,contextPairSeen:false,contextNativeSeen:false,contextInTurn:false,contextRejected:false};nativeLimitTrace=trace;
   // Cheap prefilter, no text is exported in diagnostics.
   const body=String(document.body?.textContent||'');if(!/(?:максимальн\s*ой\s+длин|maximum\s+length)/iu.test(body.replace(/[\u200b\u200e\u200f\ufeff]/g,'')))return '';
-  const users=[...document.querySelectorAll('[data-message-author-role="user"],[data-turn="user"],[data-search-result-target]')].filter(e=>historyAllowed(e)&&!actualClosest(e,'[data-message-author-role="assistant"],.markdown,pre,code,blockquote,#chatflow-host'));
-  const last=users.at(-1);
-  const scope=main();
   const controls=[...document.querySelectorAll('button,a,[role="button"],[tabindex],[data-testid*="new-chat"],[data-testid*="new-conversation"]')].filter(b=>[getText(b),b.getAttribute('aria-label'),b.getAttribute('title')].some(v=>NATIVE_LIMIT_ACTION.test(C.normalize(v))));
-  trace.contextActionSeen=controls.some(b=>visible(b));
+  trace.contextActionSeen=controls.some(nativeLimitVisible);
   // Start at text, rather than assuming a particular action tag, ancestry depth,
   // child order, or wrapper identity. Choose the smallest matching text node.
   const candidates=[...document.querySelectorAll('div,span,p,[role="status"],[role="alert"]')].filter(e=>{const t=e.textContent||'';return t.length<=650&&NATIVE_LIMIT_SENTENCE.test(C.normalize(t).replace(/[\u200b\u200e\u200f\ufeff]/g,'').trim());});
@@ -678,41 +740,29 @@ function nativeLimitCard(){
   }return '';
 }
 function uiAlerts(){
-  const alerts=[...document.querySelectorAll('[role="alert"],[data-sonner-toast],[data-testid="error-message"],[data-testid="conversation-error"],[data-testid="conversation-limit"],[data-testid="context-limit"]')].filter(e=>visible(e)&&!actualClosest(e,MESSAGE_REGION+', aside, nav, [role="dialog"], dialog, #chatflow-host')).map(getText);
-  // The actual context-length card can be a plain div with a native action.
-  // Require the exact system phrase AND nearby visible new-chat control outside messages.
-  // A quoted banner in a response, hidden banner, or sidebar action is not evidence.
-  const exact=/^(?:вы достигли максимальной длины этого (?:обсуждения|разговора|диалога|чата|беседы)|you(?:’ve|'ve| have) reached the maximum length (?:for|of) this conversation)(?:[,.:!\s]|$)/iu;
-  const exclude=MESSAGE_REGION+', aside, nav, [hidden], [aria-hidden="true"], [inert], [role="dialog"], dialog';
-  for(const b of document.querySelectorAll('button,a,[role="button"]')){
-    if(!visible(b)||actualClosest(b,exclude)||! /^(?:начать новый чат|начать новый разговор|start (?:a )?new chat|start (?:a )?new conversation)$/iu.test(C.normalize(b.getAttribute('aria-label')||getText(b))))continue;
-    for(let n=b.parentElement,i=0;n&&i<5&&n!==document.body&&n!==document.documentElement;n=n.parentElement,i++){
-      if(!visible(n)||actualClosest(n,exclude)||n.querySelector(MESSAGE_REGION)||n.querySelector('form,#prompt-textarea'))break;
-      const text=C.normalize(getText(n));if(text.length>500)break;
-      if(exact.test(text)){alerts.push(text);break;}
+  const last=lastNoticeUser();
+  const excluded=MESSAGE_REGION+','+NOTICE_BLOCK+', [data-message-id]';
+  const selector='[role="alert"],[data-sonner-toast],'+NATIVE_LIMIT_MARK;
+  const alerts=[];
+  for(const e of document.querySelectorAll(selector)){
+    if(!noticeVisible(e,excluded)||e.querySelector?.(excluded))continue;
+    const text=(e.innerText??e.textContent??'').trim();
+    if(C.contextNotice(text)){
+      // Full native cards must pass the same pair/ambiguity checks even when
+      // marked role=alert. Short direct errors may have no action at all.
+      const stale=last&&(e.contains(last)||!follows(last,e));
+      const card=e.querySelector?.('button,a,[role="button"],[tabindex],[data-testid*="new-chat"]')||
+        text.split(/\n/).some(line=>NATIVE_LIMIT_SENTENCE.test(C.normalize(line)));
+      if(stale||card){
+        // A withheld context flag must not suppress a simultaneous hard stop.
+        if(C.limit(text))alerts.push('Usage limit reached');
+        if(C.safetyNotice(text))alerts.push('This content cannot be shown for safety reasons');
+        continue;
+      }
     }
+    alerts.push(text);
   }
-  // The native exhaustion card can put the action before its text, wrap
-  // the text in several spans, or be nested in a non-message system turn.
-  // Match the complete known native sentence and a visible native action
-  // in the same small card. Do not interpret text in authored message bodies.
-  const cardExclude='[data-message-author-role], [data-turn="user"], [data-dil-response], [data-search-result-target], [data-message-id], [contenteditable="true"], .markdown, pre, code, blockquote, aside, nav, [hidden], [aria-hidden="true"], [inert], [role="dialog"], dialog, #chatflow-host';
-  const full=/^(?:вы достигли максимальной длины этого (?:обсуждения|разговора|диалога|чата|беседы), но можете продолжить (?:обсуждение|разговор|диалог|чат|беседу), начав новый (?:чат|разговор|диалог)[.!]?|you(?:’ve|'ve| have) reached the maximum length (?:for|of) this conversation, but you can keep talking by starting a new chat[.!]?)$/iu;
-  const action=/^(?:начать новый чат|начать новый разговор|start (?:a )?new chat|start (?:a )?new conversation)$/iu;
-  for(const b of document.querySelectorAll('button,a,[role="button"]')){
-    if(!visible(b)||actualClosest(b,cardExclude)||![getText(b),b.getAttribute('aria-label'),b.getAttribute('title')].some(v=>action.test(C.normalize(v))))continue;
-    for(let n=b.parentElement,i=0;n&&i<12&&n!==document.body&&n!==document.documentElement;n=n.parentElement,i++){
-      if(!visible(n)||actualClosest(n,cardExclude)||n.querySelector(cardExclude+', form,#prompt-textarea')||n.querySelector('button[data-testid*="response-turn-action"],button[data-testid="copy-turn-action-button"]'))break;
-      if(C.normalize(getText(n)).length>600)break;
-      // An assistant turn wrapper alone is not proof of system origin.
-      // Only accept its explicitly marked native error subcard.
-      if(actualClosest(n,'[data-turn="assistant"]')&&!actualClosest(n,'[role="alert"],[data-testid="conversation-error"],[data-testid="conversation-limit"],[data-testid="context-limit"],[data-testid="error-message"]'))continue;
-      const candidates=[n,...n.querySelectorAll('div,span,p,[role="status"]')];
-      const text=candidates.filter(v=>!v.contains(b)&&visible(v)&&!actualClosest(v,cardExclude)).map(v=>C.normalize(getText(v))).find(v=>full.test(v));
-      if(text){alerts.push(text);break;}
-    }
-  }
-  const native=nativeLimitCard();if(native)alerts.push(native);
+  const native=nativeLimitCard(last);if(native)alerts.push(native);
   return alerts.join('\n');
 }
 function networkSignal(alert=uiAlerts()){
@@ -725,7 +775,7 @@ function networkSignal(alert=uiAlerts()){
   const exact=/^(?:соединение прервано[.!]?\s*(?:ожидание полного ответа[.!]?)?|ожидание полного ответа[.!]?|connection interrupted[.!]?\s*(?:waiting for (?:the )?full response[.!]?)?|waiting for (?:the )?full response[.!]?|reconnecting(?:[.…]+)?|восстановление соединения(?:[.…]+)?)$/i;
   const exactError=/^(?:network error|network request failed|failed to fetch|service unavailable|bad gateway|gateway timeout|error in (?:the )?message stream|error generating a response|something went wrong|ошибка сети|сетевая ошибка|не удалось подключиться|ошибка генерации|ошибка в потоке сообщений|временная ошибка сервера|сервис временно недоступен|что-то пошло не так)[.!…]?$/i;
   if(!C.networkKind(document.body?.textContent||''))return '';
-  for(const e of document.querySelectorAll('div,span,p,[role="status"]')){if(!e.children.length&&visible(e)&&!actualClosest(e,MESSAGE_REGION)){const t=C.normalize(e.textContent);if(exact.test(t))return 'waiting';if(stream.test(t))return 'stream';if(exactError.test(t))return 'error';}}
+  for(const e of document.querySelectorAll('div,span,p,[role="status"]')){if(!e.children.length&&noticeVisible(e,MESSAGE_REGION+','+NOTICE_BLOCK+', [data-message-id]')){const t=C.normalize(e.innerText??e.textContent);if(exact.test(t))return 'waiting';if(stream.test(t))return 'stream';if(exactError.test(t))return 'error';}}
 
   return '';
 }
@@ -741,32 +791,22 @@ function interruptedMarker(x){
  }
  return '';
 }
-const transportWork='Соединение было прервано. Проверь актуальное сохранённое состояние проекта и результаты предыдущего запроса. Не повторяй уже выполненные или неподтверждённые операции вслепую. Продолжи только оставшиеся разрешённые задачи.';
-async function recoverInterruptedTransport(r,x,alert){
- const n=s.network,old=s.transportRecovery,mark=interruptedMarker(x),p=s.pending;
- // A previously prepared recovery can retry preflight only before a click.
- // It cannot authorize another recovery of a second failed response.
- if(!n&&!(old&&s.phase==='active'&&!p))return false;
- if(!mark){if(!n&&old&&s.phase==='active'&&!p){s.terminalStop={route:location.pathname,status:'NETWORK_INTERRUPTED'};halt('Признак прерывания исчез до подтверждения отправки. Нужна проверка; запрос не повторён.');return true;}return false;}
- if(C.limit(alert)||C.contextNotice(alert)||safetyEvidence(alert,x)||completedTerminal(x))return false;
- if(n&&n.interruptedSince==null){n.interruptedSince=Date.now();diagnostic('network-interrupted',x,'generation-interrupted');persist();}
- if(n&&Date.now()-n.interruptedSince<5000)return true;
- const refuse=why=>{s.terminalStop={route:location.pathname,status:'NETWORK_INTERRUPTED'};halt(why);return true;};
- if(n){
-  if(s.independentRun)return refuse('Связь прервала независимую задачу. Автоматический повтор запрещён.');
-  if(old)return refuse('Повторное прерывание после восстановления сети. Цикл на паузе; повтор запроса запрещён.');
-  if(!p?.confirmed||!p.clicked||!['waiting','handoff'].includes(s.phase)||!x.users||C.normalize(x.user)!==C.normalize(p.text)||!(p.confirmedUserId&&x.userId?p.confirmedUserId===x.userId:confirmedUserNode===x.userNode||p.confirmedUsers===x.users))return refuse('Генерация прервана после сбоя сети, но доставка запроса не подтверждена. Команда не повторена.');
-  if(s.contextRun?.enabled)return refuse('Генерация задания Studio прервана после сбоя сети. Требуется проверка сохранённой попытки.');
-  s.transportRecovery={route:r.canonical,userId:x.userId||'',users:x.users,userHash:C.fingerprint(C.normalize(x.user)),marker:C.fingerprint(mark),at:Date.now()};
-  delete s.network;delete s.pending;clearStall();completionWait=null;stableKey='';setPhase('active','Сеть восстановлена, предыдущая генерация прервана. Проверяем состояние перед отдельным запросом восстановления.');
+function holdInterruptedTransport(x,alert){
+ const n=s.network,p=s.pending;
+ if(!n||C.contextNotice(alert)||completedTerminal(x))return false;
+ const mark=interruptedMarker(x);
+ if(!mark&&!n.interruptedSince)return false;
+ const sameRequest=!!(p?.confirmed&&x.users&&C.normalize(x.user)===C.normalize(p.text)
+   &&(p.confirmedUserId&&x.userId?p.confirmedUserId===x.userId:confirmedUserNode===x.userNode));
+ // A visible stopped label is not authorization for another request. A resumed
+ // stream or verified final, linked to the original request, can leave this hold.
+ if(sameRequest&&(x.stop||x.after&&x.answer&&x.finalFeedback&&(!p.answerId||x.answerId&&x.answerId!==p.answerId)))return false;
+ if(n.interruptedSince==null){
+   n.interruptedSince=Date.now();
+   s.reason='Генерация прервана. Сохраняем исходный запрос и ждём восстановления ответа; команда не повторяется.';
+   diagnostic('network-interrupted',x,'generation-interrupted');event(s.reason);
  }
- const recovery=s.transportRecovery;
- if(!recovery||recovery.route!==r.canonical||recovery.marker!==C.fingerprint(mark)||recovery.userHash!==C.fingerprint(C.normalize(x.user))||(recovery.userId&&x.userId?recovery.userId!==x.userId:recovery.users!==x.users))return refuse('Последний запрос изменился после сетевого сбоя. Автоматическое восстановление отменено.');
- if(Date.now()-recovery.at>=120000)return refuse('Редактор не восстановился после прерывания генерации. Требуется внимание.');
- if(s.retryAt!=null&&Date.now()<s.retryAt)return true;
- const ed=composer();if(!ed||blockingDialog())return true;
- if(hasAttachments(ed)||hasDraft(ed)&&!ownDraft(ed,transportWork))return refuse('После сетевого сбоя обнаружен пользовательский черновик или приложение. Ничего не отправлено.');
- delete s.retryAt;pinTail(r,x);diagnostic('network-recovery-request',x);await send(transportWork,'work');return true;
+ stableKey='';render();return true;
 }
 function networkHold(kind,x){
   stableKey='';const now=Date.now();const previous=s.network;const changed=!previous||previous.kind!==kind;
@@ -783,8 +823,10 @@ function networkHold(kind,x){
   const cfg=currentPolicy(),limit=(cfg.refresh?2*cfg.refreshMinutes+2:2)*MINUTE;
   const elapsed=(n.onlineElapsed||0)+(Number.isFinite(n.onlineSince)?Math.max(0,now-n.onlineSince):0);
   if(kind!=='offline'&&elapsed>=limit){
-    s.terminalStop={route:location.pathname,hash:C.fingerprint(x.answer),status:n.stream?'STREAM_ERROR':'NETWORK_ERROR'};
-    halt((n.stream?'Ошибка в потоке сообщений':'Ошибка сети или сервера')+': ответ не восстановлен. Цикл на паузе; запрос не повторялся. Проверь чат.');return;
+    if(!n.overdue){n.overdue=true;
+      s.reason='Ответ пока не восстановился после сбоя связи. Диспетчер включён, исходный запрос сохранён; повтора не будет.';
+      diagnostic('network-hold',x,n.stream?'stream-overdue':'connection-overdue');event(s.reason);}
+    render();return;
   }
   s.reason=kind==='offline'?'Нет сети. Диспетчер включён; ждём подключения.':n.stream?'Ошибка в потоке сообщений. Ждём восстановления ответа; повторная отправка запрещена.':kind==='verify'?'Связь восстановилась, но завершение ответа не подтверждено. Ждём обновления истории.':'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.';
   // Network downtime is not a generation timeout.
@@ -800,10 +842,10 @@ function networkGate(x,kind){
   if(n.awaiting&&!x.stop&&(!x.after||!x.answer||(n.answerId===x.answerId&&n.answerHash===C.fingerprint(x.answer)&&!x.finalFeedback))){networkHold('verify',x);return true;}
   delete s.network;stableKey='';s.started=Date.now();if(s.pending)s.pending.at=Date.now();if(s.phase==='rollover')s.rollStarted=Date.now();event('Связь восстановлена. Продолжаем проверку текущего запроса.');return false;
 }
-function deferBeforeClick(p,e,kind){
+function deferBeforeClick(p,kind){
   // This branch is reached only before the actual click. Preserve our own
   // exact draft locally; never authorize a retry of an ambiguous click.
-  if(p&&e&&composer()===e&&!hasAttachments(e)&&editorText(e).trim()===p.text){approvedDraft=unsentCheckpoint(p);s.retryDraft={...approvedDraft};}
+  if(p){approvedDraft=unsentCheckpoint(p);s.retryDraft={...approvedDraft};}
   delete s.pending;setPhase(p?.kind==='resume'?'rollover':'active','Связь прервана до отправки. Ожидаем восстановления.');networkHold(kind,snap());persist();
 }
 
@@ -811,7 +853,11 @@ function editorText(e){if(!e)return '';if(e instanceof HTMLTextAreaElement||e in
 function hasDraft(e){return !!editorText(e).replace(/[\u200B\uFEFF]/g,'').trim();}
 function hasSelectedPlugin(e){if(!e)return false;const scope=e.closest('[data-type="unified-composer"]')||e.closest('[data-testid="composer"]')||scopeOf(e);return !!first(['[data-testid="plugin-chip"]','[data-testid="app-chip"]','[data-testid="composer-plugin-chip"]','[data-testid="composer-app-chip"]','[data-testid="connector-chip"]','[data-testid="selected-tool-chip"]','button[aria-label^="Remove app"]','button[aria-label^="Remove plugin"]','button[aria-label^="Удалить приложение"]','button[aria-label^="Удалить плагин"]','button[aria-label^="Убрать приложение"]'],scope);}
 function hasAttachments(e){if(!e)return false;if(hasSelectedPlugin(e))return true;const scope=scopeOf(e);return !!first(['[data-testid="attachment-preview"]','[data-testid="file-preview"]','[data-testid="attachment-chip"]','[data-testid="composer-attachment"]','button[aria-label^="Remove attachment"]','button[aria-label^="Удалить вложение"]'],scope)||!!e.querySelector?.('img, [data-attachment-id], [contenteditable="false"]:not(br)');}
-function ownDraft(e,txt){return !!e&&approvedDraft!==null&&approvedDraft.route===location.pathname&&approvedDraft.text===txt&&C.normalize(editorText(e))===C.normalize(txt);}
+function draftMatches(e,text){
+  const shown=editorText(e);
+  return text.includes('\n')?C.normalize(shown)===C.normalize(text):shown===text;
+}
+function ownDraft(e,txt){return !!e&&approvedDraft!==null&&approvedDraft.draftWritten!==false&&approvedDraft.route===location.pathname&&approvedDraft.text===txt&&draftMatches(e,txt);}
 function editorProblem(e,txt){if(!e)return editorCandidates().length>1?'Найдено несколько полей ввода. Ничего не отправлено.':'Не найдено доступное поле ввода ChatGPT. Ничего не отправлено.';if(hasSelectedPlugin(e))return 'В поле ввода выбран плагин. Ничего не отправлено.';if(hasAttachments(e))return 'В поле ввода есть вложение. Ничего не отправлено.';if(hasDraft(e)&&!ownDraft(e,txt))return 'В поле ввода есть черновик. Ничего не отправлено.';return '';}
 
 function safeRoute(){const r=C.route(location.href);if(!r||r.project!==s.project)return null;const migrating=s.phase==='rollover'||(s.phase==='sending'&&s.pending?.kind==='resume');if(migrating){if(!r.chat)return r;if(r.chat===s.oldChat)return s.phase==='rollover'?r:null;if(s.phase==='sending'&&s.pending?.kind==='resume'){const allocated=s.pending.observedChat||C.route(s.pending.route)?.chat;if(allocated&&allocated!==r.chat)return null;if(s.pending.clicked||(s.newClicked&&allocated===r.chat))return r;}if(s.phase==='rollover'&&s.newClicked)return r;return null;}return r.chat&&r.chat===s.chat?r:null;}
@@ -853,7 +899,7 @@ async function waitTransferRoute(hold){
   location.assign(hold.target);
 }
 // Only retry before an actual submit invocation. Preserve exact draft and tail identity.
-function unsentCheckpoint(p){return {route:p.route,text:p.text,kind:p.kind,users:p.users,assist:p.assist,userId:p.userId||'',answerId:p.answerId||'',tailUser:p.tailUser,tailAnswer:p.tailAnswer,firstAt:p.firstAt??p.at};}
+function unsentCheckpoint(p){return {route:p.route,text:p.text,kind:p.kind,users:p.users,assist:p.assist,userId:p.userId||'',answerId:p.answerId||'',tailUser:p.tailUser,tailAnswer:p.tailAnswer,firstAt:p.firstAt??p.at,draftWritten:p.draftWritten===true};}
 function sameUnsentTail(p,x){
   if(!p||x.stop)return false;
   if(p.userId&&x.userId&&p.userId!==x.userId)return false;
@@ -862,68 +908,113 @@ function sameUnsentTail(p,x){
   if(p.tailAnswer!=null&&p.tailAnswer!==C.fingerprint(x.answer))return false;
   return (p.users===x.users&&p.assist===x.assist)||!!(p.answerId&&x.answerId===p.answerId&&p.tailUser!=null&&p.tailAnswer!=null);
 }
-function retryBeforeFill(p,why){
-  if(!p||p.clicked||!safeRoute()||location.pathname!==p.route)return halt(why);
-  const z=snap(),ed=composer();if(!sameUnsentTail(p,z)||(ed&&(hasAttachments(ed)||hasDraft(ed)&&!ownDraft(ed,p.text))))return halt(why);
-  approvedDraft=unsentCheckpoint(p);s.retryDraft={...approvedDraft};delete s.pending;s.preflightAttempts=Math.min(1000,(s.preflightAttempts||0)+1);diagnostic('preflight-retry',z,'editor-before-fill');
-  s.retryAt=Date.now()+Math.min(60000,5000*2**Math.min(4,s.preflightAttempts-1));emptySince=null;setPhase(p.kind==='resume'?'rollover':'active','Редактор перестраивается. Команда ещё не отправлена. '+why);
-}
-function deferEditor(p,e,why){
-  const z=snap(),live=composer();
-  if(!p||p.clicked||!safeRoute()||location.pathname!==p.route||!sameUnsentTail(p,z)||!p.draftWritten||live&&(hasAttachments(live)||hasDraft(live)&&C.normalize(editorText(live))!==C.normalize(p.text)))return halt(why);
-  approvedDraft=unsentCheckpoint(p);s.retryDraft={...approvedDraft};delete s.pending;
+function missingUnsentTail(p,x){return p.users>0&&!x.users||p.assist>0&&!x.assist;}
+function deferUnsent(p,x,detail,why){
+  // The current JS call still knows it never invoked click. A terminated
+  // document recovering the durable intent cannot make that distinction.
+  p.clicked=false;
+  diagnostic('preflight-retry',x,detail);
+  approvedDraft=unsentCheckpoint(p);
+  s.retryDraft={...approvedDraft};
+  delete s.pending;
   s.preflightAttempts=Math.min(1000,(s.preflightAttempts||0)+1);
   s.retryAt=Date.now()+Math.min(60000,5000*2**Math.min(4,s.preflightAttempts-1));
-  completionWait=null;emptySince=null;
-  diagnostic('preflight-retry',z,'editor-remounted');
-  setPhase(p.kind==='resume'?'rollover':'active','Команда ещё не отправлена. '+why+' Ждём восстановления редактора/кнопки; повторное нажатие исключено.');event(s.reason);
+  completionWait=null;emptySince=null;stableKey='';
+  setPhase(p.kind==='resume'?'rollover':'active','Команда ещё не отправлена. '+why);
+  event(s.reason);
+}
+function rejectUnsent(p,x,detail,why){
+  p.clicked=false;
+  diagnostic('preflight-rejected',x,detail);
+  return halt(why);
+}
+function preflight(p,e,x,alerts,stage,button){
+  const live=composer();
+  if(safetyEvidence(alerts,x)){p.clicked=false;return safetyGate(alerts,x);}
+  if(C.limit(alerts))return deferUnsent(p,x,'quota','Достигнут лимит ChatGPT. Ждём его снятия; команда не отправлена.');
+  if(!safeRoute()||location.pathname!==p.route){
+    if(C.workRouteWait(s,location.href)?.kind==='loading-root')return deferUnsent(p,x,'route-unrecognized','Ждём возвращения подтверждённого адреса.');
+    return rejectUnsent(p,x,'route-changed','Чат изменился. Команда не отправлена.');
+  }
+  if(C.contextNotice(alerts)){
+    p.clicked=false;
+    diagnostic('preflight-rejected',x,'context-limit');
+    return p.kind==='resume'?halt('Ошибка длины в новом чате.'):rollover('Контекст исчерпан перед отправкой.');
+  }
+  if(completedTerminal(x)){p.clicked=false;return projectGate(x.answer);}
+  const net=networkSignal(alerts);
+  if(net){p.clicked=false;diagnostic('preflight-retry',x,'network');return deferBeforeClick(p,net);}
+  if(C.interruption(alerts))return rejectUnsent(p,x,'generation-interrupted','Генерация прервана. Команда не отправлена.');
+  if(hasSelectedPlugin(live))return rejectUnsent(p,x,'plugin-selected','Выбран плагин. Команда не отправлена.');
+  if(hasAttachments(live))return rejectUnsent(p,x,'attachments','Появилось вложение. Команда не отправлена.');
+  if(live&&hasDraft(live)&&!(p.draftWritten?draftMatches(live,p.text):ownDraft(live,p.text)))return rejectUnsent(p,x,'draft-changed','Черновик изменён. Команда не отправлена.');
+  if(blockingDialog())return deferUnsent(p,x,'dialog','Ждём закрытия диалогового окна.');
+  if(x.stop)return deferUnsent(p,x,'editor-busy','Ждём окончания генерации и сверки истории.');
+  if(missingUnsentTail(p,x))return deferUnsent(p,x,'tail-missing','Ждём возвращения последнего сообщения.');
+  if(!sameUnsentTail(p,x))return rejectUnsent(p,x,'tail-changed','История изменилась после подготовки команды. Ничего не отправлено.');
+  if(!live||live!==e)return deferUnsent(p,x,stage==='fill'?'editor-before-fill':'editor-remounted','Ждём восстановления редактора.');
+  if(stage!=='fill'&&!draftMatches(live,p.text))return deferUnsent(p,x,'editor-write','Редактор сбросил текст. Ждём восстановления рабочего черновика.');
+  if(stage==='click'&&(!canSend(button,e)||sendButton(e)!==button))return deferUnsent(p,x,'button','Ждём однозначной кнопки отправки.');
+  if(stage==='click'&&document.activeElement?.matches?.('input, textarea, [contenteditable="true"]')&&!e.contains(document.activeElement))return deferUnsent(p,x,'editor-focus','Фокус в другом поле. Ждём восстановления редактора.');
+  return 'ready';
 }
 function setPhase(p,reason){s.phase=p;s.reason=reason;diagnostic('phase');lastPulse=-Infinity;persist();render();}
 function complete(x,requireEditor=true){if(x.stop||(requireEditor&&!x.composer)||!x.after||!x.answer){stableKey='';return false;}const key=tailSignature(x);if(key!==stableKey){stableKey=key;stableSince=Date.now();return false;}return Date.now()-stableSince>=Math.max(5000,(s.delay||8)*1000);}
-async function write(e,txt){e.focus();if(document.activeElement!==e&&!e.contains(document.activeElement))return false;if(e instanceof HTMLTextAreaElement||e instanceof HTMLInputElement){const proto=e instanceof HTMLTextAreaElement?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(e,txt);e.dispatchEvent(new Event('input',{bubbles:true}));}else {const sel=document.getSelection();if(!sel||!sel.anchorNode||!e.contains(sel.anchorNode)){const range=document.createRange();range.selectNodeContents(e);range.collapse(false);sel?.removeAllRanges();sel?.addRange(range);}if(!sel||!e.contains(sel.anchorNode)||!e.contains(sel.focusNode))return false;document.execCommand('insertText',false,txt);}return C.normalize(editorText(e))===C.normalize(txt);}
+async function write(e,txt){e.focus();if(document.activeElement!==e&&!e.contains(document.activeElement))return false;if(e instanceof HTMLTextAreaElement||e instanceof HTMLInputElement){const proto=e instanceof HTMLTextAreaElement?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(e,txt);e.dispatchEvent(new Event('input',{bubbles:true}));}else {const sel=document.getSelection();if(!sel||!sel.anchorNode||!e.contains(sel.anchorNode)){const range=document.createRange();range.selectNodeContents(e);range.collapse(false);sel?.removeAllRanges();sel?.addRange(range);}if(!sel||!e.contains(sel.anchorNode)||!e.contains(sel.focusNode))return false;document.execCommand('insertText',false,txt);}return draftMatches(e,txt);}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function send(txt,kind){
   if(!running())return;if(kind==='resume'&&C.transferCommand(s,safeRoute())!==txt)return halt('Команда переноса не соответствует исходному чату.');if(kind==='work'&&!s.independentRun&&(!safeRoute()?.chat||policyScope!==safeRoute().canonical||s.preferencesScope!==safeRoute().canonical||policyLoading||policyError)){s.reason='Ожидаем настройки именно текущего чата.';render();return;}if(s.independentRun&&(kind!=='work'||txt!==s.independentRun.prompt||s.independentRun.completed||C.route(location.href)?.canonical!==s.independentRun.route))return halt('Команда не входит в независимую очередь. Повтор запрещён.');if(!safeRoute())return halt('Отправка отменена: чат изменился.');if(stopButton()){s.reason='Идёт генерация; отправка отложена.';render();return;}
   if(safetyGate(uiAlerts(),snap()))return;
   const terminalBeforeSend=snap();if(kind==='work'&&!tailAvailable(safeRoute(),terminalBeforeSend))return;if(completedTerminal(terminalBeforeSend))return projectGate(terminalBeforeSend.answer);
-  if(C.limit(uiAlerts()))return halt('Лимит ChatGPT. Возобновление только вручную.');
+  if(C.limit(uiAlerts())){s.reason='Достигнут лимит ChatGPT. Цикл ждёт снятия лимита; команда не отправлена.';render();return;}
   const net=networkSignal();if(net){networkHold(net,snap());return;}
   if(C.contextNotice(uiAlerts()))return kind==='resume'?halt('Новый чат недоступен: ошибка длины контекста.'):await rollover('Контекст исчерпан перед отправкой.');
   const e=composer();const problem=editorProblem(e,txt);if(problem&&e)return halt(problem);
   const x=snap();if(s.retryDraft?.kind&&(!sameUnsentTail(s.retryDraft,x)||s.retryDraft.kind!==kind||s.retryDraft.text!==txt||s.retryDraft.route!==location.pathname))return halt('История или команда изменилась после подготовки черновика. Отправка отменена.');clearStall();beforeUserNode=x.userNode;confirmedUserNode=null;transferUserNode=null;const runEpoch=epoch;const pending={kind,route:location.pathname,users:x.users,assist:x.assist,userId:x.userId,answerId:x.answerId,tailUser:C.fingerprint(x.user),tailAnswer:C.fingerprint(x.answer),roundAtSend:s.round||0,rollAtSend:kind==='resume'?0:verifiedRollCount(safeRoute(),x),...(kind==='resume'?{originChat:s.oldChat}:{}),text:txt,at:Date.now(),firstAt:s.retryDraft?.firstAt??Date.now(),confirmed:false};
-  if(!e)return retryBeforeFill(pending,problem);
-  s.pending=pending;setPhase('sending','Проверяем отправку команды.');
+  s.pending=pending;
+  setPhase('sending','Проверяем отправку команды.');
   if(!await saveQueue||epoch!==runEpoch||s.phase!=='sending')return;
-  if(networkSignal())return deferBeforeClick(pending,e,networkSignal());
-  if(composer()!==e||!safeRoute()||stopButton()||location.pathname!==pending.route)return retryBeforeFill(pending,'Поле ввода изменилось перед заполнением. Ничего не отправлено.');
-  const prefillProblem=editorProblem(e,txt);if(prefillProblem)return halt(prefillProblem);
-  if(!ownDraft(e,txt)){let written=false;writingDraft=true;try{written=await write(e,txt);}finally{writingDraft=false;}if(!written){const live=composer(),focus=document.activeElement;if(live&&focus&&focus!==document.body&&focus!==document.documentElement&&focus!==live&&!live.contains(focus))return halt('Фокус перешёл в другое поле. Команда не отправлена.');if(!live||!hasDraft(live)&&!hasAttachments(live))return retryBeforeFill(pending,'Поле ввода ещё не готово.');return halt('Не удалось заполнить поле ввода; черновик сохранён.');}}pending.draftWritten=true;approvedDraft=null;
-  let b;for(let i=0;i<60;i++){if(s.phase!=='sending'||epoch!==runEpoch)return;const a=uiAlerts();if(C.safetyNotice(a)||C.limit(a)||C.contextNotice(a)||C.interruption(a)||networkSignal(a)||!safeRoute()||location.pathname!==pending.route||stopButton()||composer()!==e||hasAttachments(e)||C.normalize(editorText(e))!==C.normalize(txt))break;b=sendButton(e);if(canSend(b,e))break;await sleep(250);}
+  const beforeFill=preflight(pending,e,snap(),uiAlerts(),'fill');
+  if(beforeFill!=='ready')return await beforeFill;
+  if(!ownDraft(e,txt)){
+    let written=false;
+    writingDraft=true;
+    try{written=await write(e,txt);}finally{writingDraft=false;}
+    if(s.phase!=='sending'||epoch!==runEpoch)return;
+    if(!written){
+      const live=composer(),focus=document.activeElement;
+      if(live&&focus&&focus!==document.body&&focus!==document.documentElement&&focus!==live&&!live.contains(focus))return deferUnsent(pending,snap(),'editor-focus','Фокус перешёл в другое поле.');
+      if(!live||!hasDraft(live)&&!hasAttachments(live))return deferUnsent(pending,snap(),'editor-write','Поле ввода ещё не готово.');
+      return rejectUnsent(pending,snap(),'editor-write','Не удалось точно заполнить поле ввода. Черновик сохранён.');
+    }
+  }
+  pending.draftWritten=true;
+  approvedDraft=null;
+  let b;
+  for(let i=0;i<60;i++){
+    if(s.phase!=='sending'||epoch!==runEpoch)return;
+    const alerts=uiAlerts();
+    if(C.safetyNotice(alerts)||C.limit(alerts)||C.contextNotice(alerts)||C.interruption(alerts)||networkSignal(alerts)||!safeRoute()||location.pathname!==pending.route||stopButton()||blockingDialog()||composer()!==e||hasAttachments(e)||!draftMatches(e,txt))break;
+    b=sendButton(e);
+    if(canSend(b,e))break;
+    await sleep(250);
+  }
   if(s.phase!=='sending'||epoch!==runEpoch)return;
-  if(safetyGate(uiAlerts(),snap()))return;
-  if(C.contextNotice(uiAlerts())&&!C.limit(uiAlerts()))return kind==='resume'?halt('Ошибка длины в новом чате.'):await rollover('Контекст исчерпан при отправке.');
-  if(C.limit(uiAlerts()))return halt('Лимит ChatGPT. Команда не отправлена.');
-  if(networkSignal())return deferBeforeClick(pending,e,networkSignal());
-  if(location.pathname!==pending.route||!safeRoute()||stopButton()||C.interruption(uiAlerts()))return halt('Чат изменился. Команда не отправлена.');
-  if(blockingDialog())return deferEditor(pending,composer(),'Открыто диалоговое окно.');
-  const liveEditor=composer();if(liveEditor!==e)return deferEditor(pending,liveEditor,'Редактор перестроен до нажатия.');if(hasAttachments(e))return halt('Появилось вложение. Команда не отправлена.');
-  if(!canSend(b,e)){event(sendDiagnostic(e));const control=sendControl(e);const why='Кнопка отправки временно недоступна.';if((control.button&&isSendControl(control.button,e))||['кнопка отправки не найдена в редакторе','несколько кнопок отправки'].includes(control.why))return deferEditor(pending,e,why);return halt('Отправка не выполнена: '+(control.why||'кнопка отключена или ещё не готова')+'. Текст оставлен в поле ввода.');}
-  if(C.normalize(editorText(e))!==C.normalize(txt))return halt('Поле ввода не прошло проверку.');
-  // Persist before the single click; no retries on ambiguous delivery.
-  pending.clicked=true;pending.sentAt=Date.now();delete s.retryDraft;if(!await persist()||s.phase!=='sending'||epoch!==runEpoch)return;
-  const finalSnap=snap();const finalAlert=uiAlerts();const finalNet=networkSignal(finalAlert);
-  if(safetyEvidence(finalAlert,finalSnap)){pending.clicked=false;return safetyGate(finalAlert,finalSnap);}
-  if(completedTerminal(finalSnap)){pending.clicked=false;return projectGate(finalSnap.answer);}
-  if(!C.limit(finalAlert)&&finalNet){pending.clicked=false;return deferBeforeClick(pending,e,finalNet);}
-  if(C.contextNotice(finalAlert)&&!C.limit(finalAlert)){pending.clicked=false;return kind==='resume'?halt('Ошибка длины в новом чате.'):await rollover('Контекст исчерпан перед нажатием.');}
-  if(blockingDialog()){pending.clicked=false;return deferEditor(pending,e,'Открыто диалоговое окно.');}
-  if(hasSelectedPlugin(composer())){pending.clicked=false;return halt('Перед нажатием выбран плагин. Ничего не отправлено.');}
-  const sameContext=safeRoute()&&location.pathname===pending.route&&!C.limit(finalAlert)&&!C.interruption(finalAlert)&&sameUnsentTail(pending,finalSnap);
-  if(sameContext&&composer()!==e){pending.clicked=false;return deferEditor(pending,composer(),'Редактор заменён во время сохранения перед нажатием.');}
-  const stableEditor=sameContext&&composer()===e&&!hasAttachments(e)&&C.normalize(editorText(e))===C.normalize(txt);
-  if(!stableEditor){pending.clicked=false;return halt('Обстановка изменилась перед отправкой. Ничего не отправлено.');}
-  if(!canSend(b,e)||sendButton(e)!==b){pending.clicked=false;return deferEditor(pending,e,'Элемент отправки изменился перед нажатием.');}
-  pending.at=Date.now();pending.sentAt=pending.at;b.click();
+  const ready=preflight(pending,e,snap(),uiAlerts(),'click',b);
+  if(ready!=='ready')return await ready;
+  // This durable marker means delivery is uncertain after a restart. A
+  // second durable flag records actual invocation when the document survives.
+  pending.clicked=true;
+  pending.sentAt=Date.now();
+  delete s.retryDraft;
+  diagnostic('preflight-intent',snap());
+  if(!await persist()||s.phase!=='sending'||epoch!==runEpoch)return;
+  const finalCheck=preflight(pending,e,snap(),uiAlerts(),'click',b);
+  if(finalCheck!=='ready')return await finalCheck;
+  pending.at=Date.now();
+  pending.sentAt=pending.at;
+  pending.clickInvoked=true;
+  b.click();
   if(kind==='resume'){
     const r=C.route(location.href),z=snap();
     // Capture an immediately observable new turn while still in the trusted
@@ -1018,22 +1109,34 @@ function pulse(){
     runtimeMessage({type:'watch-pulse',pulse:{route:r.canonical,signature,busy:x.stop,safe,phase:s.phase,net,reason:String(s.reason||'').slice(0,350),allowBusy:currentPolicy().refresh,awaiting:sameStall,stallElapsed:sameStall?Math.max(0,now-stallWatch.since):0}}).catch(()=>{});
   }catch{/* the background notices missing pulses */}
 }
-// Bounded wait for a finished-looking answer and a usable editor. Unlike
-// the stall clock this is independent of changes to the reply's DOM/text.
+// A delayed editor or changing reply is not proof that a delivered request
+// failed. Retain the delivery checkpoint and keep checking the same turn.
 var completionWait=null,deliveryWait=null;
 function completionLiveness(r,x){
   if(!['active','waiting','handoff'].includes(s.phase)||!r.chat||x.stop){completionWait=null;return false;}
   const now=Date.now();
-  const key=r.canonical+'|'+(s.pending?.at??s.started??0);
-  if(!completionWait||completionWait.key!==key||now<completionWait.seen||now-completionWait.seen>120000)completionWait={key,since:null,seen:now,editorSince:null};
+  const key=r.canonical+'|'+(s.pending?.sentAt??s.pending?.at??s.started??0);
+  if(!completionWait||completionWait.key!==key||now<completionWait.seen||now-completionWait.seen>120000)completionWait={key,since:null,seen:now,editorSince:null,notice:''};
   completionWait.seen=now;
-  if(!x.composer){
-    if(completionWait.editorSince===null)completionWait.editorSince=now;
-    if(now-completionWait.editorSince>=120000){s.terminalStop={route:location.pathname,status:'UI_EDITOR'};halt('Редактор не восстановился за 2 минуты. Требуется внимание; команда не отправлена.');return true;}
-  }else completionWait.editorSince=null;
+  if(!x.composer){if(completionWait.editorSince===null)completionWait.editorSince=now;}
+  else completionWait.editorSince=null;
   if(x.after&&x.answer&&completionWait.since===null)completionWait.since=now;
-  if(completionWait.since!==null&&now-completionWait.since>=180000){s.terminalStop={route:location.pathname,status:'UI_UNSTABLE'};halt('Завершение ответа не удалось подтвердить за 3 минуты. Требуется внимание; команда не отправлена.');return true;}
-  return false;
+  const editorDelayed=completionWait.editorSince!==null&&now-completionWait.editorSince>=120000;
+  const replyDelayed=completionWait.since!==null&&now-completionWait.since>=180000;
+  if(!editorDelayed&&!replyDelayed){completionWait.notice='';return false;}
+  if(s.pending?.confirmed){
+    const notice=editorDelayed?'Редактор недоступен. Доставка уже подтверждена; ждём восстановления без повтора.':'Ответ нестабилен. Доставка уже подтверждена; ждём завершения того же ответа без повтора.';
+    if(completionWait.notice!==notice){
+      completionWait.notice=notice;
+      s.reason=notice;
+      diagnostic('completion-hold',x,editorDelayed?'editor':'answer');
+      event(notice);
+    }
+    return false;
+  }
+  s.terminalStop={route:location.pathname,status:editorDelayed?'UI_EDITOR':'UI_UNSTABLE'};
+  halt(editorDelayed?'Редактор не восстановился за 2 минуты. Требуется внимание; команда не отправлена.':'Завершение ответа не удалось подтвердить за 3 минуты. Требуется внимание; команда не отправлена.');
+  return true;
 }
 // A visible stop button alone never proves that the last click reached the server.
 // A continuous ambiguous delivery must eventually alert, without clicking again.
@@ -1055,14 +1158,14 @@ async function tryResumeUnsent(){
  if(contextCfg.enabled||contextCfg.blocked||contextDirty||contextError){halt('Настройки задания изменились во время ожидания. Команда не отправлена.');return true;}
  if(h.kind==='work'&&(policyLoading||policyError||policyScope!==r.canonical||s.preferencesScope!==r.canonical))return false;
  const expected=h.kind==='resume'?C.transferCommand(s,r):promptFor(r.project).work;if(expected!==h.text){halt('Настройки команды изменились во время ожидания. Команда не отправлена.');return true;}
- if(h.users&&!x.users&&!x.assist)return false;
+ if(x.stop||missingUnsentTail(h,x))return false;
  if(!sameUnsentTail(h,x)){halt('История изменилась во время технического ожидания. Команда не отправлена.');return true;}
  const e=composer();if(!e||blockingDialog()||networkSignal(a)||C.interruption(a))return false;
- if(hasSelectedPlugin(e)||hasAttachments(e)||hasDraft(e)&&C.normalize(editorText(e))!==C.normalize(h.text)){halt('Черновик или вложение изменились во время ожидания. Команда не отправлена.');return true;}
+ if(hasSelectedPlugin(e)||hasAttachments(e)||hasDraft(e)&&(!h.draftWritten||!draftMatches(e,h.text))){halt('Черновик или вложение изменились во время ожидания. Команда не отправлена.');return true;}
  const b=sendButton(e);if(!b||hasDraft(e)&&!canSend(b,e))return false;
  const runEpoch=epoch;lockBusy=true;let held=false;try{held=await lease(r.project);}finally{lockBusy=false;}if(!held)return false;
- const z=snap(),alerts=uiAlerts(),ed=composer();if(epoch!==runEpoch||!s.armed||s.technicalHold!==h||C.route(location.href)?.canonical!==r.canonical||ed!==e||!sameUnsentTail(h,z)||blockingDialog()||networkSignal(alerts)||C.limit(alerts)||C.contextNotice(alerts)||C.interruption(alerts)||safetyEvidence(alerts,z)||completedTerminal(z)||hasSelectedPlugin(ed)||hasAttachments(ed)||hasDraft(ed)&&C.normalize(editorText(ed))!==C.normalize(h.text)||sendButton(ed)!==b||hasDraft(ed)&&!canSend(b,ed)){release();return false;}
- const checkpoint={route:h.route,text:h.text,kind:h.kind,users:h.users,assist:h.assist,userId:h.userId,answerId:h.answerId,tailUser:h.tailUser,tailAnswer:h.tailAnswer,firstAt:Date.now()};
+ const z=snap(),alerts=uiAlerts(),ed=composer();if(epoch!==runEpoch||!s.armed||s.technicalHold!==h||C.route(location.href)?.canonical!==r.canonical||ed!==e||!sameUnsentTail(h,z)||blockingDialog()||networkSignal(alerts)||C.limit(alerts)||C.contextNotice(alerts)||C.interruption(alerts)||safetyEvidence(alerts,z)||completedTerminal(z)||hasSelectedPlugin(ed)||hasAttachments(ed)||hasDraft(ed)&&(!h.draftWritten||!draftMatches(ed,h.text))||sendButton(ed)!==b||hasDraft(ed)&&!canSend(b,ed)){release();return false;}
+ const checkpoint={route:h.route,text:h.text,kind:h.kind,users:h.users,assist:h.assist,userId:h.userId,answerId:h.answerId,tailUser:h.tailUser,tailAnswer:h.tailAnswer,firstAt:Date.now(),draftWritten:h.draftWritten===true};
  delete s.technicalHold;delete s.terminalStop;approvedDraft=checkpoint;s.retryDraft={...checkpoint};delete s.retryAt;s.preflightAttempts=0;emptySince=null;completionWait=null;stableKey='';
  if(h.kind==='resume')s.rollStarted=Date.now();
  setPhase(h.kind==='resume'?'rollover':'active','Интерфейс восстановился. Проверяем сохранённую неотправленную команду.');event(s.reason);return true;
@@ -1089,7 +1192,7 @@ async function holdWorkRoute(hold,manual=false){
  if(safetyGate(a,x))return;
  if(C.limit(a))return halt('Лимит ChatGPT. Автоматическое возобновление отключено.');
  if(completedTerminal(x))return projectGate(x.answer);
- if(!s.routeHold){s.routeHold={target:hold.target,since:now,returned:false};clearStall();stableKey='';diagnostic('route-hold',x,hold.kind);s.reason=hold.kind==='loading-root'?'Адрес чата временно не распознан. Запрос и настройки сохранены; ждём подтверждения исходного чата. Ничего не отправляем.':'Адрес проекта изменился, ID чата совпадает. Запрос и настройки сохранены. Отправка приостановлена до подтверждения маршрута.';event(s.reason);}
+ if(!s.routeHold){s.routeHold={target:hold.target,since:now,returned:false};clearStall();stableKey='';diagnostic('route-hold',x,hold.kind);s.reason=hold.kind.startsWith('loading-')?'Адрес чата временно не распознан. Запрос и настройки сохранены; ждём подтверждения исходного чата. Ничего не отправляем.':'Адрес проекта изменился, ID чата совпадает. Запрос и настройки сохранены. Отправка приостановлена до подтверждения маршрута.';event(s.reason);}
  const h=s.routeHold,p=s.pending;
  // Unknown project: only a real user click may request the previously verified URL.
  // For a verified slug alias, return once after the exact request has finished.
@@ -1110,6 +1213,7 @@ async function step(){
     await loadPolicy();syncPromptFields();const scope=C.route(location.href)?.project||null;if(contextScope!==scope)await loadContext();
     // Awaited storage calls may have overlapped a start or a route change.
     if(contextLost||!availability.enabled||running()||lockBusy||inflight)return;
+    if(s.startRetry){const r=C.route(location.href);if(r?.canonical!==s.startRetry.route||r.project!==s.startRetry.project){delete s.startRetry;await persist();s.reason='Автозапуск отменён: адрес чата изменился.';render();return;}startBusy=true;try{await startRunChecked(false);}finally{startBusy=false;render();if(running())void step();}return;}
     if(await tryIndependentTask())return;
     if(await tryResumeUnsent())return;
     const r=C.route(location.href),key=currentChatKey(r);prepareHistory(r);
@@ -1144,18 +1248,17 @@ async function step(){
     if(s.transferRouteWait&&!s.transferRouteWait.restored){diagnostic('route-restored');s.transferRouteWait.restored=true;stableKey='';event('Адрес нового чата снова подтверждён. Продолжаем без повторной отправки.');}
     if(s.resumeRouteSince!=null){delete s.resumeRouteSince;s.started=Date.now();if(s.pending)s.pending.at=Date.now();event('Адрес чата восстановлен. Продолжаем ожидание ответа.');}
     if(s.contextRun?.link){const checkEpoch=epoch;if(!await saveQueue||checkEpoch!==epoch||!running())return;let check;try{check=await runtimeMessage({type:'context-check'});}catch{}if(checkEpoch!==epoch||!running())return;if(!check?.ok)return halt(check?.error||'Не удалось подтвердить действующую попытку Studio.');}
-    const alert=uiAlerts();if(C.limit(alert))return halt('Лимит ChatGPT. Автоматическое возобновление отключено.');
-    let x=snap();if(safetyGate(alert,x))return;const hadNetwork=!!s.network;const net=networkSignal(alert);if(C.contextNotice(alert)&&!net&&s.network?.kind==='verify'){delete s.network;}if(!net&&await recoverInterruptedTransport(r,x,alert)){clearStall();return;}if(networkGate(x,net)){clearStall();return;}if(hadNetwork)x=snap();
+    const alert=uiAlerts();if(C.limit(alert)){s.reason='Достигнут лимит ChatGPT. Цикл сохранён и ждёт снятия лимита; команда не повторяется.';render();return;}if(s.quotaWait){delete s.quotaWait;s.reason='Лимит снят. Продолжаем с сохранённой контрольной точки.';event(s.reason);}
+    let x=snap();if(safetyGate(alert,x))return;const hadNetwork=!!s.network;const net=networkSignal(alert);if(C.contextNotice(alert)&&!net&&s.network?.kind==='verify'){delete s.network;}if(!net&&holdInterruptedTransport(x,alert)){clearStall();return;}if(networkGate(x,net)){clearStall();return;}if(hadNetwork)x=snap();
     if(blockingDialog()){clearStall();stableKey='';const now=Date.now();if(dialogSince===null)dialogSince=now;if(now-dialogSince>=120000){s.terminalStop={route:location.pathname,status:'UI_DIALOG'};return halt('Диалоговое окно не закрыто за 2 минуты. Требуется внимание; команда не отправлена.');}s.reason='Открыто диалоговое окно. Ждём закрытия; ничего не отправляем.';if(s.pending)s.pending.at=now;if(s.phase==='rollover')s.rollStarted=now;render();return;}dialogSince=null;
     if(!s.retryDraft&&!C.contextNotice(alert)&&completionLiveness(r,x))return;
     if(s.retryDraft?.kind){
       const retry=s.retryDraft,ed=composer();
       if(Number.isFinite(retry.firstAt)&&Date.now()-retry.firstAt>=180000){const hold=!s.independentRun&&!s.contextRun?.enabled&&!s.uncertain?{...retry,project:s.project,chat:s.chat,phase:s.phase,holdAt:Date.now()}:null;return halt(hold?'Интерфейс недоступен. Команда не отправлена; ждём автоматического восстановления на том же месте.':'Кнопка отправки/редактор не восстановились за 3 минуты. Черновик сохранён; ничего не отправлено.',false,false,hold);}
       if(retry.route!==location.pathname)return halt('Адрес изменился после подготовки черновика. Ничего не отправлено.');
-      if(x.stop)return halt('Началась другая генерация после подготовки черновика. Ничего не отправлено.');
-      if((x.users||x.assist||!retry.users&&!retry.assist)&&!sameUnsentTail(retry,x))return halt('История изменилась после подготовки черновика. Ничего не отправлено.');
-      if(ed&&(hasAttachments(ed)||hasDraft(ed)&&C.normalize(editorText(ed))!==C.normalize(retry.text)))return halt('Черновик изменён после подготовки. Ничего не отправлено.');
-      if(!ed||retry.users&&!x.users){s.reason='Ожидаем восстановления редактора и истории. Подготовленная команда не отправлена.';render();return;}
+      if(ed&&(hasAttachments(ed)||hasDraft(ed)&&(!retry.draftWritten||!draftMatches(ed,retry.text))))return halt('Черновик изменён после подготовки. Ничего не отправлено.');
+      if(!ed||x.stop||missingUnsentTail(retry,x)){s.reason='Ожидаем восстановления редактора и истории. Подготовленная команда не отправлена.';render();return;}
+      if(!sameUnsentTail(retry,x))return halt('История изменилась после подготовки черновика. Ничего не отправлено.');
     }
     if(s.phase==='active'&&!tailAvailable(r,x)&&!C.contextNotice(alert)){stableKey='';if(tailMissingSince===null)tailMissingSince=Date.now();if(Date.now()-tailMissingSince>=60000)return halt('Последнее сообщение не удалось подтвердить за 60 секунд. Прокрутка отключена, команда не отправлена.');s.reason='Последний запрос временно не виден. Ждём возвращения последнего сообщения; прокрутка отключена.';render();return;}tailMissingSince=null;
     if(s.phase==='active'&&!historyScan&&!historyRestoring&&x.after&&!x.stop&&x.answer&&C.stopStatus(x.answer)){
@@ -1174,7 +1277,8 @@ async function step(){
       if(pending?.confirmed&&current.after&&current.answer&&(!pending.answerId||current.answerId!==pending.answerId)&&C.normalize(current.user)===C.normalize(pending.text)&&C.stopStatus(current.answer)){if(!complete(current))return;syncCounter(r.chat,current,(pending.roundAtSend??s.round??0)+1);if(projectGate(current.answer))return;}
       return await rollover('Интерфейс сообщил об исчерпании контекста.');
     }
-    const stallExpired=stalled(r,x,alert);paintStall();
+    if(completionWait?.notice)clearStall();
+    const stallExpired=!completionWait?.notice&&stalled(r,x,alert);paintStall();
     if(stallExpired&&s.independentRun)return halt('Независимая задача зависла. Повтор и перенос запрещены.');
     if(stallExpired)return await rollover(currentPolicy().transferMinutes+' мин без изменения ответа. Открываем новый чат того же проекта; незавершённый ответ не считается готовым.',true);
     if(x.stop){if(s.phase==='active')s.started=Date.now();if(s.pending)s.pending.at=Date.now();}
@@ -1208,7 +1312,9 @@ async function step(){
       // node and a new stable reply ID after it, not just an idle composer.
       const completedDelivery=!!(!x.stop&&x.after&&x.answer&&p.answerId&&x.answerId&&x.answerId!==p.answerId);
       const nodeDelivery=!!(beforeUserNode&&x.userNode&&x.userNode!==beforeUserNode&&edNow&&!hasDraft(edNow)&&!hasAttachments(edNow)&&(x.stop||completedDelivery));
-      const newUser=p.userId&&x.userId?x.userId!==p.userId:(x.users===p.users+1&&(!beforeUserNode||x.userNode!==beforeUserNode))||nodeDelivery;
+      const newBubble=!!x.userNode&&(!beforeUserNode||x.userNode!==beforeUserNode);
+      const clearedEditor=edNow&&!hasDraft(edNow)&&!hasAttachments(edNow);
+      const newUser=p.userId&&x.userId?newBubble&&x.userId!==p.userId&&(clearedEditor||!edNow&&(x.stop||completedDelivery)):(x.users===p.users+1&&newBubble&&(clearedEditor||!edNow&&(x.stop||completedDelivery)))||nodeDelivery;
       if(newUser&&matching&& (p.kind!=='resume'||(r.chat&&r.chat!==s.oldChat))){
         confirmedUserNode=x.userNode;deliveryWait=null;delete s.preflightAttempts;delete s.retryAt;p.confirmed=true;p.confirmedUserId=x.userId;p.confirmedUsers=x.users;s.total++;if(s.contextRun?.enabled)s.contextStarted=true;if(p.kind==='resume'){if(s.preferenceTransfer?.project===r.project&&s.preferenceTransfer.from!==r.canonical){s.preferenceTransfer.target=r.canonical;if(s.lastTransfer?.from===s.preferenceTransfer.from)s.lastTransfer.target=r.canonical;applyPreferenceBundle(r,s.preferenceTransfer);s.preferencesScope=r.canonical;s.recoveryScope=r.canonical;$('roll').value=String(s.turns);syncPromptFields(true);}s.chat=r.chat;delete s.rollOrigin;delete s.payload;delete s.oldChat;delete s.stallFrom;delete s.rollPage;historyRoute=r.canonical;historyChecked=r.canonical;historyScrolled=true;historyFailed=null;delete s.historyIncomplete;syncCounter(r.chat,x);}
         p.at=Date.now();stableKey='';setPhase('waiting','Отправка подтверждена. Ждём окончания ответа.');event('Доставка подтверждена.');if(p.kind==='resume')await loadPolicy();return;
@@ -1218,7 +1324,8 @@ async function step(){
     }
     if(s.phase==='waiting'||s.phase==='handoff'){
       const p=s.pending;if(!p)return halt('Потеряно состояние команды.');
-      if(!x.stop&&!x.after&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Ответ не завершился за отведённое время. Проверь чат.');
+      const completionNotice=completionWait?.notice;
+      if(!completionNotice&&!x.stop&&!x.after&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Ответ не завершился за отведённое время. Проверь чат.');
       const expectedUsers=p.confirmedUsers??p.users+1;
       const sameNode=!!(confirmedUserNode&&x.userNode===confirmedUserNode);
       const sameId=!!(p.confirmedUserId&&x.userId&&x.userId===p.confirmedUserId);
@@ -1232,12 +1339,12 @@ async function step(){
       const anchoredReply=matching&&freshReply&&((p.observedReplyId&&p.observedReplyId===x.answerId)||(p.answerId&&x.previousAnswerId===p.answerId));
       if(anchoredReply&&!directMatch){confirmedUserNode=x.userNode;p.confirmedUsers=x.users;p.observedReplyId=x.answerId;diagnostic('reply-reassociated',x);persist();}
       // A transiently empty or re-rendered transcript is not evidence of another user command.
-      if(!directMatch&&!anchoredReply) {if(!x.stop&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Не удалось подтвердить последний запрос после изменения истории.');diagnostic('reply-identity-wait',x);stableKey='';s.reason='Ожидаем подтверждение последнего запроса после изменения истории.';render();return;}
+      if(!directMatch&&!anchoredReply) {if(!completionNotice&&!x.stop&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Не удалось подтвердить последний запрос после изменения истории.');diagnostic('reply-identity-wait',x);stableKey='';s.reason=completionNotice||'Ожидаем подтверждение последнего запроса после изменения истории.';render();return;}
       if(x.stop){stableKey='';return;}
-      if(C.interruption(alert))return halt('Генерация прервана. Проверь ответ и нажми «Старт».');
+      if(C.interruption(alert)){networkHold('stream',x);return;}
       // A response following the confirmed request is new even if older replies were unloaded.
-      if(!x.after||(p.answerId&&x.answerId&&x.answerId===p.answerId)){if(Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Новый ответ не распознан за отведённое время. Проверь чат.');s.reason='Ожидаем новый распознанный ответ.';render();return;}
-      if(!complete(x,!C.stopStatus(x.answer))){s.reason='Новый ответ найден. Проверяем стабильность.';render();return;}
+      if(!x.after||(p.answerId&&x.answerId&&x.answerId===p.answerId)){if(!completionNotice&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Новый ответ не распознан за отведённое время. Проверь чат.');s.reason=completionNotice||'Ожидаем новый распознанный ответ.';render();return;}
+      if(!complete(x,!C.stopStatus(x.answer))){s.reason=completionNotice||'Новый ответ найден. Проверяем стабильность.';render();return;}
       const st=C.answerStatus(x.answer);syncCounter(r.chat,x,(p.roundAtSend??s.round??0)+1);observeRollCount(r,x,Number.isSafeInteger(p.rollAtSend)?p.rollAtSend+1:0);rollEvidenceRestored=true;
       // Capture only a structured candidate from a confirmed completed reply.
       if(s.contextRun?.enabled){const fields=C.progressNote(x.answer);if(fields){s.progressNote={project:s.project,rev:s.contextRun.rev,url:r.canonical,fields};}else if(C.managedStatus(x.answer)==='CONTINUE'){delete s.progressNote;}}
@@ -1258,13 +1365,13 @@ async function step(){
       if(x.stop){stableKey='';s.reason='Идёт генерация ответа ChatGPT.';render();return;}
       if(!x.users&&!x.assist&&r.chat){if(emptySince===null)emptySince=Date.now();const permit=emptyStartPermit?.route===r.canonical&&!(s.counter?.count>0);if(!permit||Date.now()-emptySince<8000){if(Date.now()-emptySince>=60000)return halt('История существующего чата не загрузилась за 60 секунд. Ничего не отправлено.');s.reason='Ожидаем загрузку существующего чата. Ничего не отправлено.';render();return;}}else emptyStartPermit=null;
       if(x.unrecognizedUsers)return halt('Распознаны ответы, но не запросы. Автоматическая отправка пока небезопасна.');
-      if(C.interruption(alert))return halt('Генерация прервана. Проверь чат.');
+      if(C.interruption(alert)){networkHold('stream',x);return;}
       if(x.users&&!x.after){s.reason='Последний запрос найден, но его ответ не распознан. Не отправляем команду вслепую.';render();if(Date.now()-(s.started||Date.now())>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Текущий ответ не завершился за отведённое время.');if(C.interruption(alert))return halt('Генерация прервана. Проверь чат.');return;}
       if(!x.composer){if(emptySince===null)emptySince=Date.now();if(Date.now()-emptySince>=120000){s.terminalStop={route:location.pathname,status:'UI_EDITOR'};return halt('Редактор не восстановился за 2 минуты. Команда не отправлена.');}if(Date.now()-emptySince>=15000){s.reason=editorProblem(null)+' Ждём восстановления редактора.';render();}return;}emptySince=null;
       if(syncCounter(r.chat,x)){persist();render();}
       // Passive count must never gate the active cycle or move the viewport.
       prepareHistory(r);if(!historyScrolled&&historyScroller(x))s.historyIncomplete=true;syncCounter(r.chat,x);saveHistory(r);render();
-      if(x.users&&!complete(x)){s.reason=x.answer?'Ответ найден. Проверяем, что генерация завершилась и содержимое стабильно.':'Ответ пока пуст или не распознан. Не отправляем команду вслепую.';render();if(!x.answer&&Date.now()-(s.started??Date.now())>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Содержимое ответа не распознано за отведённое время.');return;}
+      if(x.users&&!complete(x)){s.reason=x.answer?'Ответ найден. Проверяем, что генерация завершилась и содержимое стабильно.':'Ответ пока пуст или не распознан. Не отправляем команду вслепую.';render();if(!x.answer&&Date.now()-(s.started??Date.now())>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE){s.reason='Ответ пока не распознан. Ждём обновления истории; исходную команду не повторяем.';render();}return;}
       if(x.answer){const mark=s.terminalOverride;const override=mark?.route===location.pathname&&mark.hash===C.fingerprint(x.answer);if(!override&&projectGate(x.answer))return;}
       if(s.independentRun){if(s.independentRun.anchor!==independentAnchor(x))return halt('История независимой задачи изменилась до отправки. Повтор запрещён.');return await send(s.independentRun.prompt,'work');}
       if(!rollEvidenceRestored){rollEvidenceRestored=true;if(s.rollEvidence?.chat===r.chat&&!(s.checkpoint?.url===r.canonical&&s.checkpoint.answerId&&s.checkpoint.answerId===x.answerId))s.rollEvidence={chat:r.chat,count:visibleCompleted(x)};}
@@ -1279,8 +1386,8 @@ if($('resumePrompt'))$('resumePrompt').onchange=e=>changePrompt('resumePrompt','
 for(const key of ['work','resume'])if($(key+'Preset'))$(key+'Preset').onchange=async e=>{if(e?.isTrusted!==true||running()||lockBusy||policyLoading||!e.target.value)return;$(key+'Prompt').value=e.target.value;await changePrompt(key+'Prompt',key,e);};
 if($('recount'))$('recount').onclick=e=>{if(e?.isTrusted!==true||running()||lockBusy||inflight)return;const r=C.route(location.href);if(!r?.chat)return;prepareHistory(r);if(historyManualKey===r.canonical){cancelHistory();persist();render();return;}cancelHistory();historyChecked=null;historyScrolled=false;historyManualKey=r.canonical;historyManualDraft={chat:r.chat,ids:[],aliases:[],count:0};s.historyIncomplete=true;syncCounter(r.chat,snap());event('Запущена ручная проверка истории.');step();};
 $('contextEnabled').onchange=e=>{if(e?.isTrusted!==true||running())return;contextDirty=true;contextError='';contextMessage();};$('contextCard').oninput=e=>{if(e?.isTrusted!==true||running())return;contextDirty=true;contextError='';contextMessage();};$('contextSave').onclick=saveContext;$('contextUnlink').onclick=unlinkContext;$('contextReload').onclick=e=>{if(e?.isTrusted!==true||running()||lockBusy)return;loadContext(true);};
-if($('countTransfer'))$('countTransfer').onchange=async e=>{if(e?.isTrusted!==true||running()||lockBusy||policyLoading)return;const r=C.route(location.href);if(!r?.chat||r.standalone||policyScope!==r.canonical)return;s.countTransfer=$('countTransfer').checked;await saveEditedPreferences(r);render();};
-$('roll').onchange=async e=>{if(e?.isTrusted!==true||running()||lockBusy||policyLoading)return;const r=C.route(location.href);if(!r?.chat||policyScope!==r.canonical)return;s.turns=C.bounded($('roll').value,1,200,C.defaults.turns);$('roll').value=String(s.turns);persist();await saveEditedPreferences(r);};
+if($('countTransfer'))$('countTransfer').onchange=async e=>{if(e?.isTrusted!==true||running()||lockBusy||policyLoading||s.technicalHold)return;const r=C.route(location.href);if(!r?.chat||r.standalone||policyScope!==r.canonical)return;s.countTransfer=$('countTransfer').checked;await saveEditedPreferences(r);render();};
+$('roll').onchange=async e=>{if(e?.isTrusted!==true||running()||lockBusy||policyLoading)return;const r=C.route(location.href);if(!r?.chat||policyScope!==r.canonical)return;s.turns=C.bounded($('roll').value,1,200,C.defaults.turns);$('roll').value=String(s.turns);await saveEditedPreferences(r);};
 if($('dashboardOpen'))$('dashboardOpen').onclick=async e=>{if(e?.isTrusted!==true)return;const b=$('dashboardOpen'),f=$('dashboardFeedback');b.disabled=true;f.hidden=true;try{const result=await runtimeMessage({type:'open-dashboard'});if(!result?.ok)throw Error('Не удалось открыть список чатов.');}catch{f.textContent='Откройте список через значок ChatFlow в Chrome.';f.hidden=false;}finally{b.disabled=false;}};
 function showPanel(show){if($('panel')&&$('launcher')){$('panel').hidden=!show;$('launcher').hidden=show;}}
 $('min').onclick=e=>{if(e?.isTrusted!==true)return;showPanel(false);};
@@ -1292,7 +1399,7 @@ retireContext=()=>{
   host.hidden=false;host.style.removeProperty('display');showPanel(true);
   $('state').setAttribute('data-phase','paused');$('state').textContent='Расширение обновлено';
   $('reason').textContent='Связь со старой версией потеряна. Обнови эту вкладку (F5). Автоматизация остановлена.';
-  for(const el of shadow.querySelectorAll('button,input,textarea'))el.disabled=true;
+  for(const el of shadow.querySelectorAll('button,input,textarea'))if(el.id!=='start')el.disabled=true;
 };
 function applyAvailability(v){if(contextLost||!v||typeof v.enabled!=='boolean'||!Number.isSafeInteger(v.rev)||v.rev<availability.rev)return;const changed=v.rev!==availability.rev||v.enabled!==availability.enabled;availability=v;host.hidden=!v.enabled;if(!v.enabled)host.style.setProperty('display','none','important');else host.style.removeProperty('display');if(changed){halt('ChatFlow '+(v.enabled?'включён. Запусти цикл вручную.':'выключен пользователем.'),false,true);if(v.enabled)showPanel(true);}}
 function paintAttention(value){if(contextLost||!value||!Number.isSafeInteger(value.count)||value.count<0)return;const n=value.count,b=$('globalAttention'),launcher=$('launcher');if(b){b.hidden=!n;b.textContent=n?'Требуют внимания: '+n+' чат(ов)'+(value.unconfirmed?' · уведомления Chrome не подтверждены: '+value.unconfirmed:'')+' → Все чаты':'';}if(launcher){launcher.textContent=n?'CF · '+n:'CF';launcher.dataset.attention=String(n>0);}const dash=$('dashboardOpen');if(dash)dash.textContent=n?'Все чаты · '+n:'Все чаты';}
@@ -1306,20 +1413,22 @@ $('stop').onclick=e=>{if(e?.isTrusted!==true)return;halt('Остановлено
 $('new').onclick=e=>{if(e?.isTrusted!==true||s.routeHold||s.independentRun||C.route(location.href)?.standalone||!['active','waiting'].includes(s.phase))return;s.manual=true;event('Новый чат откроется после завершения ответа.');};
 $('reset').onclick=e=>{if(e?.isTrusted!==true||running()||lockBusy||inflight||s.safetyBlocked===C.route(location.href)?.canonical||s.independentRun?.route===C.route(location.href)?.canonical&&!s.independentRun.completed)return;cancelHistory();epoch++;release();const safetyBlocked=s.safetyBlocked,counter=s.counter,historyRevision=s.historyRevision,prompts=s.prompts,turns=s.turns,recoverBusy=s.recoverBusy,recoveryPolicy=s.recoveryPolicy,recoveryScope=s.recoveryScope,preferencesScope=s.preferencesScope,preferenceTransfer=s.preferenceTransfer,countTransfer=s.countTransfer;s={owner:id.tabId,phase:'idle',log:[],total:0,round:counter?.count||0,safetyBlocked,counter,historyRevision,prompts,turns,recoverBusy,recoveryPolicy,recoveryScope,preferencesScope,preferenceTransfer,countTransfer,rolls:0,missing:0};const r=C.route(location.href);if(r?.chat)syncCounter(r.chat,snap());persist();render();};
 async function startRun(e,manualConfirmed=false){
-  if(e?.isTrusted!==true||contextLost||!availability.enabled)return;
+  if(e?.isTrusted!==true)return;
+  if(contextLost){$('reason').textContent='Связь со старой версией потеряна. Обнови вкладку (F5), затем нажми запуск.';return;}
+  if(!availability.enabled)return;
   if(startBusy||lockBusy||inflight||independentBusy){s.reason='Завершается текущая проверка состояния. Нажатие не отправило команду.';render();return;}
-  if(running()){const hold=s.routeHold&&C.workRouteWait(s,location.href);if(hold){startBusy=true;render();try{await holdWorkRoute(hold,true);}finally{startBusy=false;render();}}return;}
+  if(running()){const hold=s.routeHold&&C.workRouteWait(s,location.href);if(hold){startBusy=true;render();try{await holdWorkRoute(hold,true);}finally{startBusy=false;render();}}else{s.reason='Цикл уже выполняется. Проверяю сохранённое состояние текущего чата.';render();}return;}
   startBusy=true;render();try{await startRunChecked(manualConfirmed);}finally{startBusy=false;render();if(running())void step();}
 }
 async function startRunChecked(manualConfirmed){
   const requestEpoch=epoch;
   if(saveFailed){if(s.pending?.clicked&&!s.pending.confirmed){const p=s.pending;s.uncertain={route:p.route,users:p.users,assist:p.assist,text:p.text,userId:p.userId||'',answerId:p.answerId||''};}saveFailed=false;if(!await persist()){s.reason='Хранилище недоступно. Запуск не выполнен; повтори после восстановления.';render();return;}}
   if(requestEpoch!==epoch)return;policyRetryAt=0;autoReport=null;delete s.safeReportQueue;const r=C.route(location.href);if(!r?.chat)return halt('Открой существующий обычный чат ChatGPT или чат внутри проекта.');
-  if((s.safetyBlocked&&C.route(s.safetyBlocked)?.chat===r.chat)||independentView?.blocked&&independentUIRoute===r.canonical){s.reason='Эта задача заблокирована. Автоматический повтор запрещён.';render();return;}if(s.independentRun?.route===r.canonical){s.reason='Это отдельная задача очереди. Повтор её команды запрещён.';render();return;}if(s.independentRun){delete s.independentRun;}
+  if((s.safetyBlocked&&C.route(s.safetyBlocked)?.chat===r.chat)||independentView?.blocked&&independentUIRoute===r.canonical){delete s.startRetry;s.reason='Эта задача заблокирована. Автоматический повтор запрещён.';render();return;}if(s.independentRun?.route===r.canonical){delete s.startRetry;s.reason='Это отдельная задача очереди. Повтор её команды запрещён.';render();return;}if(s.independentRun){delete s.independentRun;}
   const activationRev=availability.rev;cancelHistory();await loadPolicy();if(requestEpoch!==epoch||!availability.enabled||availability.rev!==activationRev)return;if(policyLoading||policyError||policyScope!==r.canonical){s.reason=policyError||'Настройки восстановления ещё загружаются.';render();return;}
   if(contextDirty||contextLoading){s.reason='Сохрани или обнови карточку перед запуском. '+contextError;render();return;}
   await loadContext(true);if(requestEpoch!==epoch||!availability.enabled||availability.rev!==activationRev)return;if(contextError||contextCfg.blocked||C.route(location.href)?.canonical!==r.canonical){s.reason=contextError||contextCfg.blocked||'Адрес изменился.';render();return;}
-  lockBusy=true;render();const startEpoch=epoch;const ok=await lease(r.project);lockBusy=false;if(startEpoch!==epoch||C.route(location.href)?.canonical!==r.canonical){release();render();return;}if(!ok)return halt('Другой диспетчер уже работает в этом проекте или блокировка недоступна.');
+  const startEpoch=epoch;let ok=false,attempt=0;while(!ok){if(startEpoch!==epoch||!availability.enabled||availability.rev!==activationRev||C.route(location.href)?.canonical!==r.canonical){delete s.startRetry;return;}if(safetyGate(uiAlerts(),snap(),true))return;lockBusy=true;render();try{ok=await lease(r.project);}finally{lockBusy=false;render();}if(ok)break;if(startEpoch!==epoch||!availability.enabled||availability.rev!==activationRev||C.route(location.href)?.canonical!==r.canonical){delete s.startRetry;return;}s.armed=true;s.phase='paused';s.startRetry={route:r.canonical,project:r.project,attempt:++attempt,at:Date.now()};s.reason='Проект занят другой вкладкой или Chrome API не ответил. Автоповтор запуска через секунду; нажми «Остановить», чтобы отменить.';if(!await persist())return;render();await new Promise(resolve=>setTimeout(resolve,1000));if(!s.armed||!s.startRetry)return;}delete s.startRetry;
   const startSnap=snap();const startEditor=composer();
   if(safetyGate(uiAlerts(),startSnap,true))return;
   const previousStop=s.terminalStop;delete s.terminalOverride;if(previousStop?.route===location.pathname&&previousStop.hash===C.fingerprint(startSnap.answer))s.terminalOverride={route:previousStop.route,hash:previousStop.hash};delete s.terminalStop;

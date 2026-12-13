@@ -34,7 +34,8 @@ def check_new(browser,kind,positive):
   tick(p,35);t=state(p);assert [v['text'] for v in t['sends']]==['WORK DIALOG','RESUME DIALOG'],t['sends'];assert t['state']['phase']=='waiting';tick(p,10);assert len(state(p)['sends'])==2
  else:
   assert not t['navigation'] and len(t['sends'])==1,(t['navigation'],t['sends'])
-  if kind in ('safety','quota'):assert t['state']['phase']=='paused',t['state']
+  if kind=='safety':assert t['state']['phase']=='paused',t['state']
+  if kind=='quota':assert t['state']['phase'] in ('active','waiting'),t['state']
  p.close()
 cases=[(k,True) for k in ['wrapped','role','dil-shell','explicit','deep','tabindex','labelled','action-first','split']]+[(k,False) for k in ['old','user','quote','neutral','authored','hidden','hidden-action','unrelated','ambiguous','safety','quota']]
 with sync_playwright() as pw:

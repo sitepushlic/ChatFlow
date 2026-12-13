@@ -33,7 +33,7 @@ def stop_status(text,expected='paused'):
   begin(page,panel);finish(page,text);assert nsend(page)==1 and phase(page)==expected,state(page);tick(page,100);assert nsend(page)==1
  return scenario
 def quota(page,panel):
- page.evaluate("document.body.insertAdjacentHTML('beforeend','<div role=alert>message limit</div>')");start(panel);tick(page,25);assert nsend(page)==0 and phase(page)=='paused' and not state(page)['navigation']
+ page.evaluate("document.body.insertAdjacentHTML('beforeend','<div role=alert>message limit</div>')");start(panel);tick(page,25);assert nsend(page)==0 and phase(page)=='active' and not state(page)['navigation']
 def unsaved(page,panel):
  open_card(panel);panel.locator('#contextCard').fill(CARD+' Изменение');start(panel);tick(page,25);assert nsend(page)==0 and phase(page)=='idle';panel.locator('#contextSave').click();panel.locator('#contextStatus').get_by_text('Проектный режим',exact=False).wait_for() if False else None;tick(page,3);start(panel);tick(page,25);assert nsend(page)==1 and 'Изменение' in state(page)['sends'][0]['text']
 def scope_isolation(page,panel):

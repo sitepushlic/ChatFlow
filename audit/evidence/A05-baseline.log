@@ -1,0 +1,16 @@
+PASS english
+PASS native-short-alert
+FAIL old-plain AssertionError(('https://chatgpt.com/g/g-p-fixture/project', 'Переходим на страницу того же проекта.'))
+FAIL old-alert AssertionError(('https://chatgpt.com/g/g-p-fixture/project', 'Переходим на страницу того же проекта.'))
+FAIL opacity-parent AssertionError(('https://chatgpt.com/g/g-p-fixture/project', 'Переходим на страницу того же проекта.'))
+FAIL opacity-text AssertionError(('https://chatgpt.com/g/g-p-fixture/project', 'Переходим на страницу того же проекта.'))
+FAIL quoted-card AssertionError(('https://chatgpt.com/g/g-p-fixture/project', 'Переходим на страницу того же проекта.'))
+FAIL duplicate-action AssertionError(('https://chatgpt.com/g/g-p-fixture/project', 'Переходим на страницу того же проекта.'))
+FAIL help-fragment AssertionError(('https://chatgpt.com/g/g-p-fixture/project', 'Переходим на страницу того же проекта.'))
+FAIL alert-aria-hidden AssertionError('Лимит ChatGPT. Автоматическое возобновление отключено.')
+FAIL alert-inert AssertionError('Лимит ChatGPT. Автоматическое возобновление отключено.')
+FAIL quoted-network AssertionError('Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.')
+FAIL sidebar-network AssertionError('Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.')
+PASS ambiguous-with-quota
+PASS ambiguous-with-safety
+RESULT 4/15

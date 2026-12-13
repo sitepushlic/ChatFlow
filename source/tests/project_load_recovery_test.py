@@ -38,7 +38,7 @@ def hidden_attachment(p,q):
 def offline(p,q):
  go(p,q);p.evaluate('window.__test.online=false');tick(p,100);assert not retries(p) and status(p)=='rollover';no_send(p);p.evaluate('window.__test.online=true');tick(p,35);assert retries(p)==[URL],retries(p)
 def limit(p,q):
- go(p,q);alert(p,'Usage limit reached');tick(p,35);assert not retries(p) and status(p)=='paused';no_send(p)
+ go(p,q);alert(p,'Usage limit reached');tick(p,35);assert not retries(p) and status(p)=='waiting';no_send(p)
 def safety(p,q):
  go(p,q);alert(p,'Этот контент нельзя показать из соображений безопасности');tick(p,35);assert not retries(p) and status(p)=='paused';no_send(p)
 def manual_stop(p,q):

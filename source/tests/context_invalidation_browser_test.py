@@ -14,7 +14,7 @@ with sync_playwright() as p:
   if mode=='waiting':tick(page,25);assert len(state(page)['sends'])==1
   sends=len(state(page)['sends']);page.evaluate('window.__test.invalid=true');tick(page,10)
   assert 'F5' in panel.locator('#reason').text_content(), panel.locator('#reason').text_content()
-  assert panel.locator('#start').is_disabled()
+  assert panel.locator('#start').is_enabled()
   calls=state(page)['apiCalls'];page.evaluate('window.__finish("Answer")');tick(page,30)
   t=state(page);assert len(t['sends'])==sends and not t['navigation'] and t['apiCalls']==calls,(mode,t)
   assert not errors,errors

@@ -33,7 +33,7 @@ def answer_alert(page,panel,txt):
 def user_alert(page,panel):
  edit(page,"()=>{let a=document.querySelector('[data-search-result-target]');let n=document.createElement('span');n.setAttribute('role','alert');n.textContent='Usage limit reached';a.append(n)}");expected_send(page,panel)
 def real_quota(page,panel):
- edit(page,"()=>{let n=document.createElement('div');n.setAttribute('role','alert');n.textContent='Usage limit reached';document.body.append(n)}");t=run(page,panel);assert not t['sends'] and t['state']['phase']=='paused',t
+ edit(page,"()=>{let n=document.createElement('div');n.setAttribute('role','alert');n.textContent='Usage limit reached';document.body.append(n)}");t=run(page,panel);assert not t['sends'] and t['state']['phase']=='active',t
 
 def image_answer(page,panel):
  edit(page,"()=>{window.__user('Create image');let a=document.createElement('div');a.setAttribute('data-dil-response','');a.dataset.dilMessageId='media-final';document.querySelector('#messages').append(a);a.innerHTML='<img src=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221%22 height=%221%22/%3E\" alt=\"Generated image\">'}");assert count(panel)=='3 / 7',count(panel);expected_send(page,panel)

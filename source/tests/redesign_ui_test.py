@@ -17,6 +17,6 @@ with sync_playwright() as p:
  page.emulate_media(color_scheme='light');panel.locator('section').screenshot(path=str(EXT.parent/'previews'/'panel_0.6.0_light.png'))
  page.set_viewport_size({'width':360,'height':500});rect=panel.locator('section').bounding_box();assert rect['x']>=0 and rect['x']+rect['width']<=360 and rect['y']>=0 and rect['y']+rect['height']<=500
  print('PASS: narrow viewport fits with internal scrolling')
- page.set_viewport_size({'width':1280,'height':900});start(panel);tick(page,25);assert panel.locator('#start').is_disabled() and panel.locator('#stop').is_enabled();panel.locator('#stop').click();tick(page,25);assert state(page)['state']['phase']=='paused' and not panel.locator('#start').is_disabled()
+ page.set_viewport_size({'width':1280,'height':900});start(panel);tick(page,25);assert panel.locator('#start').is_enabled() and panel.locator('#stop').is_enabled();panel.locator('#stop').click();tick(page,25);assert state(page)['state']['phase']=='paused' and panel.locator('#start').is_enabled()
  print('PASS: existing start and stop handlers still work')
  page.close();browser.close()

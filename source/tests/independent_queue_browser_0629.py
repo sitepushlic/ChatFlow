@@ -36,7 +36,7 @@ def active(p,q):
  start(q);run(p,18);assert n(p)==1;eligible(p);run(p,20);assert n(p)==1 and state(p)['claims']==0
 
 def reload_block(p,q):
- warning(p,q,'ru');saved=s(p);p.set_content(HTML);p.evaluate(CORE);src=INJECT.replace('now:0,state:null','now:100000,state:'+json.dumps(saved,ensure_ascii=False));p.evaluate(src,{'source':CONTENT,'prior':3,'mode':'normal'});q=p.locator('#chatflow-host');q.locator('#start').wait_for();p.evaluate('window.__test.blocked=true');run(p,50);assert n(p)==0 and q.locator('#start').is_disabled() and s(p)['phase']=='paused' and s(p)['safetyBlocked']==TARGET
+ warning(p,q,'ru');saved=s(p);p.set_content(HTML);p.evaluate(CORE);src=INJECT.replace('now:0,state:null','now:100000,state:'+json.dumps(saved,ensure_ascii=False));p.evaluate(src,{'source':CONTENT,'prior':3,'mode':'normal'});q=p.locator('#chatflow-host');q.locator('#start').wait_for();p.evaluate('window.__test.blocked=true');run(p,50);assert n(p)==0 and q.locator('#start').is_enabled() and s(p)['phase']=='paused' and s(p)['safetyBlocked']==TARGET
 
 def reload_running(p,q):
  runq(p,q);saved=s(p);# Reconstruct the same request already being generated; no second click is allowed.

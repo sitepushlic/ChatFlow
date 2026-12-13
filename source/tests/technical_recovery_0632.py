@@ -30,7 +30,7 @@ def delayed_button_user_draft(p,q):
 def delayed_button_safety(p,q):
  p.evaluate('document.querySelector("#composer-submit-button").disabled=true');start(q);tick(p,250);alert(p,'Этот контент нельзя показать из соображений безопасности');p.evaluate('document.querySelector("#composer-submit-button").disabled=false');tick(p,60);assert nsend(p)==0 and phase(p)=='paused' and not state(p)['state'].get('technicalHold') and state(p)['state']['terminalStop']['status']=='SAFETY'
 def delayed_button_limit(p,q):
- p.evaluate('document.querySelector("#composer-submit-button").disabled=true');start(q);tick(p,250);alert(p,'Usage limit reached');p.evaluate('document.querySelector("#composer-submit-button").disabled=false');tick(p,60);assert nsend(p)==0 and phase(p)=='paused' and not state(p)['state'].get('technicalHold')
+ p.evaluate('document.querySelector("#composer-submit-button").disabled=true');start(q);tick(p,250);alert(p,'Usage limit reached');p.evaluate('document.querySelector("#composer-submit-button").disabled=false');tick(p,60);assert nsend(p)==0 and phase(p)=='active' and not state(p)['state'].get('technicalHold')
 def delayed_resume(p,q):
  start(q);tick(p,25);assert state(p)['navigation']==ROOT;p.evaluate('window.__next();document.querySelector("#composer-submit-button").disabled=true');tick(p,250);assert nsend(p)==0 and state(p)['state'].get('technicalHold');p.evaluate('document.querySelector("#composer-submit-button").disabled=false');tick(p,60);assert nsend(p)==1 and state(p)['sends'][0]['text']=='RESUME DIALOG' and phase(p)=='waiting',(phase(p),state(p)['state'].get('reason'),state(p)['sends'])
 def delayed_reload(p,q):
