@@ -1,0 +1,19 @@
+✔ audit F44: one transient dispatcher DOM exception retries without pausing or resending (177.926124ms)
+✔ audit F44: transient DOM exception after ambiguous click keeps observing and never re-clicks (28.196403ms)
+✔ audit F44: transient DOM exception before click retains exact draft and retries only after validation (22.235494ms)
+✔ audit F44: trusted Stop cancels a scheduled startup recovery (18.20552ms)
+✔ audit F44: startup DOM exception after route change cannot bind retry to the new chat (11.493675ms)
+✔ attack: unknown button waits without unsafe click (134.770021ms)
+✔ attack: disabled button waits without unsafe click (102.156811ms)
+✔ attack: ariaDisabled button waits without unsafe click (116.908433ms)
+✔ attack: hidden button waits without unsafe click (100.565541ms)
+✔ attack: voice button waits without unsafe click (135.704416ms)
+✔ attack: duplicate button waits without unsafe click (123.316319ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1246.591036
