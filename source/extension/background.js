@@ -72,7 +72,10 @@ function cleanIndependentTasks(r,items,st){
  const C=globalThis.ChatFlowCore;if(!Array.isArray(items)||items.length>12)throw Error('До 12 независимых задач.');
  const seen=new Set(),forbidden=new Set([C.initial,C.resumeText,C.safeFollowup,st?.prompts?.work,st?.prompts?.resume,st?.pending?.text].filter(Boolean).map(C.normalize));
  return items.map(v=>{const target=independentRoute(v?.route),prompt=typeof v?.prompt==='string'?v.prompt.trim():'';
-  if(!target?.chat||target.canonical!==v.route||target.chat===r.chat||target.project===r.project||seen.has(target.chat))throw Error('Для каждой задачи нужен отдельный существующий чат другого проекта или обычный чат.');
+  // An explicitly preapproved task may live in a sibling chat of the same
+  // project. Isolation is by conversation identity and exact prompt, not by
+  // project boundary; only the blocked source conversation is quarantined.
+  if(!target?.chat||target.canonical!==v.route||target.chat===r.chat||seen.has(target.chat))throw Error('Для каждой задачи нужен отдельный существующий чат.');
   if(!prompt||prompt.length>500||/[\r\n\u0000-\u001f]/.test(prompt)||forbidden.has(C.normalize(prompt))||/^(?:продолж(?:ай|и|ить)|возобнови|continue|resume)(?:\b|\s|$)/iu.test(prompt))throw Error('Нужна конкретная самостоятельная задача, а не команда продолжения.');
   seen.add(target.chat);return {route:target.canonical,prompt,status:'queued'};
  });

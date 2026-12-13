@@ -41,4 +41,6 @@
 
 Переданный архив `ChatFlow_Suite_v0.6.36_RC.zip` использован базой, а не заменён предыдущим 0.6.35 кандидатом. Сохранены изменения F25/F33–F35; объединены постоянная доступность Start, таймаут Web Lock, повтор истории и автоматическое восстановление `state-put` с backoff и блокировкой dispatch до durable write. Проверки: Node 523/523, simulation 166/166, 10 фиксированных seed 10/10, включая 30 pairwise и 100 ответов/10 переносов/20 content reload. Это не живая Chrome/MV3 приёмка. Отчёт и SHA: `audit/INTEGRATION_0.6.36.md`; настоящий Chromium/`chrome://extensions` заблокированы средой; статус остаётся FAIL / RC only.
 
+Продолжение того же прохода: найден и исправлен F39 — запрещался заранее разрешённый независимый sibling-чат того же проекта. Добавлены два same-project regression, включая safety block первого sibling с продолжением следующего разрешённого. Независимый MATRIX_SAFETY повторил проверку; target 18/18 и полный Node 525/525 PASS. Синтетика; R77 остаётся не принят в live/MV3.
+
 Перекрёстное read-only покрытие диапазонов R01–R84: six reviewers ran focused tests and documented exact partial evidence and gaps. No per-ID status was upgraded. ТЗ требует уточнения для четырёх сгруппированных диапазонов, где число условий не совпадает с числом ID. См. `audit/MATRIX_REVIEW_0.6.36.md` и `audit/agents/MATRIX_*_2026-12-13.md`.
