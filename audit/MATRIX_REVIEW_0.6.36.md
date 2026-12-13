@@ -25,7 +25,7 @@
 |---|---|---|
 | R01–R12 | 28/28 target Node + 1/1 сохранение порога, unit/mock | Нет exact per-ID sequence, same-chat/two-tab, concurrent transfers, полных границ 0/1/29/30 и счётчика off |
 | R13–R20, R53–R60 | 77/77 focused Node history/core | Четыре Chromium DOM набора не стартовали: отсутствует `/usr/lib/chromium/chromium`; нет real card capture и полного per-ID доказательства |
-| R21–R28 | 18/18 targeted Node delivery/preflight | Нет позднего появления именно Send, реального editor remount и потери фокуса; нет live DOM |
+| R21–R28 | 18/18 targeted Node delivery/preflight; после F40 добавлены 2 UI timeout recovery regressions | Нет позднего появления именно Send, реального editor remount и потери фокуса; нет live DOM |
 | R29–R44 | `durable_preferences.test.js` 24/24; общая simulation 166/166 | Реальные incident URL, новая вкладка, F5, обновление расширения, restart Chrome с новыми `tabId` не проверены |
 | R45–R52 | storage retry 3/3, lock 2/2, background mock 8/8, checkpoint/backup 30/30 | Реальные storage quota, service worker termination/restart, задержанный MV3 callback и Stop во время незавершённой записи не проверены |
 | R69–R84 | 297/297 в `simulation`, `independent_queue_0629`, `attention`, `studio`, `managed`; после исправления F39 — `independent_queue_0629` 18/18 | Same-project sibling queue получила synthetic coverage и независимый повторный просмотр; R71 выбранный plugin и R83 реальный Windows toast/sound не проверены; live/MV3 отсутствует |
@@ -42,4 +42,5 @@
 - Р01–R84 остаются `NOT_RUN_AS_SPECIFIED` до появления уникальной процедуры на ID и её точного прогона.
 - Настоящий Chrome MV3 (content + worker + storage + popup), живой ChatGPT, три одновременных проекта/пять вкладок, UI/Windows notifications не проверены.
 - После исходного cross-check найден F39: код запрещал заранее разрешённую независимую очередь в sibling-чате того же проекта. Ограничение исправлено, два regression-сценария проверяют same-project dispatch и изоляцию уже заблокированного sibling; `audit/F39-SAME-PROJECT-QUEUE.md`. Это повышает synthetic coverage R77, но не закрывает его как live/per-ID приёмку.
+- После проверки самопауз найден F40: UI editor/dialog timeout переводил техническое ожидание в `paused`. Исправлено безопасное ожидание UI с продолжением после восстановления, два synthetic regressions; независимый review `audit/agents/MATRIX_LIFECYCLE_F40_2026-12-13.md`. Полный UI/Chrome сценарий всё ещё не принят.
 - Сводная трассировка: `TRACEABILITY.tsv`; целевые логи и полный текущий Node TAP перечислены в `TEST_MATRIX.md`.

@@ -43,4 +43,6 @@
 
 Продолжение того же прохода: найден и исправлен F39 — запрещался заранее разрешённый независимый sibling-чат того же проекта. Добавлены два same-project regression, включая safety block первого sibling с продолжением следующего разрешённого. Независимый MATRIX_SAFETY повторил проверку; target 18/18 и полный Node 525/525 PASS. Синтетика; R77 остаётся не принят в live/MV3.
 
+Дополнительно найден F40: UI editor/dialog timeout самопроизвольно переводил задачу в paused. Исправлено: не отправлять при отсутствующем редакторе/открытом диалоге, сохранять armed, продолжать автоматически после восстановления интерфейса. Независимая проверка MATRIX_LIFECYCLE: target 2/2 и защита Stop/safety/NEED_USER/uncertain-delivery 9/9 PASS; full Node 527/527 и simulation 168/168. Synthetic only, не Chrome/MV3.
+
 Перекрёстное read-only покрытие диапазонов R01–R84: six reviewers ran focused tests and documented exact partial evidence and gaps. No per-ID status was upgraded. ТЗ требует уточнения для четырёх сгруппированных диапазонов, где число условий не совпадает с числом ID. См. `audit/MATRIX_REVIEW_0.6.36.md` и `audit/agents/MATRIX_*_2026-12-13.md`.

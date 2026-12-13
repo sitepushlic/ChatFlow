@@ -2,8 +2,8 @@
 
 | Набор | Результат | Тип доказательства |
 |---|---:|---|
-| Полный Node suite объединённой версии | 525/525 PASS, exit 0 | Локальные unit/VM/simulation; актуальный прогон `logs/node-full-0636-r77.tap` |
-| Simulation | 166/166 PASS | Synthetic DOM/storage; includes state-write retry, safety holds |
+| Полный Node suite объединённой версии | 527/527 PASS, exit 0 | Локальные unit/VM/simulation; актуальный прогон `logs/node-full-0636-f40.tap` |
+| Simulation | 168/168 PASS | Synthetic DOM/storage; includes state-write retry, safety holds, F40 waits |
 | State-write outage | PASS после более чем 3 неудачных попыток | Synthetic storage fault; подтверждённое сообщение не дублируется |
 | Pairwise chaos | 30/30 PASS | Synthetic fault combinations |
 | Endurance | 100 ответов, 10 переносов, 20 reloads | Content script reload only; no worker restart |
@@ -17,6 +17,10 @@
 ## Дополнение после F39 — same-project independent queue
 
 В `cleanIndependentTasks()` удалён ошибочный запрет для заранее разрешённого sibling-чата того же проекта. Добавлены два regressions: sibling dispatch разрешён; если конкретный sibling затем получает safety block, он исключается, а следующая заранее разрешённая задача того же проекта остаётся доступна. Target suite: 18/18 PASS. Повторный полный Node suite: 525/525 PASS, TAP `logs/node-full-0636-r77.tap`. Результат synthetic/mock; R77 остаётся `NOT_RUN_AS_SPECIFIED` до точного per-ID и реального MV3/ChatGPT прогона.
+
+## Дополнение после F40 — временные UI-блокеры
+
+Долгий таймаут отсутствующего редактора или открытого диалога теперь оставляет цикл активным/armed. Вкладка ждёт без отправки и продолжает после восстановления UI. Две regressions (отсутствие редактора >2 минут; диалог >2 минут и закрытие) прошли в simulation; suite 168/168. Полный Node suite 527/527 PASS: `logs/node-full-0636-f40.tap`. Synthetic, не live UI.
 
 Сценарии и нагрузки Node являются синтетическими. Полное независимое заключение остаётся **FAIL / RC only**.
 
@@ -50,7 +54,7 @@ A02 сообщил 30/30 целевых route/preference тестов. A04 со�
 | R01–R12 lifecycle/counters | 28/28 + 1/1 | Unit/mock; exact per-ID sequence, same-chat/two-tab, concurrent transfers и полные пороги отсутствуют |
 | R13–R20, R53–R60 DOM/history | 77/77 | Node fixtures; browser suites failed before first case |
 | R21–R28 delivery/editor | 18/18 | Synthetic; late Send, real remount и focus loss не покрыты; 9 условий на 8 IDs |
-| R29–R44 routes/transfers | 24/24 durable preferences; 166/166 simulation | Mock/synthetic; actual incident URLs, F5/update/restart/new tab IDs NOT_RUN |
+| R29–R44 routes/transfers | 24/24 durable preferences; full simulation now 168/168 | Mock/synthetic; actual incident URLs, F5/update/restart/new tab IDs NOT_RUN |
 | R45–R52 storage/MV3 | 3/3 + 2/2 + 8/8 + 30/30 | Mock only; nine subconditions for eight IDs, actual worker/quota NOT_RUN |
 | R61–R68 network/watchdog | 38/38 | Synthetic; exact 9/10/29/30 sweep, dialog close and complete UI timeout sequences NOT_RUN |
 | R69–R84 safety/queue/Studio | Initial 297/297; after F39 target 18/18 | Synthetic/mock; R77 same-project queue covered synthetically; R71 selected plugin, Windows notification/sound and MV3 NOT_RUN |

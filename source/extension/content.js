@@ -53,7 +53,7 @@ let diagnosticLast="", diagnosticAt=-Infinity;
 // The scroll scan is document-local; never reuse an old "complete" flag after reload.
 let historyScan=null, historyChecked=null, historyFailed=null, historyRestoring=null, historyRoute=null, historyScrolled=false, historyRetryAt=0, historyRetryCount=0, historyManualKey=null, historyDeadline=null, historyAnchor=null, historyManualDraft=null, historyReplacePending=null;
 const HISTORY_BUDGET=90000, HISTORY_MAX_RETRIES=1;
-let stallWatch=null;
+let stallWatch=null,editorWaitNotified=false,dialogWaitNotified=false;
 const MINUTE=60000;
 const policyDefaults={refresh:true,refreshMinutes:10,transfer:true,transferMinutes:30};
 function policy(value){return {refresh:typeof value?.refresh==='boolean'?value.refresh:true,refreshMinutes:C.bounded(value?.refreshMinutes,1,120,10),transfer:typeof value?.transfer==='boolean'?value.transfer:true,transferMinutes:C.bounded(value?.transferMinutes,1,120,30)};}
@@ -1191,8 +1191,8 @@ function completionLiveness(r,x){
   completionWait.seen=now;
   if(!x.composer){
     if(completionWait.editorSince===null)completionWait.editorSince=now;
-    if(now-completionWait.editorSince>=120000){if(confirmedOrdinaryWork()){replyHold('editor',x);return true;}s.terminalStop={route:location.pathname,status:'UI_EDITOR'};halt('Редактор не восстановился за 2 минуты. Требуется внимание; команда не отправлена.');return true;}
-  }else completionWait.editorSince=null;
+    if(now-completionWait.editorSince>=120000){if(confirmedOrdinaryWork()){replyHold('editor',x);return true;}if(!editorWaitNotified){editorWaitNotified=true;s.reason='Редактор не восстановился за 2 минуты. Цикл сохранён и ждёт; команда не отправляется.';event(s.reason);}return true;}
+  }else{completionWait.editorSince=null;editorWaitNotified=false;}
   if(x.after&&x.answer&&completionWait.since===null)completionWait.since=now;
   if(completionWait.since!==null&&now-completionWait.since>=180000){if(confirmedOrdinaryWork()){replyHold('answer',x);return false;}s.terminalStop={route:location.pathname,status:'UI_UNSTABLE'};halt('Завершение ответа не удалось подтвердить за 3 минуты. Требуется внимание; команда не отправлена.');return true;}
   return false;
@@ -1309,7 +1309,7 @@ async function step(){
     if(s.contextRun?.link){const checkEpoch=epoch;if(!await saveQueue||checkEpoch!==epoch||!running())return;let check;try{check=await runtimeMessage({type:'context-check'});}catch{}if(checkEpoch!==epoch||!running())return;if(!check?.ok)return halt(check?.error||'Не удалось подтвердить действующую попытку Studio.');}
     const alert=uiAlerts();if(C.limit(alert)){s.reason='Достигнут лимит ChatGPT. Цикл сохранён и ждёт снятия лимита; команда не повторяется.';render();return;}if(s.quotaWait){delete s.quotaWait;s.reason='Лимит снят. Продолжаем с сохранённой контрольной точки.';event(s.reason);}
     let x=snap();if(safetyGate(alert,x))return;const hadNetwork=!!s.network;const net=networkSignal(alert);if(C.contextNotice(alert)&&!net&&s.network?.kind==='verify'){delete s.network;}if(!net&&holdInterruptedTransport(x,alert)){clearStall();return;}if(networkGate(x,net)){clearStall();return;}if(hadNetwork)x=snap();
-    if(blockingDialog()){clearStall();stableKey='';const now=Date.now();if(dialogSince===null)dialogSince=now;if(now-dialogSince>=120000){s.terminalStop={route:location.pathname,status:'UI_DIALOG'};return halt('Диалоговое окно не закрыто за 2 минуты. Требуется внимание; команда не отправлена.');}s.reason='Открыто диалоговое окно. Ждём закрытия; ничего не отправляем.';if(s.pending)s.pending.at=now;if(s.phase==='rollover')s.rollStarted=now;render();return;}dialogSince=null;
+    if(blockingDialog()){clearStall();stableKey='';const now=Date.now();if(dialogSince===null)dialogSince=now;if(now-dialogSince>=120000&&!dialogWaitNotified){dialogWaitNotified=true;s.reason='Диалоговое окно открыто больше 2 минут. Цикл сохранён и продолжится после его закрытия; команда не отправляется.';event(s.reason);}else if(!dialogWaitNotified)s.reason='Открыто диалоговое окно. Ждём закрытия; ничего не отправляем.';if(s.pending)s.pending.at=now;if(s.phase==='rollover')s.rollStarted=now;render();return;}dialogSince=null;dialogWaitNotified=false;
     if(!s.retryDraft&&!C.contextNotice(alert)&&completionLiveness(r,x))return;
     if(s.retryDraft?.kind){
       const retry=s.retryDraft,ed=composer();
@@ -1425,7 +1425,7 @@ async function step(){
       if(x.unrecognizedUsers)return halt('Распознаны ответы, но не запросы. Автоматическая отправка пока небезопасна.');
       if(C.interruption(alert)){networkHold('stream',x);return;}
       if(x.users&&!x.after){s.reason='Последний запрос найден, но его ответ не распознан. Не отправляем команду вслепую.';render();if(Date.now()-(s.started||Date.now())>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE)return halt('Текущий ответ не завершился за отведённое время.');if(C.interruption(alert))return halt('Генерация прервана. Проверь чат.');return;}
-      if(!x.composer){if(emptySince===null)emptySince=Date.now();if(Date.now()-emptySince>=120000){s.terminalStop={route:location.pathname,status:'UI_EDITOR'};return halt('Редактор не восстановился за 2 минуты. Команда не отправлена.');}if(Date.now()-emptySince>=15000){s.reason=editorProblem(null)+' Ждём восстановления редактора.';render();}return;}emptySince=null;
+      if(!x.composer){if(emptySince===null)emptySince=Date.now();if(Date.now()-emptySince>=120000){if(!editorWaitNotified){editorWaitNotified=true;s.reason='Редактор не восстановился за 2 минуты. Цикл сохранён и ждёт; команда не отправляется.';event(s.reason);}}else if(Date.now()-emptySince>=15000){s.reason=editorProblem(null)+' Ждём восстановления редактора.';render();}return;}emptySince=null;editorWaitNotified=false;
       if(syncCounter(r.chat,x)){persist();render();}
       // Passive count must never gate the active cycle or move the viewport.
       prepareHistory(r);if(!historyScrolled&&historyScroller(x))s.historyIncomplete=true;syncCounter(r.chat,x);saveHistory(r);render();

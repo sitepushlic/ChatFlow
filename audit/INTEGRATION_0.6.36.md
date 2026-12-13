@@ -17,12 +17,15 @@
 
 Дополнительное исправление F39: очередь заранее разрешённых независимых задач теперь может адресовать отдельный sibling-чат того же проекта. Запрет на текущий диалог, повторные цели, общие команды продолжения и чужой origin сохранён; независимость всё равно задаётся владельцем заранее и проверяется маршрутом.
 
+Дополнительное исправление F40: потеря редактора или открытый диалог больше не выключают цикл по 2-минутному таймауту. Состояние остаётся armed, отправка не идёт до восстановления UI, затем шаг продолжается автоматически.
+
 ## Повторная проверка
 
 - `node --test source/tests/independent_queue_0629.test.js` — **18/18 PASS**, включая same-project sibling dispatch и изоляцию заблокированного sibling.
-- `node --test source/tests/*.test.js` — **525/525 PASS**, exit 0; полный TAP: `audit/logs/node-full-0636-r77.tap`. Это локальные unit/VM/simulation тесты.
+- `node --test source/tests/*.test.js` — **527/527 PASS**, exit 0; полный TAP: `audit/logs/node-full-0636-f40.tap`. Это локальные unit/VM/simulation тесты.
+- `node --test source/tests/simulation.test.js` — **168/168 PASS** (включает две F40 проверки), TAP `audit/logs/simulation-0636-f40.tap`.
 - `node --test source/tests/background.test.js` — **8/8 PASS**, включая один concurrent mock-прогон 5 вкладок / 3 проекта; это не MV3 worker.
-- `node --test source/tests/simulation.test.js` — **166/166 PASS**; включает 30 парных сбоев, 10 фиксированных recovery seed, 100 ответов, 10 переносов и 20 перезагрузок content script. Это synthetic-испытание, не worker restart. Лог: `audit/logs/simulation-0636-seeds.tap`; отдельный seed-прогон 10/10: `audit/logs/seeded-chaos-0636.tap`.
+- Ранее зафиксированная simulation endurance: 30 парных сбоев, 10 фиксированных recovery seed, 100 ответов, 10 переносов и 20 перезагрузок content script. В актуальном полном simulation suite 168/168 PASS. Это synthetic-испытание, не worker restart. Логи: `audit/logs/simulation-0636-f40.tap`, предыдущий seed-прогон `audit/logs/seeded-chaos-0636.tap`.
 - Отдельная длительная storage fault-проверка прошла: запись оставалась недоступна больше трёх прежних попыток, после восстановления тест подтвердил продолжение и отсутствие дублирующей команды.
 - `python3 source/tests/technical_holds_0636.py` — **не стартовал**: Playwright не нашёл `/usr/lib/chromium/chromium`; ни один сценарий этой команды не выполнен.
 - Chrome MV3/live ChatGPT — **NOT_RUN**. Cloud Chrome отклонил `chrome://extensions` политикой протокола; обход не предпринимался.
@@ -33,6 +36,6 @@
 
 ## Сборка
 
-Обновлённый после F39 `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 131940 байт, SHA-256 `3c2714fa789d1c2068f23f73c791fd197d96bceb18ee289efb46aa1f0dcbc843`. Архив проверен `ZipFile.testzip()`, содержит 18 файлов, `manifest.json` имеет версию 0.6.36. Упакованный `background.js` побайтно совпадает с исходником (SHA-256 `6b9734b0e5a2fb241608f167dba8f3da64deafb2421d1095752747716b4313f3`), `content.js` совпадает с исходником (SHA-256 `610a2d6ccc7df62ef491913e8393bb85e1ebf9ec64d370f608a726131910a6b7`).
+Обновлённый после F40 `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 132042 байта, SHA-256 `a6084c8b412c6ab5fd3bc4802c3d82988b327ceddadb2fbbfe4fe5676e9dd766`. Архив проверен `ZipFile.testzip()`, содержит 18 файлов, manifest 0.6.36. Вложенные `background.js` и `content.js` побайтно совпадают с исходниками; SHA-256 соответственно `6b9734b0e5a2fb241608f167dba8f3da64deafb2421d1095752747716b4313f3` и `3c0b34d332d8ad7ca4cdcf094ab753247ddc891a4ec4c5eee107d78348b60ee0`.
 
 **Вердикт: FAIL / RC only.** Доказательств, достаточных для заявления о готовности, пока нет.
