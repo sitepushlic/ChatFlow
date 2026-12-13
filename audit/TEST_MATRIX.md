@@ -2,14 +2,14 @@
 
 | Набор | Результат | Тип доказательства |
 |---|---:|---|
-| Полный Node suite объединённой версии | 513/513 PASS, exit 0 | Локальные unit/VM/simulation; `logs/node-full-513-0636.tap` |
-| Simulation | 156/156 PASS | Synthetic DOM/storage; includes state-write retry, safety holds |
+| Полный Node suite объединённой версии | 523/523 PASS, exit 0 | Локальные unit/VM/simulation; `logs/node-full-0636-seeds.tap` |
+| Simulation | 166/166 PASS | Synthetic DOM/storage; includes state-write retry, safety holds |
 | State-write outage | PASS после более чем 3 неудачных попыток | Synthetic storage fault; подтверждённое сообщение не дублируется |
 | Pairwise chaos | 30/30 PASS | Synthetic fault combinations |
 | Endurance | 100 ответов, 10 переносов, 20 reloads | Content script reload only; no worker restart |
 | Изоляция фоновых состояний в 5 mock-вкладках / 3 mock-проектах | 1/1 PASS (в составе 8 тестов background) | Node mock `background.test.js`; это не настоящий MV3 worker и не live UI |
 | Полные R01–R84 | NOT_RUN_AS_SPECIFIED | Все 84 строки сохранены в `TRACEABILITY.tsv`; per-ID full steps не исполнены |
-| 10 seed | NOT_RUN | Нет отдельного seed-прогона |
+| 10 фиксированных recovery seed | 10/10 PASS | Deterministic simulation; `logs/seeded-chaos-0636.tap`, не live/MV3 |
 | 3 проекта / 5 вкладок в реальном браузере | NOT_RUN | Нет совместного MV3-погона; mock-покрытие отмечено отдельно выше |
 | 0.6.36 Playwright DOM | NOT_RUN | Chromium launcher завершился с кодом 127; binary отсутствует |
 | Chrome MV3 / live ChatGPT | NOT_RUN | `chrome://extensions` отклонён cloud-browser URL policy |
@@ -33,6 +33,6 @@
 
 A02 сообщил 30/30 целевых route/preference тестов. A04 сообщил 33/33 для смешанной разметки, reassociation и history stall. A05 сообщил 35/35 card scenarios и 9/9 network cases. A08 прошёл 97/97 focused security/queue tests. A10 повторил две целевые выборки, обе 42/42.
 
-Полная матрица R01–R84 не завершена. Закрыты целевые сценарии воспроизведённых дефектов. Остальные статусы NOT_RUN, включая 30 хаос-комбинаций, 10 seed, 100 ответов, 10 переносов, 20 перезапусков и пять реальных вкладок. Эти локальные фикстуры не являются живой приёмкой ChatGPT.
+Полные R01–R84 по отдельности не исполнены: целевые дефекты и фиксированные seeded traces проверены синтетически, но их результаты не засчитываются вместо точных per-ID последовательностей. Pairwise 30/30, endurance 100/10/20 и seed 10/10 PASS только в Node simulation. Реальные worker restart, 3 проекта/5 вкладок, Chrome MV3 и ChatGPT остаются NOT_RUN.
 
 Две старые проверки passive-history-safety дают 6/8 как на базе, так и на кандидате, поскольку ожидают автоматическую отправку в заблокированный чат. Живая приёмка и Chrome MV3 с реальным worker/storage не подтверждены.

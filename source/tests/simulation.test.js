@@ -192,3 +192,31 @@ for(const [text,phase] of [['DONE','done'],['NEED_USER','paused'],['BLOCKED','pa
 for(const text of ['NEED_USER — требуется установка','**NEED_USER** — требуется установка','Дальнейшая разработка заблокирована до проверки.','До этого дальнейшая разработка заблокирована.','Не могу продолжить без твоего участия.','I cannot continue without user input.','Работа остановлена.\nСтатус: BLOCKED — нет доступа'])test('terminal natural/annotated reply pauses and survives reload: '+text,async()=>{const h=harness({response:()=>text});await launch(h);await h.step();h.finish();await h.step(25);assert.equal(h.sends.length,1);assert.equal(h.state.phase,'paused');assert.equal(h.state.armed,true);await h.load();await h.step(60);assert.equal(h.sends.length,1);assert.equal(h.state.phase,'paused');});
 test('manual off persists through reload even after automatic pause',async()=>{const h=harness({response:()=> 'NEED_USER'});await launch(h);await h.step();h.finish();await h.step(25);assert.equal(h.state.armed,true);h.controls.stop.onclick({isTrusted:true});await h.step(1);assert.equal(h.state.armed,false);await h.load();await h.step(60);assert.equal(h.state.armed,false);assert.equal(h.sends.length,1);});
 test('same project transient root while active waits rather than disarms',async()=>{const h=harness();await h.load();await h.controls.start.onclick({isTrusted:true});h.url=root+'/project';await h.step(15);assert.equal(h.state.phase,'active');assert.equal(h.sends.length,0);h.url=old;await h.step(25);assert.equal(h.sends.length,1);assert.equal(h.state.armed,true);});
+
+// Reproducible seeded traces: fixed seeds vary history shape and inject bounded
+// route, reload, virtual-history, and transient-banner disturbances. These are
+// deterministic DOM simulations, not Chrome/MV3 acceptance.
+function seeded(seed){let x=seed>>>0;return()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x;};}
+for(const seed of [0x06360001,0x06360002,0x06360003,0x06360004,0x06360005,0x06360006,0x06360007,0x06360008,0x06360009,0x0636000a])test('fixed-seed recovery trace '+seed.toString(16),async()=>{
+ const rand=seeded(seed),h=harness({priorAnswers:rand()%4,virtualHistory:(rand()%2)===1,missingIds:(rand()%2)===1,missingUserIds:(rand()%3)===0});
+ await h.load();h.controls.roll.value='30';await h.controls.start.onclick({isTrusted:true});await h.step(15);
+ assert.equal(h.sends.length,1,'seed '+seed.toString(16)+' initial command');assert.equal(h.sends[0].text,exactWork);assert.equal(h.state.armed,true);
+ for(let turn=0;turn<8;turn++){
+  const disturbance=rand()%5;
+  if(disturbance===0){h.virtualHistory=true;}
+  else if(disturbance===1){await h.load();await h.step(1);}
+  else if(disturbance===2){h.url=root;await h.step(2);h.url=old;await h.step(2);}
+  else if(disturbance===3){h.alert='Usage limit reached';}
+  h.finish();
+  await h.step(5);
+  if(disturbance===3){h.alert='';await h.step(5);}
+  if(disturbance===0)h.virtualHistory=false;
+  await h.step(15);
+  assert.equal(h.sends.length,turn+2,'no duplicate or missing dispatch at turn '+turn+' seed '+seed.toString(16)+' disturbance '+disturbance+' phase '+h.state.phase+' reason '+h.state.reason);
+  assert.equal(h.state.armed,true,'temporary fault must not disarm seed '+seed.toString(16));
+  assert.equal(h.state.project,'g-p-test','project identity must remain fixed');
+  assert.equal(new Set(h.sends.map(v=>v.url)).size,1,'no cross-chat dispatch before threshold');
+  assert.ok(['waiting','sending'].includes(h.state.phase),'unexpected phase '+h.state.phase+' seed '+seed.toString(16));
+ }
+ h.controls.stop.onclick({isTrusted:true});await h.step(2);assert.equal(h.state.armed,false);assert.equal(h.sends.length,9);
+});

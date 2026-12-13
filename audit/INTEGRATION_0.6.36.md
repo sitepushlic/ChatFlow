@@ -17,14 +17,14 @@
 
 ## Повторная проверка
 
-- `cd source && node --test tests/*.test.js` — **513/513 PASS**, exit 0; полный TAP: `audit/logs/node-full-513-0636.tap`.
+- `cd source && node --test tests/*.test.js` — **523/523 PASS**, exit 0; полный TAP: `audit/logs/node-full-0636-seeds.tap`.
 - `node --test source/tests/background.test.js` — **8/8 PASS**, включая один concurrent mock-прогон 5 вкладок / 3 проекта; это не MV3 worker.
-- `node --test source/tests/simulation.test.js` — **156/156 PASS**; включает 30 парных сбоев, 100 ответов, 10 переносов и 20 перезагрузок content script. Это synthetic-испытание, не worker restart.
+- `node --test source/tests/simulation.test.js` — **166/166 PASS**; включает 30 парных сбоев, 10 фиксированных recovery seed, 100 ответов, 10 переносов и 20 перезагрузок content script. Это synthetic-испытание, не worker restart. Лог: `audit/logs/simulation-0636-seeds.tap`; отдельный seed-прогон 10/10: `audit/logs/seeded-chaos-0636.tap`.
 - Отдельная длительная storage fault-проверка прошла: запись оставалась недоступна больше трёх прежних попыток, после восстановления тест подтвердил продолжение и отсутствие дублирующей команды.
 - `python3 source/tests/technical_holds_0636.py` — **не стартовал**: Playwright не нашёл `/usr/lib/chromium/chromium`; ни один сценарий этой команды не выполнен.
 - Chrome MV3/live ChatGPT — **NOT_RUN**. Cloud Chrome отклонил `chrome://extensions` политикой протокола; обход не предпринимался.
 
-Матрица R01–R84 остаётся в `audit/TRACEABILITY.tsv` с индивидуальными строками, но не закрыта как приёмка: полные последовательности по каждой строке, 10 фиксированных seed, реальный MV3, 3 проекта/5 вкладок и живой ChatGPT не выполнены. Сценарии и нагрузки в Node не выдаются за проверку реального интерфейса.
+Матрица R01–R84 остаётся в `audit/TRACEABILITY.tsv` с индивидуальными строками, но не закрыта как приёмка: полные последовательности по каждой строке, реальный MV3, 3 проекта/5 вкладок и живой ChatGPT не выполнены. Сценарии и нагрузки в Node не выдаются за проверку реального интерфейса.
 
 ## Сборка
 
