@@ -19,7 +19,7 @@ Assistant-only transcript теперь считается неполной на�
 - Полный suite: `node --test source/tests/*.test.js` — 529/529 PASS, exit 0; TAP log: `audit/logs/node-full-0636-f41.tap`.
 - F41 выдерживает 240 секунд виртуального времени с assistant-only DOM: фаза остаётся `active`, `armed=true`, отправок 0. После восстановления user nodes за 20 секунд появляется ровно одна отправка точной рабочей команды.
 - Отдельный terminal regression проверяет assistant-only варианты `NEED_USER`, `BLOCKED`, `DONE` и safety notice: фаза соответственно остаётся `paused`/`done`, ни одна команда не отправляется. Для этого сохранено применение `projectGate()` до временного ожидания неполной истории.
-- Независимая целевая перепроверка: 11/11 PASS, включая F41, terminal statuses, manual Stop, safety-blocked route/start и uncertain delivery; отчёт `audit/agents/F41-REVIEW.md`.
+- Независимая целевая перепроверка ранней версии: 11/11 PASS, включая F41, terminal statuses, manual Stop, safety-blocked route/start и uncertain delivery; повторный source-order review для assistant-only после tail pin — 7/7 PASS, см. `audit/agents/F42-REVIEW.md`.
 
 ## Перекрёстная проверка и ограничения
 

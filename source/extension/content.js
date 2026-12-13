@@ -1319,7 +1319,7 @@ async function step(){
       if(!ed||x.stop||missingUnsentTail(retry,x)){s.reason='Ожидаем восстановления редактора и истории. Подготовленная команда не отправлена.';render();return;}
       if(!sameUnsentTail(retry,x))return halt('История изменилась после подготовки черновика. Ничего не отправлено.');
     }
-    if(s.phase==='active'&&!tailAvailable(r,x)&&!C.contextNotice(alert)){stableKey='';if(tailMissingSince===null)tailMissingSince=Date.now();if(Date.now()-tailMissingSince>=60000)return halt('Последнее сообщение не удалось подтвердить за 60 секунд. Прокрутка отключена, команда не отправлена.');s.reason='Последний запрос временно не виден. Ждём возвращения последнего сообщения; прокрутка отключена.';render();return;}tailMissingSince=null;
+    if(s.phase==='active'&&!tailAvailable(r,x)&&!C.contextNotice(alert)){if(x.unrecognizedUsers&&x.answer&&projectGate(x.answer))return;stableKey='';if(tailMissingSince===null)tailMissingSince=Date.now();s.reason=Date.now()-tailMissingSince>=60000?'Последнее сообщение всё ещё не подтверждено. Цикл сохранён и ждёт; прокрутка и отправка отключены.':'Последний запрос временно не виден. Ждём возвращения последнего сообщения; прокрутка отключена.';render();return;}tailMissingSince=null;
     if(s.phase==='active'&&!historyScan&&!historyRestoring&&x.after&&!x.stop&&x.answer&&C.stopStatus(x.answer)){
       const mark=s.terminalOverride,override=mark?.route===location.pathname&&mark.hash===C.fingerprint(x.answer);
       if(!override){if(!complete(x,false)){s.reason='Проверяем сообщение об остановке. Новые команды не отправляем.';render();return;}syncCounter(r.chat,x);if(projectGate(x.answer))return;}
@@ -1421,7 +1421,7 @@ async function step(){
     if(s.phase==='active'){
       if(historyScan||historyRestoring||historyManualKey)cancelHistory();
       if(x.stop){stableKey='';s.reason='Идёт генерация ответа ChatGPT.';render();return;}
-      if(!x.users&&!x.assist&&r.chat){if(emptySince===null)emptySince=Date.now();const permit=emptyStartPermit?.route===r.canonical&&!(s.counter?.count>0);if(!permit||Date.now()-emptySince<8000){if(Date.now()-emptySince>=60000)return halt('История существующего чата не загрузилась за 60 секунд. Ничего не отправлено.');s.reason='Ожидаем загрузку существующего чата. Ничего не отправлено.';render();return;}}else emptyStartPermit=null;
+      if(!x.users&&!x.assist&&r.chat){if(emptySince===null)emptySince=Date.now();const permit=emptyStartPermit?.route===r.canonical&&!(s.counter?.count>0);if(!permit||Date.now()-emptySince<8000){s.reason=Date.now()-emptySince>=60000?'История чата всё ещё не загружена. Цикл сохранён и ждёт; ничего не отправлено.':'Ожидаем загрузку истории существующего чата. Ничего не отправлено.';render();return;}}else emptyStartPermit=null;
       // ChatGPT can temporarily virtualize/remount only the assistant side of
       // the transcript. Treat that incomplete DOM as a recoverable wait: never
       // send against an unanchored history, but keep the armed dispatcher alive.

@@ -2,7 +2,7 @@
 
 **0.6.36 RC + аудитный интеграционный пакет. Не принята; релиз не объявляется.** Исправления аудита объединены поверх предоставленной версии 0.6.36: кнопка запуска доступна, lease имеет таймаут и retry, ручной пересчёт истории имеет один retry, временный сбой записи состояния повторяется автоматически с backoff 1–30 секунд. Отправка не продолжается, пока последнее состояние не сохранено; неопределённый клик не повторяется. F25/F33–F35 и root-hold из архива 0.6.36 сохранены. Детали и SHA — `audit/INTEGRATION_0.6.36.md`.
 
-**Проверки:** после F41 полный Node suite — 529/529 PASS; simulation — 170/170 PASS; targeted F41 cross-check — 11/11 PASS; targeted independent queue ранее — 18/18 PASS. Предыдущие 10 фиксированных synthetic seed, 30 pairwise fault combinations, endurance 100 ответов/10 переносов/20 content reloads и state-put outage recovery пройдены в синтетике. Ни один результат не является живой приёмкой.
+**Проверки:** после F42 полный Node suite — 531/531 PASS (`audit/logs/node-full-0636-f42.tap`); simulation standalone — 172/172 PASS (`audit/logs/simulation-0636-f42.tap`); targeted F41/F42 — 4/4 PASS; независимая F41/F42 + Stop/uncertain-delivery cross-check — 7/7 PASS (`audit/agents/F42-REVIEW.md`). Предыдущие 10 фиксированных synthetic seed, 30 pairwise fault combinations, endurance 100 ответов/10 переносов/20 content reloads и state-put outage recovery пройдены в синтетике. Ни один результат не является живой приёмкой.
 
 **Новая находка F39:** устранён запрет заранее утверждённой очереди на sibling-чаты того же проекта. Cross-check подтвердил, что заблокированный sibling изолируется, а следующий одобренный sibling продолжает. См. `audit/F39-SAME-PROJECT-QUEUE.md` и `audit/agents/MATRIX_SAFETY_R77_F39_2026-12-13.md`; R77 остаётся `NOT_RUN_AS_SPECIFIED` для полной/live приёмки.
 
@@ -10,7 +10,9 @@
 
 **Новая находка F41:** временно доступные только assistant-пузыри приводили к `halt()` при старте активного цикла. Теперь неполная история ждёт без отправки и без паузы; после возврата user-пузырей отправляется ровно одна команда. Регрессия выдерживает 240 секунд виртуального времени. NEED_USER/BLOCKED/DONE/safety остаются terminal gates при assistant-only DOM. См. `audit/F41-TRANSCRIPT-RECOVERY.md` и `audit/agents/F41-REVIEW.md`. Только синтетическая DOM-модель.
 
-Обновлённый ZIP: `dist/ChatFlow_0.6.36_RC_autorecovery.zip`, 18 файлов, SHA-256 `16821cd5517ca70a2fb126852a3d41d0dc8fc1ec8892eb6e324ccb14cc2b4c40`; проверены целостность архива, manifest V3/version и совпадение упакованного `content.js` с исходником.
+**Новая находка F42:** если ChatGPT временно удалял всю историю из DOM, `tailAvailable()` ставил задачу на паузу через 60 секунд. Теперь нет технического hard-stop: dispatcher продолжает heartbeat, не прокручивает и не отправляет до восстановления истории. Regression покрывает 65 секунд и одну отправку после восстановления. См. `audit/F42-HISTORY-RECOVERY.md`.
+
+Обновлённый ZIP после F41/F42: `dist/ChatFlow_0.6.36_RC_autorecovery.zip`, 18 файлов, SHA-256 `cce76807939dca29ec5f7d20fd45053267ce5856e7bc10a958bcfc29b0415661`; проверены целостность архива, manifest V3/version и совпадение упакованного `content.js` с исходником.
 
 Cross-check всех групп R01–R84 выполнен шестью read-only ревьюерами; их target results и per-ID gaps сохранены в `audit/agents/MATRIX_*_2026-12-13.md`. Полные ID-последовательности не закрыты, а несколько групп ТЗ не имеют однозначного количества подусловий на ID.
 

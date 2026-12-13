@@ -33,6 +33,16 @@ Assistant-only DOM больше не переводит dispatcher в paused. П
 Пересобран `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 18 файлов, Manifest V3, `manifest.version=0.6.36`, ZIP integrity PASS, `content.js` совпадает с исходником. SHA-256: `16821cd5517ca70a2fb126852a3d41d0dc8fc1ec8892eb6e324ccb14cc2b4c40`.
 
 Полная живая приёмка всё ещё не выполнена: R01–R84, настоящий Chrome MV3/ChatGPT и стресс нескольких проектов/вкладок остаются блокерами финального статуса.
+
+## Дополнительное исправление F42 — 60-секундные history hard-stop
+
+Проверка `tailAvailable()` останавливала активный цикл после 60 секунд без подтверждения последнего transcript; она выполнялась раньше отдельного empty-history wait. Обе технические ветки теперь держат `active/armed`, отключают отправку и прокрутку, а после возврата DOM продолжают штатные проверки. Assistant-only terminal gate обрабатывается до раннего ожидания.
+
+Проверки F42: targeted F41/F42 **4/4**, независимая защита terminal/Stop/uncertain delivery **7/7**, полный Node **531/531**, simulation **172/172**. Сохранены `audit/logs/node-full-0636-f42.tap` и `audit/logs/simulation-0636-f42.tap`; все результаты synthetic/VM.
+
+Актуальная сборка `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 18 файлов; manifest V3 `0.6.36`; ZIP integrity PASS; упакованный `content.js` побайтно совпадает с исходником; SHA-256 `cce76807939dca29ec5f7d20fd45053267ce5856e7bc10a958bcfc29b0415661`.
+
+Живая приёмка не меняет статус: R01–R84, реальный Chrome MV3/ChatGPT, несколько live проектов/вкладок и Windows уведомления ещё не выполнены.
 - `node --test source/tests/simulation.test.js` — **168/168 PASS** (включает две F40 проверки), TAP `audit/logs/simulation-0636-f40.tap`.
 - `node --test source/tests/background.test.js` — **8/8 PASS**, включая один concurrent mock-прогон 5 вкладок / 3 проекта; это не MV3 worker.
 - Ранее зафиксированная simulation endurance: 30 парных сбоев, 10 фиксированных recovery seed, 100 ответов, 10 переносов и 20 перезагрузок content script. В актуальном полном simulation suite 168/168 PASS. Это synthetic-испытание, не worker restart. Логи: `audit/logs/simulation-0636-f40.tap`, предыдущий seed-прогон `audit/logs/seeded-chaos-0636.tap`.

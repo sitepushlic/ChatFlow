@@ -5,9 +5,10 @@
 - В 0.6.36 объединены кнопка Start без блокировок интерфейсом, таймаут/автоповтор lease, retry ручной проверки истории и автоматическое восстановление после длительной ошибки `state-put`.
 - После F39 исправлена очередь заранее утверждённых sibling-чатов того же проекта. Cross-check подтвердил, что конкретный заблокированный sibling изолируется, а следующий разрешённый остаётся доступен.
 - После F40 долгий UI dialog или отсутствие редактора не выключают диспетчер: он ждёт без отправки и продолжает после восстановления UI.
-- После F41 полный Node suite: 529/529 PASS; simulation: 170/170 PASS; targeted F41 cross-check: 11/11 PASS; targeted queue ранее: 18/18 PASS. Ранее: 10 fixed seed 10/10; 30 pairwise fault cases и endurance 100/10/20 в синтетическом окружении.
+- После F42 полный Node suite: 531/531 PASS; целевая F41/F42: 4/4; независимая F41/F42 + Stop/uncertain-delivery проверка: 7/7. Ранее: targeted queue 18/18, 10 fixed seed 10/10, 30 pairwise fault cases и endurance 100/10/20 в синтетическом окружении.
 - F41: неполный assistant-only DOM удерживает armed цикл без отправки и продолжает после возврата user history; ожидание 240 секунд, затем одна отправка. NEED_USER/BLOCKED/DONE/safety gates проверены отдельно. См. `audit/F41-TRANSCRIPT-RECOVERY.md`.
-- ZIP пересобран после F41; точный SHA/состав находится в `audit/INTEGRATION_0.6.36.md`.
+- F42: при временно пустой истории `tailAvailable` и empty-history timeout больше не переводят цикл в paused. Он ждёт без прокрутки/отправки и продолжает после восстановления; regression 65s. См. `audit/F42-HISTORY-RECOVERY.md`.
+- ZIP пересобран после F41/F42: 18 файлов, SHA-256 `cce76807939dca29ec5f7d20fd45053267ce5856e7bc10a958bcfc29b0415661`; zip integrity, Manifest V3/version и source/zip `content.js` проверены.
 
 ## Открытые проверки, необходимые для приёмки
 
