@@ -150,7 +150,40 @@ test('attack: older history hydration after failed click with identical last tex
 test('audit: fast completed reply between polls with virtualized user bubbles and reply IDs',async()=>{const h=harness({priorAnswers:1,virtualHistory:true,missingUserIds:true});await h.load();await h.controls.start.onclick({isTrusted:true});for(let i=0;i<20&&!h.sends.length;i++)await h.step();assert.equal(h.sends.length,1);assert.equal(h.state.phase,'sending');h.finish();await h.step(25);assert.equal(h.sends.length,2);assert.equal(h.state.phase,'waiting');assert.equal(h.state.round,2);});
 test('audit: uncertain click remains locked despite hydration of older messages',async()=>{const h=harness({priorAnswers:5,virtualHistory:true,deliveryUnconfirmed:true,missingIds:true});await launch(h);await h.step(105);assert.equal(h.state.phase,'paused');h.virtualHistory=false;await h.controls.start.onclick({isTrusted:true});await h.step(20);assert.equal(h.sends.length,1);assert.equal(h.state.phase,'paused');});
 test('audit: 70 replies across 10 rollovers, reload after every fifth confirmed command',async()=>{const h=harness({priorAnswers:0,virtualHistory:true});await h.load();h.controls.roll.value='7';await h.controls.start.onclick({isTrusted:true});await h.step(15);for(let i=1;i<=70;i++){if(i%5===0){await h.load();await h.step(2);}h.finish();await h.step(30);assert.equal(h.sends.length,i+1,'after reply '+i);assert.equal(h.state.phase,'waiting');assert.equal(h.state.round,i%7);assert.equal(h.state.rolls,Math.floor(i/7));}assert.equal(h.sends.filter(x=>x.text===exactNew).length,10);h.controls.stop.onclick({isTrusted:true});h.finish();await h.step(30);assert.equal(h.sends.length,71);});
+test('stress: 100 completed replies, 10 transfers, 20 tab reloads without duplicate commands',async()=>{const h=harness({priorAnswers:0,virtualHistory:true});let reloads=0;await h.load();h.controls.roll.value='10';await h.controls.start.onclick({isTrusted:true});await h.step(15);for(let i=1;i<=100;i++){if(i%5===0){await h.load();await h.step(2);reloads++;}h.finish();await h.step(30);assert.equal(h.sends.length,i+1,'after reply '+i);assert.equal(h.state.phase,'waiting');assert.equal(h.state.round,i%10);assert.equal(h.state.rolls,Math.floor(i/10));}assert.equal(reloads,20);assert.equal(h.sends.filter(x=>x.text===exactNew).length,10);assert.equal(h.state.rolls,10);h.controls.stop.onclick({isTrusted:true});});
 test('audit: explicit stop during queued rollover prevents further commands',async()=>{const h=harness({priorAnswers:6});await h.load();h.controls.roll.value='7';await h.controls.start.onclick({isTrusted:true});await h.step(15);h.finish();await h.step(2);h.controls.new.onclick({isTrusted:true});h.controls.stop.onclick({isTrusted:true});await h.step(40);assert.equal(h.sends.length,1);assert.equal(h.url,old);assert.equal(h.state.phase,'paused');});
+
+const chaosFaults=[
+ ['quota',h=>{h.alert='Usage limit reached';}],
+ ['network',h=>{h.alert='Connection interrupted';}],
+ ['stream-error',h=>{h.alert='Error in the message stream';}],
+ ['safety',h=>{h.alert='This content cannot be shown for safety reasons';}],
+ ['generation-interrupted',h=>{h.alert='Generation interrupted';}],
+ ['user-draft',h=>{h.draft='manual user draft';}],
+ ['storage-failure',h=>{h.storageFail=true;}],
+ ['manual-stop',h=>{h.controls.stop.onclick({isTrusted:true});}],
+ ['project-landing',h=>{h.url=root;}],
+ ['foreign-project',h=>{h.url='https://chatgpt.com/g/g-p-other/c/foreign';}],
+];
+const chaosPairs=[];
+for(let i=0;i<chaosFaults.length;i++)for(let j=i+1;j<chaosFaults.length;j++){
+ if(chaosFaults[i][0]==='project-landing'&&chaosFaults[j][0]==='foreign-project')continue;
+ chaosPairs.push([chaosFaults[i],chaosFaults[j]]);
+}
+for(const [a,b] of chaosPairs.slice(0,30))test('chaos pair: '+a[0]+' + '+b[0]+' never duplicates a confirmed send',async()=>{
+ const h=harness();await launch(h);
+ const signals=[];
+ for(const [name,apply] of [a,b]){
+  if(['quota','network','stream-error','safety','generation-interrupted'].includes(name)){
+   signals.push({quota:'Usage limit reached',network:'Connection interrupted','stream-error':'Error in the message stream',safety:'This content cannot be shown for safety reasons','generation-interrupted':'Generation interrupted'}[name]);
+  }else apply(h);
+ }
+ if(signals.length)h.alert=signals.join('\n');
+ await h.step(6);
+ assert.equal(h.sends.length,1,a[0]+' + '+b[0]);
+ assert.ok(['active','waiting','paused'].includes(h.state.phase),h.state.phase);
+ if(b[0]==='foreign-project'||a[0]==='foreign-project')assert.notEqual(h.state.project,'g-p-other');
+});
 
 for(const [text,phase] of [['DONE','done'],['NEED_USER','paused'],['BLOCKED','paused'],['**NEED_USER**\nНужен ввод','paused'],['BLOCKED\nОшибка\nCONTINUE','paused']])test('terminal response stops even at rollover threshold: '+text,async()=>{const h=harness({priorAnswers:0,response:()=>text});await h.load();h.controls.roll.value='1';await h.controls.start.onclick({isTrusted:true});await h.step(15);h.finish();await h.step(30);assert.equal(h.sends.length,1);assert.equal(h.url,old);assert.equal(h.state.phase,phase);await h.load();await h.step(30);assert.equal(h.sends.length,1);assert.equal(h.state.phase,phase);});
 

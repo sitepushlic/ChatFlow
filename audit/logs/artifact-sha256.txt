@@ -1,3 +1,5 @@
 15934a3cbc5529e51d3e322cc06560498d7da1435f49f1af91c85ee3c70afe17  dist/ChatFlow_0.6.35_RC_start-button-fix.zip
 e556d18b536702e74e4be5d1a8715a3ecc43d243de37d63bd76ff97ca112cd9b  source/extension/content.js
 e740f208d87fcbf410446d5d1fb19cde528a79b9a9fb24e29af84fd5a66202cb  source/extension/manifest.json
+91187f5090f85296c6d29bc4d7bbe233d6a4fc66df10cca6958039c95efb09e9  audit/logs/node-full-512.tap
+82983b09469c4a522cf248eabc21b56c174688fd53e89fc977771370b250e9ea  audit/CHAOS_2026-12-13.md

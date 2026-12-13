@@ -1,7 +1,7 @@
 # ChatFlow
 
 ## Статус проверки — 13.12.2026
-Актуальная версия — **0.6.35 RC**, отдельная audit-ветка содержит дополнительные исправления запуска и повтора пересчёта истории. Рабочая сборка **не принята к релизу**: Node suite 481/481 PASS, но полный набор R01–R84, нагрузочные испытания и живой Chrome MV3/ChatGPT не выполнены. Подробности и точные ограничения: [STATE.md](STATE.md), [аудит](audit/FINAL_VERDICT.md), [матрица](audit/TEST_MATRIX.md), [трассировка R01–R84](audit/TRACEABILITY.tsv). ZIP в audit-ветке пересобран и хеширован, но live acceptance остаётся NOT RUN.
+Актуальная версия — **0.6.35 RC**, отдельная audit-ветка содержит дополнительные исправления запуска, повторного пересчёта истории и синтетические chaos/stress tests. Сборка **не принята к релизу**: Node suite 512/512 PASS, но R01–R84 и live Chrome MV3/ChatGPT приёмка не завершены. Подробности: [STATE.md](STATE.md), [аудит](audit/FINAL_VERDICT.md), [матрица](audit/TEST_MATRIX.md), [трассировка R01–R84](audit/TRACEABILITY.tsv), [30 chaos-сценариев](audit/CHAOS_2026-12-13.md). ZIP пересобран и хеширован, live acceptance остаётся NOT RUN.
 
 ## Передача ChatFlow (12.12.2026)
 - [REQUIREMENTS_USER.md](REQUIREMENTS_USER.md) — требования владельца.
