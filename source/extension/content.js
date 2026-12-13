@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 54075)
-Total output lines: 1587
-
 (async function(){
 'use strict';
 if(document.getElementById('chatflow-host'))return;
@@ -721,7 +718,179 @@ function nativeLimitErrorMark(text,card){
   }return false;
 }
 function nativeLimitCard(last){
-  const trace…4075 tokens truncated… // This branch is reached only before the actual click. Preserve our own
+  const trace={contextTextSeen:false,contextActionSeen:false,contextPairSeen:false,contextNativeSeen:false,contextInTurn:false,contextRejected:false};nativeLimitTrace=trace;
+  // Cheap prefilter, no text is exported in diagnostics.
+  const body=String(document.body?.textContent||'');if(!/(?:максимальн\s*ой\s+длин|maximum\s+length)/iu.test(body.replace(/[\u200b\u200e\u200f\ufeff]/g,'')))return '';
+  const controls=[...document.querySelectorAll('button,a,[role="button"],[tabindex],[data-testid*="new-chat"],[data-testid*="new-conversation"]')].filter(b=>[getText(b),b.getAttribute('aria-label'),b.getAttribute('title')].some(v=>NATIVE_LIMIT_ACTION.test(C.normalize(v))));
+  trace.contextActionSeen=controls.some(nativeLimitVisible);
+  // Start at text, rather than assuming a particular action tag, ancestry depth,
+  // child order, or wrapper identity. Choose the smallest matching text node.
+  const candidates=[...document.querySelectorAll('div,span,p,[role="status"],[role="alert"]')].filter(e=>{const t=e.textContent||'';return t.length<=650&&NATIVE_LIMIT_SENTENCE.test(C.normalize(t).replace(/[\u200b\u200e\u200f\ufeff]/g,'').trim());});
+  trace.contextTextSeen=candidates.some(e=>visible(e));
+  for(const text of candidates){
+    if(!nativeLimitVisible(text)||!NATIVE_LIMIT_SENTENCE.test(nativeLimitText(text))||(last&&!follows(last,text))){trace.contextRejected=true;continue;}
+    // Avoid parent elements with hidden duplicate text or message content mixed in.
+    if(candidates.some(e=>e!==text&&text.contains(e)&&nativeLimitVisible(e)&&NATIVE_LIMIT_SENTENCE.test(nativeLimitText(e))))continue;
+    for(let n=text.parentElement,depth=0;n&&n!==document.body&&n!==document.documentElement&&depth<24;n=n.parentElement,depth++){
+      if(!nativeLimitVisible(n)||n.querySelector('form,#prompt-textarea,[data-message-author-role="user"],[data-turn="user"],[data-search-result-target],pre,code,blockquote,.markdown,[contenteditable="true"]')||last&&n.contains(last))break;
+      if((n.textContent||'').length>750||nativeLimitText(n).length>600)break;
+      const buttons=controls.filter(b=>n.contains(b)&&!text.contains(b)&&nativeLimitVisible(b)&&(!last||follows(last,b)));
+      if(buttons.length===0)continue;
+      trace.contextPairSeen=true;
+      const wrapped=!!actualClosest(n,NATIVE_LIMIT_BODY)||!!actualClosest(text,NATIVE_LIMIT_BODY);trace.contextInTurn||=wrapped;
+      // A genuine card is compact, and does not have model reply feedback or
+      // surrounding authored text. Exclude ambiguous nested/duplicate actions.
+      const unique=buttons.filter(b=>!buttons.some(a=>a!==b&&a.contains(b)));
+      if(unique.length!==1||n.querySelector('button[data-testid*="response-turn-action"],button[data-testid="copy-turn-action-button"]')){trace.contextRejected=true;break;}
+      const action=unique[0],label=nativeLimitText(action);
+      // Ignore accessibility-only children that do not appear in the visible UI.
+      const whole=nativeLimitText(n),sentence=nativeLimitText(text);
+      const rest=C.normalize(whole.replace(sentence,''));
+      if(rest&&rest!==label&&!NATIVE_LIMIT_ACTION.test(rest)){trace.contextRejected=true;break;}
+      if(wrapped&&!nativeLimitErrorMark(text,n)){trace.contextRejected=true;break;}
+      // If the banner lives inside an actual DIL/markdown message text body,
+      // require an explicit native error marker, not merely presentation color.
+      if(actualClosest(text,'[data-d-text-flow],[data-d-component="text"]')&&!actualClosest(text,NATIVE_LIMIT_MARK)){trace.contextRejected=true;break;}
+      trace.contextNativeSeen=true;return sentence;
+    }
+  }return '';
+}
+function uiAlerts(){
+  const last=lastNoticeUser();
+  const excluded=MESSAGE_REGION+','+NOTICE_BLOCK+', [data-message-id]';
+  const selector='[role="alert"],[data-sonner-toast],'+NATIVE_LIMIT_MARK;
+  const alerts=[];
+  for(const e of document.querySelectorAll(selector)){
+    if(!noticeVisible(e,excluded)||e.querySelector?.(excluded))continue;
+    const text=(e.innerText??e.textContent??'').trim();
+    if(C.contextNotice(text)){
+      // Full native cards must pass the same pair/ambiguity checks even when
+      // marked role=alert. Short direct errors may have no action at all.
+      const stale=last&&(e.contains(last)||!follows(last,e));
+      const card=e.querySelector?.('button,a,[role="button"],[tabindex],[data-testid*="new-chat"]')||
+        text.split(/\n/).some(line=>NATIVE_LIMIT_SENTENCE.test(C.normalize(line)));
+      if(stale||card){
+        // A withheld context flag must not suppress a simultaneous hard stop.
+        if(C.limit(text))alerts.push('Usage limit reached');
+        if(C.safetyNotice(text))alerts.push('This content cannot be shown for safety reasons');
+        continue;
+      }
+    }
+    alerts.push(text);
+  }
+  const native=nativeLimitCard(last);if(native)alerts.push(native);
+  return alerts.join('\n');
+}
+function networkSignal(alert=uiAlerts()){
+  const kind=C.networkKind(alert,navigator.onLine);
+  const stream=/^(?:ошибка в потоке сообщений|error in (?:the )?message stream)[.!…]?$/iu;
+  if(kind==='error'&&String(alert).split('\n').some(t=>stream.test(C.normalize(t))))return 'stream';
+  if(kind)return kind;
+  // The actual disconnect card may have no role=alert. Only exact short UI
+  // strings outside conversation content qualify, never a quote in a reply.
+  const exact=/^(?:соединение прервано[.!]?\s*(?:ожидание полного ответа[.!]?)?|ожидание полного ответа[.!]?|connection interrupted[.!]?\s*(?:waiting for (?:the )?full response[.!]?)?|waiting for (?:the )?full response[.!]?|reconnecting(?:[.…]+)?|восстановление соединения(?:[.…]+)?)$/i;
+  const exactError=/^(?:network error|network request failed|failed to fetch|service unavailable|bad gateway|gateway timeout|error in (?:the )?message stream|error generating a response|something went wrong|ошибка сети|сетевая ошибка|не удалось подключиться|ошибка генерации|ошибка в потоке сообщений|временная ошибка сервера|сервис временно недоступен|что-то пошло не так)[.!…]?$/i;
+  if(!C.networkKind(document.body?.textContent||''))return '';
+  for(const e of document.querySelectorAll('div,span,p,[role="status"]')){if(!e.children.length&&noticeVisible(e,MESSAGE_REGION+','+NOTICE_BLOCK+', [data-message-id]')){const t=C.normalize(e.innerText??e.textContent);if(exact.test(t))return 'waiting';if(stream.test(t))return 'stream';if(exactError.test(t))return 'error';}}
+
+  return '';
+}
+// A system marker can remain after a transport failure has disappeared.
+// Require the current user turn, the exact native label and an idle composer.
+function interruptedMarker(x){
+ if(!x?.userNode||x.stop)return '';
+ const exact=/^(?:вы остановили выполнение через|you stopped (?:the )?(?:response|generation|execution) after)\s+(?=[0-9])(?:[0-9]+[.,]?\s*(?:ч(?:ас(?:а|ов)?)?\.?|мин(?:ут(?:ы)?)?\.?|с(?:екунд(?:ы)?)?\.?|h(?:ours?)?|m(?:in(?:utes?)?)?|s(?:ec(?:onds?)?)?)\s*)+$/iu;
+ const exclude=MESSAGE_REGION+', aside, nav, form, blockquote, [hidden], [aria-hidden="true"], [inert], [role="dialog"], dialog';
+ for(const el of main().querySelectorAll('div,span,p,[role="status"]')){
+  if(el.children.length||!visible(el)||actualClosest(el,exclude)||!follows(x.userNode,el))continue;
+  const text=C.normalize(getText(el));if(exact.test(text))return text;
+ }
+ return '';
+}
+const transportWork='Соединение было прервано. Проверь актуальное сохранённое состояние проекта и результаты предыдущего запроса. Не повторяй уже выполненные или неподтверждённые операции вслепую. Продолжи только оставшиеся разрешённые задачи.';
+async function recoverInterruptedTransport(r,x,alert){
+ const n=s.network,old=s.transportRecovery,mark=interruptedMarker(x),p=s.pending;
+ // A previously prepared recovery can retry preflight only before a click.
+ // It cannot authorize another recovery of a second failed response.
+ if(n?.identityHold){
+   if(C.limit(alert)||C.contextNotice(alert)||safetyEvidence(alert,x)||completedTerminal(x))return false;
+   const identity=!!(p?.confirmed&&x.users&&C.normalize(x.user)===C.normalize(p.text)&&((p.confirmedUserId&&x.userId)?p.confirmedUserId===x.userId:confirmedUserNode===x.userNode||!!(p.observedReplyId&&x.answerId===p.observedReplyId)||!!(p.answerId&&x.previousAnswerId===p.answerId)));
+   const fresh=!!(x.after&&x.answer&&x.answerId&&x.answerId!==p?.answerId);
+   if(!mark&&!C.interruption(alert)&&identity&&(x.stop||(fresh&&x.finalFeedback))){delete s.network;stableKey='';p.at=Date.now();event('Исходный запрос и возобновление ответа подтверждены. Продолжаем наблюдение без повторной отправки.');return false;}
+   s.reason='Генерация прервана, идентичность ответа не подтверждена. Исходный запрос сохранён; повтор и перенос не выполняются.';render();return true;
+ }
+ if(!n&&!(old&&s.phase==='active'&&!p))return false;
+ if(!mark){if(!n&&old&&s.phase==='active'&&!p){s.terminalStop={route:location.pathname,status:'NETWORK_INTERRUPTED'};halt('Признак прерывания исчез до подтверждения отправки. Нужна проверка; запрос не повторён.');return true;}return false;}
+ if(C.limit(alert)||C.contextNotice(alert)||safetyEvidence(alert,x)||completedTerminal(x))return false;
+ if(n&&n.interruptedSince==null){n.interruptedSince=Date.now();diagnostic('network-interrupted',x,'generation-interrupted');persist();}
+ if(n&&Date.now()-n.interruptedSince<5000)return true;
+ const refuse=why=>{s.terminalStop={route:location.pathname,status:'NETWORK_INTERRUPTED'};halt(why);return true;};
+ if(n){
+  if(s.independentRun)return refuse('Связь прервала независимую задачу. Автоматический повтор запрещён.');
+  if(old)return refuse('Повторное прерывание после восстановления сети. Цикл на паузе; повтор запроса запрещён.');
+  if(!p?.confirmed||!p.clicked||!['waiting','handoff'].includes(s.phase)||!x.users||C.normalize(x.user)!==C.normalize(p.text)||!(p.confirmedUserId&&x.userId?p.confirmedUserId===x.userId:confirmedUserNode===x.userNode||p.confirmedUsers===x.users)){
+    if(confirmedOrdinaryWork()&&(!x.users||C.normalize(x.user)===C.normalize(p.text))&&!(p.confirmedUserId&&x.userId&&p.confirmedUserId!==x.userId)){n.identityHold=true;replyHold('request-identity',x);persist();return true;}
+    return refuse('Генерация прервана после сбоя сети, но доставка запроса не подтверждена. Команда не повторена.');
+  }
+  if(s.contextRun?.enabled)return refuse('Генерация задания Studio прервана после сбоя сети. Требуется проверка сохранённой попытки.');
+  s.transportRecovery={route:r.canonical,userId:x.userId||'',users:x.users,userHash:C.fingerprint(C.normalize(x.user)),marker:C.fingerprint(mark),at:Date.now()};
+  delete s.network;delete s.pending;clearStall();completionWait=null;stableKey='';setPhase('active','Сеть восстановлена, предыдущая генерация прервана. Проверяем состояние перед отдельным запросом восстановления.');
+ }
+ stableKey='';render();return true;
+}
+function holdInterruptedTransport(x,alert){
+ const n=s.network,p=s.pending;
+ if(!n||C.contextNotice(alert)||completedTerminal(x))return false;
+ const mark=interruptedMarker(x);
+ if(!mark&&!n.interruptedSince)return false;
+ const sameRequest=!!(p?.confirmed&&x.users&&C.normalize(x.user)===C.normalize(p.text)
+   &&(p.confirmedUserId&&x.userId?p.confirmedUserId===x.userId:confirmedUserNode===x.userNode));
+ // A visible stopped label is not authorization for another request. A resumed
+ // stream or verified final, linked to the original request, can leave this hold.
+ if(sameRequest&&(x.stop||x.after&&x.answer&&x.finalFeedback&&(!p.answerId||x.answerId&&x.answerId!==p.answerId)))return false;
+ if(n.interruptedSince==null){
+   n.interruptedSince=Date.now();
+   s.reason='Генерация прервана. Сохраняем исходный запрос и ждём восстановления ответа; команда не повторяется.';
+   diagnostic('network-interrupted',x,'generation-interrupted');event(s.reason);
+ }
+ stableKey='';render();return true;
+}
+function networkHold(kind,x){
+  stableKey='';const now=Date.now();const previous=s.network;const changed=!previous||previous.kind!==kind;
+  if(!previous){s.network={since:now,kind,answerId:x.answerId,answerHash:C.fingerprint(x.answer),hadBusy:x.stop,awaiting:['waiting','sending','handoff'].includes(s.phase)||x.stop||!!(x.users&&!x.after)};}
+  else if(previous.kind!==kind){s.network.kind=kind;}
+  // Bound online recovery across banner changes and reconnects. Offline time
+  // does not consume this budget, but repeated disconnects cannot erase it.
+  const n=s.network;const wasStream=n.stream===true;
+  if(kind==='stream')n.stream=true;
+  if(kind==='offline'){
+    if(Number.isFinite(n.onlineSince))n.onlineElapsed=(n.onlineElapsed||0)+Math.max(0,now-n.onlineSince);
+    delete n.onlineSince;
+  }else if(!Number.isFinite(n.onlineSince))n.onlineSince=now;
+  const cfg=currentPolicy(),limit=(cfg.refresh?2*cfg.refreshMinutes+2:2)*MINUTE;
+  const elapsed=(n.onlineElapsed||0)+(Number.isFinite(n.onlineSince)?Math.max(0,now-n.onlineSince):0);
+  if(kind!=='offline'&&elapsed>=limit){
+    if(!n.overdue){n.overdue=true;
+      s.reason='Ответ пока не восстановился после сбоя связи. Диспетчер включён, исходный запрос сохранён; повтора не будет.';
+      diagnostic('network-hold',x,n.stream?'stream-overdue':'connection-overdue');event(s.reason);}
+    render();return;
+  }
+  s.reason=kind==='offline'?'Нет сети. Диспетчер включён; ждём подключения.':n.stream?'Ошибка в потоке сообщений. Ждём восстановления ответа; повторная отправка запрещена.':kind==='verify'?'Связь восстановилась, но завершение ответа не подтверждено. Ждём обновления истории.':'Соединение прервано или сервер недоступен. Ждём полный ответ; возможна безопасная перезагрузка.';
+  // Network downtime is not a generation timeout.
+  s.started=now;if(s.pending)s.pending.at=now;if(s.phase==='rollover')s.rollStarted=now;if(changed||wasStream!==!!n.stream)event('Связь/сервер: '+kind+'. Ожидаем восстановления, повторная отправка запрещена.');else render();
+}
+function networkGate(x,kind){
+  if(kind){networkHold(kind,x);return true;}
+  if(!s.network)return false;
+  // An unchanged partial reply after the disconnect card disappears is not
+  // evidence that the server completed it. Resume when streaming is visible,
+  // the response changes, or a separately recognized final feedback block exists.
+  const n=s.network;
+  if(n.awaiting&&!x.stop&&(!x.after||!x.answer||(n.answerId===x.answerId&&n.answerHash===C.fingerprint(x.answer)&&!x.finalFeedback))){networkHold('verify',x);return true;}
+  delete s.network;stableKey='';s.started=Date.now();if(s.pending)s.pending.at=Date.now();if(s.phase==='rollover')s.rollStarted=Date.now();event('Связь восстановлена. Продолжаем проверку текущего запроса.');return false;
+}
+function deferBeforeClick(p,kind){
+  // This branch is reached only before the actual click. Preserve our own
   // exact draft locally; never authorize a retry of an ambiguous click.
   if(p){approvedDraft=unsentCheckpoint(p);s.retryDraft={...approvedDraft};}
   delete s.pending;setPhase(p?.kind==='resume'?'rollover':'active','Связь прервана до отправки. Ожидаем восстановления.');networkHold(kind,snap());persist();
