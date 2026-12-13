@@ -1180,6 +1180,7 @@ function pulse(){
 // failed. Retain the delivery checkpoint and keep checking the same turn.
 var completionWait=null,deliveryWait=null;
 function confirmedOrdinaryWork(){const p=s.pending;return s.phase==='waiting'&&p?.kind==='work'&&p.confirmed===true&&p.clicked===true&&!s.independentRun&&!s.contextRun?.enabled&&!s.uncertain;}
+function confirmedPendingDelivery(){const p=s.pending;return ['waiting','handoff'].includes(s.phase)&&p?.confirmed===true&&p?.clicked===true&&!s.uncertain;}
 function replyHold(reason,x){
  if(!s.replyHold){s.replyHold={route:location.pathname,at:Date.now(),reason};clearStall();diagnostic('reply-identity-wait',x,reason);event('Подтверждённый запрос сохранён. '+(reason==='editor'?'Ждём редактор.':'Ждём достоверное завершение ответа.')+' Новая команда не отправляется.');}
 }
@@ -1194,7 +1195,7 @@ function completionLiveness(r,x){
     if(now-completionWait.editorSince>=120000){if(confirmedOrdinaryWork()){replyHold('editor',x);return true;}if(!editorWaitNotified){editorWaitNotified=true;s.reason='Редактор не восстановился за 2 минуты. Цикл сохранён и ждёт; команда не отправляется.';event(s.reason);}return true;}
   }else{completionWait.editorSince=null;editorWaitNotified=false;}
   if(x.after&&x.answer&&completionWait.since===null)completionWait.since=now;
-  if(completionWait.since!==null&&now-completionWait.since>=180000){if(confirmedOrdinaryWork()){replyHold('answer',x);return false;}s.terminalStop={route:location.pathname,status:'UI_UNSTABLE'};halt('Завершение ответа не удалось подтвердить за 3 минуты. Требуется внимание; команда не отправлена.');return true;}
+  if(completionWait.since!==null&&now-completionWait.since>=180000){if(confirmedPendingDelivery()){replyHold('answer',x);return false;}s.terminalStop={route:location.pathname,status:'UI_UNSTABLE'};halt('Завершение ответа не удалось подтвердить за 3 минуты. Требуется внимание; команда не отправлена.');return true;}
   return false;
 }
 // A visible stop button alone never proves that the last click reached the server.
@@ -1383,7 +1384,7 @@ async function step(){
     }
     if(s.phase==='waiting'||s.phase==='handoff'){
       const p=s.pending;if(!p)return halt('Потеряно состояние команды.');
-      if(!x.stop&&!x.after&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE){if(confirmedOrdinaryWork()){replyHold('answer',x);return;}return halt('Ответ не завершился за отведённое время. Проверь чат.');}
+      if(!x.stop&&!x.after&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE){if(confirmedPendingDelivery()){replyHold('answer',x);return;}return halt('Ответ не завершился за отведённое время. Проверь чат.');}
       const expectedUsers=p.confirmedUsers??p.users+1;
       const sameNode=!!(confirmedUserNode&&x.userNode===confirmedUserNode);
       const sameId=!!(p.confirmedUserId&&x.userId&&x.userId===p.confirmedUserId);
@@ -1397,11 +1398,11 @@ async function step(){
       const anchoredReply=matching&&freshReply&&((p.observedReplyId&&p.observedReplyId===x.answerId)||(p.answerId&&x.previousAnswerId===p.answerId));
       if(anchoredReply&&!directMatch){confirmedUserNode=x.userNode;p.confirmedUsers=x.users;p.observedReplyId=x.answerId;diagnostic('reply-reassociated',x);persist();}
       // A transiently empty or re-rendered transcript is not evidence of another user command.
-      if(!directMatch&&!anchoredReply) {if(!x.stop&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE){if(confirmedOrdinaryWork()){replyHold('request-identity',x);return;}return halt('Не удалось подтвердить последний запрос после изменения истории.');}diagnostic('reply-identity-wait',x);stableKey='';s.reason='Ожидаем подтверждение последнего запроса после изменения истории.';render();return;}
+      if(!directMatch&&!anchoredReply) {if(!x.stop&&Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE){if(confirmedPendingDelivery()){replyHold('request-identity',x);return;}return halt('Не удалось подтвердить последний запрос после изменения истории.');}diagnostic('reply-identity-wait',x);stableKey='';s.reason='Ожидаем подтверждение последнего запроса после изменения истории.';render();return;}
       if(x.stop){stableKey='';return;}
       if(C.interruption(alert)){networkHold('stream',x);return;}
       // A response following the confirmed request is new even if older replies were unloaded.
-      if(!x.after||(p.answerId&&x.answerId&&x.answerId===p.answerId)){if(Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE){if(confirmedOrdinaryWork()){replyHold('answer',x);return;}return halt('Новый ответ не распознан за отведённое время. Проверь чат.');}s.reason='Ожидаем новый распознанный ответ.';render();return;}
+      if(!x.after||(p.answerId&&x.answerId&&x.answerId===p.answerId)){if(Date.now()-p.at>Math.max(45,currentPolicy().transfer?currentPolicy().transferMinutes+2:0,currentPolicy().refresh?currentPolicy().refreshMinutes+2:0)*MINUTE){if(confirmedPendingDelivery()){replyHold('answer',x);return;}return halt('Новый ответ не распознан за отведённое время. Проверь чат.');}s.reason='Ожидаем новый распознанный ответ.';render();return;}
       if(!complete(x,!C.stopStatus(x.answer))){s.reason='Новый ответ найден. Проверяем стабильность.';render();return;}
       const st=C.answerStatus(x.answer);syncCounter(r.chat,x,(p.roundAtSend??s.round??0)+1);observeRollCount(r,x,Number.isSafeInteger(p.rollAtSend)?p.rollAtSend+1:0);rollEvidenceRestored=true;
       // Capture only a structured candidate from a confirmed completed reply.

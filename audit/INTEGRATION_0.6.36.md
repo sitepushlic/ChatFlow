@@ -43,6 +43,16 @@ Assistant-only DOM больше не переводит dispatcher в paused. П
 Актуальная сборка `dist/ChatFlow_0.6.36_RC_autorecovery.zip`: 18 файлов; manifest V3 `0.6.36`; ZIP integrity PASS; упакованный `content.js` побайтно совпадает с исходником; SHA-256 `cce76807939dca29ec5f7d20fd45053267ce5856e7bc10a958bcfc29b0415661`.
 
 Живая приёмка не меняет статус: R01–R84, реальный Chrome MV3/ChatGPT, несколько live проектов/вкладок и Windows уведомления ещё не выполнены.
+
+## Дополнительное исправление F43 — UI timeout не снимает подтверждённый managed run
+
+`completionLiveness()` после 180 секунд нестабильного видимого ответа останавливала `contextRun`/`independentRun`, так как подтверждённая delivery protection охватывала только ordinary work. Добавлен предикат для любой подтверждённой текущей отправки в `waiting/handoff`, кроме неопределённой доставки. Он удерживает тот же pending и никогда не разрешает повторный send. После стабилизации ответ проходит прежние identity/terminal checks.
+
+Проверки: F41–F43 targeted 6/6; независимая cross-check 14/14; full Node suite **533/533**; simulation **174/174**. TAP: `audit/logs/node-full-0636-f43.tap`, `audit/logs/simulation-0636-f43.tap`. Только VM synthetic.
+
+Актуальная сборка после F43: `dist/ChatFlow_0.6.36_RC_autorecovery.zip`, 18 файлов, Manifest V3 `0.6.36`, ZIP integrity PASS, `content.js` совпадает с исходником, SHA-256 `4d2133e4972da6990447763c54c515949ec2520d9ba274d2e2c5aa39515e07d4`.
+
+R01–R84 и живая приёмка в Chrome/ChatGPT не выполнены; статус кандидата остаётся RC.
 - `node --test source/tests/simulation.test.js` — **168/168 PASS** (включает две F40 проверки), TAP `audit/logs/simulation-0636-f40.tap`.
 - `node --test source/tests/background.test.js` — **8/8 PASS**, включая один concurrent mock-прогон 5 вкладок / 3 проекта; это не MV3 worker.
 - Ранее зафиксированная simulation endurance: 30 парных сбоев, 10 фиксированных recovery seed, 100 ответов, 10 переносов и 20 перезагрузок content script. В актуальном полном simulation suite 168/168 PASS. Это synthetic-испытание, не worker restart. Логи: `audit/logs/simulation-0636-f40.tap`, предыдущий seed-прогон `audit/logs/seeded-chaos-0636.tap`.

@@ -2,7 +2,7 @@
 
 **0.6.36 RC + аудитный интеграционный пакет. Не принята; релиз не объявляется.** Исправления аудита объединены поверх предоставленной версии 0.6.36: кнопка запуска доступна, lease имеет таймаут и retry, ручной пересчёт истории имеет один retry, временный сбой записи состояния повторяется автоматически с backoff 1–30 секунд. Отправка не продолжается, пока последнее состояние не сохранено; неопределённый клик не повторяется. F25/F33–F35 и root-hold из архива 0.6.36 сохранены. Детали и SHA — `audit/INTEGRATION_0.6.36.md`.
 
-**Проверки:** после F42 полный Node suite — 531/531 PASS (`audit/logs/node-full-0636-f42.tap`); simulation standalone — 172/172 PASS (`audit/logs/simulation-0636-f42.tap`); targeted F41/F42 — 4/4 PASS; независимая F41/F42 + Stop/uncertain-delivery cross-check — 7/7 PASS (`audit/agents/F42-REVIEW.md`). Предыдущие 10 фиксированных synthetic seed, 30 pairwise fault combinations, endurance 100 ответов/10 переносов/20 content reloads и state-put outage recovery пройдены в синтетике. Ни один результат не является живой приёмкой.
+**Проверки:** после F43 полный Node suite — 533/533 PASS (`audit/logs/node-full-0636-f43.tap`); simulation standalone — 174/174 PASS (`audit/logs/simulation-0636-f43.tap`); targeted F41–F43 — 6/6 PASS; независимая cross-check F41–F43 + Stop/uncertain-delivery — 14/14 PASS (`audit/agents/F43-REVIEW.md`). Предыдущие 10 фиксированных synthetic seed, 30 pairwise fault combinations, endurance 100 ответов/10 переносов/20 content reloads и state-put outage recovery пройдены в синтетике. Ни один результат не является живой приёмкой.
 
 **Новая находка F39:** устранён запрет заранее утверждённой очереди на sibling-чаты того же проекта. Cross-check подтвердил, что заблокированный sibling изолируется, а следующий одобренный sibling продолжает. См. `audit/F39-SAME-PROJECT-QUEUE.md` и `audit/agents/MATRIX_SAFETY_R77_F39_2026-12-13.md`; R77 остаётся `NOT_RUN_AS_SPECIFIED` для полной/live приёмки.
 
@@ -12,7 +12,9 @@
 
 **Новая находка F42:** если ChatGPT временно удалял всю историю из DOM, `tailAvailable()` ставил задачу на паузу через 60 секунд. Теперь нет технического hard-stop: dispatcher продолжает heartbeat, не прокручивает и не отправляет до восстановления истории. Regression покрывает 65 секунд и одну отправку после восстановления. См. `audit/F42-HISTORY-RECOVERY.md`.
 
-Обновлённый ZIP после F41/F42: `dist/ChatFlow_0.6.36_RC_autorecovery.zip`, 18 файлов, SHA-256 `cce76807939dca29ec5f7d20fd45053267ce5856e7bc10a958bcfc29b0415661`; проверены целостность архива, manifest V3/version и совпадение упакованного `content.js` с исходником.
+**Новая находка F43:** ответ проектной карточки, перерисовываемый больше 180 секунд, завершался `UI_UNSTABLE` hard-stop, хотя запрос уже подтверждён. Теперь clicked+confirmed pending сохраняется в безопасном ожидании без повторной отправки; после стабильного ответа цикл продолжает, а NEED_USER сохраняет terminal pause. Тест выдерживает 181 секунду changing DOM. См. `audit/F43-MANAGED-REPLY-RECOVERY.md`.
+
+Обновлённый ZIP после F41–F43: `dist/ChatFlow_0.6.36_RC_autorecovery.zip`, 18 файлов, SHA-256 `4d2133e4972da6990447763c54c515949ec2520d9ba274d2e2c5aa39515e07d4`; проверены целостность архива, manifest V3/version и совпадение упакованного `content.js` с исходником.
 
 Cross-check всех групп R01–R84 выполнен шестью read-only ревьюерами; их target results и per-ID gaps сохранены в `audit/agents/MATRIX_*_2026-12-13.md`. Полные ID-последовательности не закрыты, а несколько групп ТЗ не имеют однозначного количества подусловий на ID.
 
