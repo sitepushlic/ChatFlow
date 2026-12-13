@@ -36,3 +36,19 @@ A02 сообщил 30/30 целевых route/preference тестов. A04 со�
 Полные R01–R84 по отдельности не исполнены: целевые дефекты и фиксированные seeded traces проверены синтетически, но их результаты не засчитываются вместо точных per-ID последовательностей. Pairwise 30/30, endurance 100/10/20 и seed 10/10 PASS только в Node simulation. Реальные worker restart, 3 проекта/5 вкладок, Chrome MV3 и ChatGPT остаются NOT_RUN.
 
 Две старые проверки passive-history-safety дают 6/8 как на базе, так и на кандидате, поскольку ожидают автоматическую отправку в заблокированный чат. Живая приёмка и Chrome MV3 с реальным worker/storage не подтверждены.
+
+## Перекрёстная per-group проверка требований
+
+Шесть read-only ревьюеров независимо сверили диапазоны R01–R84 с исходными тестами и запустили подходящие target runs. Подробные результаты и gaps по ID сохранены в `audit/agents/MATRIX_*_2026-12-13.md`; сводка неоднозначностей ТЗ — `audit/MATRIX_REVIEW_0.6.36.md`.
+
+| Диапазон | Target result | Ограничение |
+|---|---:|---|
+| R01–R12 lifecycle/counters | 28/28 + 1/1 | Unit/mock; exact per-ID sequence, same-chat/two-tab, concurrent transfers и полные пороги отсутствуют |
+| R13–R20, R53–R60 DOM/history | 77/77 | Node fixtures; browser suites failed before first case |
+| R21–R28 delivery/editor | 18/18 | Synthetic; late Send, real remount и focus loss не покрыты; 9 условий на 8 IDs |
+| R29–R44 routes/transfers | 24/24 durable preferences; 166/166 simulation | Mock/synthetic; actual incident URLs, F5/update/restart/new tab IDs NOT_RUN |
+| R45–R52 storage/MV3 | 3/3 + 2/2 + 8/8 + 30/30 | Mock only; nine subconditions for eight IDs, actual worker/quota NOT_RUN |
+| R61–R68 network/watchdog | 38/38 | Synthetic; exact 9/10/29/30 sweep, dialog close and complete UI timeout sequences NOT_RUN |
+| R69–R84 safety/queue/Studio | 297/297 | Synthetic/mock; R71 and R77 gaps; Windows notification/sound and MV3 NOT_RUN |
+
+Эти результаты показывают доступное частичное покрытие, но **не меняют** статусы R01–R84: полные приёмочные последовательности на ID не были выполнены.

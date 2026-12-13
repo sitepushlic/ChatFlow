@@ -4,6 +4,8 @@
 
 **Проверки:** полный Node suite 523/523 PASS; simulation 166/166 PASS; 10 фиксированных synthetic seed 10/10 PASS; 30 pairwise synthetic failure combinations и synthetic endurance 100 ответов/10 переносов/20 reloads PASS. Длительный state-put outage после более чем трёх прежних попыток восстанавливается в симуляции без повторной отправки. Никакой из этих результатов не является живой приёмкой.
 
+Cross-check всех групп R01–R84 выполнен шестью read-only ревьюерами; их target results и per-ID gaps сохранены в `audit/agents/MATRIX_*_2026-12-13.md`. Полные ID-последовательности не закрыты, а несколько групп ТЗ не имеют однозначного количества подусловий на ID.
+
 **Не закрыто:** полная приёмка 84 сценариев по отдельным шагам, настоящий MV3 worker/storage, одновременные 3 проекта и 5 вкладок, UI ChatGPT и Windows уведомления. Playwright не запускает локальный Chromium: `/usr/bin/chromium` ссылается на отсутствующий `/usr/lib/chromium/chromium`. Установка в cloud Chrome запрещена политикой для `chrome://extensions`; обход не предпринимался. Подробности: `audit/logs/0636-browser-attempt.md`, статусы R01–R84: `audit/TRACEABILITY.tsv`.
 
 Mock background handler: 5 вкладок в 3 проектах одновременно сохраняют изоляцию состояний (1/1); настоящий MV3 не проверен.

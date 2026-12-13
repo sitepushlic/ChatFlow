@@ -20,3 +20,5 @@
 ## Повторная проверка объединённого 0.6.36 RC — 13.12.2026
 
 **Вердикт остаётся FAIL / RC only.** Переданный ZIP 0.6.36 использован как база, аудитные изменения перенесены поверх него, автоматический повтор записи состояния реализован и проверен в simulation. Полный Node suite 523/523 PASS, simulation 166/166 PASS, fixed-seed recovery 10/10, pairwise 30/30 и endurance 100/10/20 synthetic PASS. Полная R01–R84, настоящий MV3, 3 проекта/5 вкладок, Chrome install и live ChatGPT не прошли. Причина — локальный Chromium executable отсутствует, а cloud-browser policy не допускает `chrome://extensions`; обход запрещён. См. `INTEGRATION_0.6.36.md` и `logs/0636-browser-attempt.md`.
+
+Перекрёстная матричная проверка добавила результаты по каждому диапазону и зафиксировала неуникальную привязку условий к ID в самом ТЗ; подробности: `MATRIX_REVIEW_0.6.36.md`, `agents/MATRIX_*_2026-12-13.md`. Эти target PASS не повышают R01–R84 до приёмочного PASS.
